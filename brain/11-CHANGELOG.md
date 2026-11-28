@@ -12,7 +12,8 @@ status: CONFIRMED
 - **Files touched:** `.git/` (new); brain `11`, `12`.
 - **Why:** Owner asked to set up git before deploying to Vercel.
 - **Verified:** staged list reviewed (no env files with values, no build output, no node_modules); scan for key-like strings found nothing; `git status` clean after commit.
-- **Unfinished:** No GitHub remote yet and nothing pushed; Vercel project not created.
+- **Then:** Added remote `origin` = https://github.com/devd-328/AlLateefShinwari (public). It already had one commit (a README with only the title), so it was merged in with our README kept (merge `2812814`), then `main` pushed normally (no force push). GitHub `main` = `2812814`.
+- **Unfinished:** Vercel project not created. README still describes a "3D animated" site (3D removed in D033).
 
 ## 2026-11-29 | claude-session-012
 - **What changed:** Pre-deploy cleanup: deleted `.next`, `test-results`, `tsconfig.tsbuildinfo`, `node_modules/.cache` and verified the npm cache. Added `app/icon.jpg` (copy of the logo) so the site has a browser tab icon. Added a `prod` entry to `.claude/launch.json` (`npm run start`). Final clean production build left in `.next` (not the test build, K021).

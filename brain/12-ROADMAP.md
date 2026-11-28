@@ -23,7 +23,7 @@ status: DRAFT
 | 10 | Deploy to Vercel | accounts [TBD] |
 
 ## Vercel deploy checklist (session 012)
-1. ~~Create a git repo~~ DONE 2026-11-29 (`main`, first commit f21ccfa). Still to do: create a GitHub repo and push. `.env*` files are ignored; none exist.
+1. ~~Create a git repo~~ DONE 2026-11-29 (`main`, first commit f21ccfa). Pushed to https://github.com/devd-328/AlLateefShinwari (`main`). `.env*` files are ignored; none exist.
 2. Vercel: Add New Project, import the repo. Framework preset Next.js is detected; build command `next build`; Node 24.x comes from `engines` in package.json.
 3. Environment variables: **leave Supabase variables unset** until the database exists (05). With them unset the site shows the owner's printed menu (D028). Setting them before the tables exist makes the menu show "Menu coming soon".
 4. After the first deploy: place a real test order from a phone and confirm the WhatsApp number receives it; check `/admin` is only the placeholder (K007).
