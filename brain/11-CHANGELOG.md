@@ -12,6 +12,7 @@ status: CONFIRMED
 - **Files touched:** `app/(site)/checkout/page.tsx` (new), `components/site/cart/Checkout.tsx` (new), `components/site/cart/{CartSheet,CartBar}.tsx`, `components/site/Navbar.tsx`, `lib/cart.ts`, `tests/smoke.spec.ts`; brain `04`, `06`, `10`, `11`, `15`.
 - **Why:** Owner asked for a separate checkout like the reference site.
 - **Verified:** browser pane 1366x768 and 390x844: drawer Checkout opens /checkout with the drawer closed and page unlocked; empty submit shows three errors and focuses Full name; a bad alternate number is rejected; a valid submit (window.open stubbed, nothing sent) builds the message to 923032866112 with the landmark line and no alternate line; confirmation shows; labels read cleanly to screen readers; no horizontal overflow. Lint, typecheck, prettier clean; 12/12 Playwright pass (checkout test rewritten for the page).
+- **Committed:** all session 014 work (014 to 014g) in `4f63f24` on `main`, not pushed.
 - **Unfinished:** On phones the order total sits below the form, so customers scroll to see it. New checkout copy is [ASSUMED] (15). Orders still not stored (K031).
 
 ## 2026-11-29 | claude-session-014f
