@@ -1,11 +1,18 @@
 ---
 file: 11-CHANGELOG.md
 last_updated: 2026-11-29
-updated_by: claude-session-012
+updated_by: claude-session-013
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-11-29 | claude-session-013
+- **What changed:** Created the git repository (branch `main`) and the first commit `f21ccfa` with all project files (96 files). `.gitignore` keeps out `node_modules`, `.next`, `.env*` (except `.env.example`), test output and `.vercel`.
+- **Files touched:** `.git/` (new); brain `11`, `12`.
+- **Why:** Owner asked to set up git before deploying to Vercel.
+- **Verified:** staged list reviewed (no env files with values, no build output, no node_modules); scan for key-like strings found nothing; `git status` clean after commit.
+- **Unfinished:** No GitHub remote yet and nothing pushed; Vercel project not created.
 
 ## 2026-11-29 | claude-session-012
 - **What changed:** Pre-deploy cleanup: deleted `.next`, `test-results`, `tsconfig.tsbuildinfo`, `node_modules/.cache` and verified the npm cache. Added `app/icon.jpg` (copy of the logo) so the site has a browser tab icon. Added a `prod` entry to `.claude/launch.json` (`npm run start`). Final clean production build left in `.next` (not the test build, K021).
