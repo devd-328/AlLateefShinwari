@@ -1,12 +1,15 @@
 import { CONTACT, SITE, mapsSearchUrl, whatsappUrl } from "@/lib/site";
 
 const link =
-  "text-cream underline-offset-4 transition-colors duration-(--duration-fast) ease-standard hover:text-gold hover:underline";
+  "inline-flex min-h-11 items-center text-cream underline-offset-4 transition-colors duration-(--duration-fast) ease-standard hover:text-gold hover:underline";
 
 // Only owner-confirmed facts (brain/15). Opening hours are not confirmed, so they are not shown.
 export function Footer() {
   return (
-    <footer id="contact" className="relative scroll-mt-16 border-t border-border bg-surface">
+    <footer
+      id="contact"
+      className="theme-dark relative scroll-mt-16 border-t border-border bg-surface"
+    >
       <div className="mx-auto grid max-w-(--content-max) gap-8 px-4 py-12 md:grid-cols-3 md:px-8 lg:px-12">
         <div className="flex flex-col gap-2">
           <p className="font-display text-xl font-bold text-gold">{SITE.displayName}</p>
@@ -26,7 +29,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-2">
           <h2 className="text-lg font-semibold text-cream">Contact</h2>
-          <ul className="flex flex-col gap-1 text-sm">
+          <ul className="flex flex-col text-sm">
             <li>
               <a href={`tel:${CONTACT.phoneE164}`} className={link}>
                 {CONTACT.phoneLocal}

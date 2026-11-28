@@ -5,7 +5,12 @@ import { Tilt } from "../Depth";
 export function HeroStage() {
   return (
     <Tilt max={12}>
-      <div className="relative aspect-square w-full" data-hero-mode="photo">
+      {/* Capped by viewport height so the whole plate shows on the first screen.
+          Desktop: minus navbar and padding (7rem). Phones (stacked): also minus the heading, tagline and buttons (23rem; 27rem under 360px wide, where the buttons wrap). */}
+      <div
+        className="relative mx-auto aspect-square w-full max-w-[calc(100dvh-23rem)] max-[359px]:max-w-[calc(100dvh-27rem)] md:max-w-[calc(100dvh-7rem)]"
+        data-hero-mode="photo"
+      >
         <Image
           src="/images/hero-biryani.webp"
           alt="A plate of chicken biryani topped with fresh coriander"

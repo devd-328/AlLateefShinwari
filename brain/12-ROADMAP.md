@@ -1,7 +1,7 @@
 ---
 file: 12-ROADMAP.md
 last_updated: 2026-11-29
-updated_by: claude-session-013
+updated_by: claude-session-014
 status: DRAFT
 ---
 
@@ -13,7 +13,7 @@ status: DRAFT
 | 2 | ~~Scaffold Next.js app and pin versions~~ DONE 2026-11-20 | |
 | 3 | Collect remaining content: menu items and prices, hours, delivery, photos, Instagram, Maps link, language (15) | Owner answers |
 | 4 | Approve DB schema (05, answer Q1 to Q10), then write migrations, seed script, generated types. The menu UI is already built and waiting for it (K018) | Owner approval |
-| 5 | Owner review of the new look (D025, D029, D030) and the transcribed menu (15); per-item photos (K029); biryani license (K025). 3D removed (D033) | Owner |
+| 5 | Owner review of the new look (D025, D029, D030, light theme D038) and the transcribed menu (15); per-item photos (K029); biryani license (K025). 3D removed (D033) | Owner |
 | 6 | ~~Hero, scroll journey, menu section, footer~~ DONE 2026-11-20 (placeholders). Next: real-device check of mobile LCP (K017), journey copy (K019) | 3 |
 | 6b | Owner review of the cart and checkout (D034, D035), delivery charges (K032), checkout copy (15) | Owner |
 | 6c | Store orders and list them in the admin (F22, K031) | 4 |

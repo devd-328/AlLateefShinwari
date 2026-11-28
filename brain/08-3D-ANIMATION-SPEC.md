@@ -1,13 +1,13 @@
 ---
 file: 08-3D-ANIMATION-SPEC.md
 last_updated: 2026-11-29
-updated_by: claude-session-010
+updated_by: claude-session-014
 status: DRAFT
 ---
 
 # 3D and Animation Spec
 
-> **2026-11-29 (D033): all WebGL/3D code was deleted at the owner's request.** The site uses photos plus CSS depth (D025, D030). The 3D sections below are history only; the scroll journey timing (S2) still applies to the photo journey.
+> **2026-11-29 (D033): all WebGL/3D code was deleted at the owner's request.** The site uses photos plus CSS depth (D025, D030). The 3D sections below are history only; the scroll journey timing (S2) no longer applies: since D042 the pinned scroll journey is gone and Signature Dishes is one row of four cards on every screen.
 
 All scene details below are proposals [ASSUMED] unless tagged otherwise. Library APIs named here must be checked against installed versions before use (rule 5).
 

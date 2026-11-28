@@ -1,7 +1,7 @@
 ---
 file: 04-ARCHITECTURE.md
 last_updated: 2026-11-29
-updated_by: claude-session-010
+updated_by: claude-session-014
 status: DRAFT
 ---
 
@@ -94,6 +94,7 @@ proxy or middleware     Supabase session refresh + /admin guard (F07). Check Nex
 | Route | Access | Tag |
 |---|---|---|
 | `/` | Public | [CONFIRMED] exists |
+| `/checkout` | Public, noindex. Client-only form + order summary reading the browser cart (D043) | [CONFIRMED] exists |
 | `/admin` | Placeholder, no auth yet | [CONFIRMED] exists |
 | `/menu`, `/gallery`, `/reservations`, `/contact` | Public | [ASSUMED] |
 | `/admin/login` | Public | [ASSUMED] |

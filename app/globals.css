@@ -2,35 +2,37 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Site is dark only. dark: variants never apply (no .dark class is set), so OS theme cannot change styling. */
+/* Site is light with a dark navbar and footer (.theme-dark). dark: variants never apply (no .dark class is set), so OS theme cannot change styling. */
 @custom-variant dark (&:is(.dark *));
 
 /*
  * Design tokens: single source for every color, radius, shadow, type and motion value.
  * Values come from brain/07-DESIGN-SYSTEM.md. Do not add hex/rgb values anywhere else.
+ * Note: "cream" is the primary text token. On the light page it is dark brown; inside .theme-dark it is cream.
  */
 :root {
   /* Colors */
-  --color-bg: #121110;
-  --color-surface: #1c1a18;
-  --color-surface-raised: #262320;
-  --color-border: #3a3530;
-  --color-gold: #d4a537;
-  --color-gold-hover: #e0b44a;
-  --color-gold-pressed: #b88f2c;
+  --color-bg: #faf6ef;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f3ece0;
+  --color-border: #e8dfd0;
+  --color-gold: #8a5f0a;
+  --color-gold-hover: #74500a;
+  --color-gold-pressed: #5f4108;
   --color-red: #9e1b1b;
   --color-red-hover: #b32222;
-  --color-cream: #f5ede0;
-  --color-text-muted: #a39b8f;
-  --color-on-gold: #121110;
-  --color-on-red: #f5ede0;
-  --color-focus: #d4a537;
+  --color-cream: #2a211a;
+  --color-text-muted: #6b6258;
+  --color-on-gold: #ffffff;
+  --color-on-red: #ffffff;
+  --color-focus: #8a5f0a;
   --color-success: #3f7d4e;
   --color-warning: #c98a1b;
   --color-danger: #c0392b;
-  --color-mountain-far: #2a2622;
-  --color-mountain-mid: #1f1c19;
-  --color-mountain-near: #161412;
+  --color-scrim: rgb(18 17 16 / 0.6);
+  --color-mountain-far: #efe5d4;
+  --color-mountain-mid: #f4ecdf;
+  --color-mountain-near: #f8f2e8;
 
   /* Spacing (4px base). Tailwind's numeric scale is also 4px based: space-N maps to the class in the comment. */
   --space-1: 4px; /* 1 */
@@ -52,9 +54,9 @@
   --radius-full: 9999px;
 
   /* Shadows: neutral black only, never colored or glowing */
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.35);
-  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.45);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.14);
 
   /* Motion */
   --duration-instant: 100ms;
@@ -65,7 +67,27 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
 
+/* Dark scope for the navbar and footer (the logo JPG has a black background, K001). */
+.theme-dark {
+  --color-bg: #121110;
+  --color-surface: #121110;
+  --color-surface-raised: #262320;
+  --color-border: #3a3530;
+  --color-gold: #d4a537;
+  --color-gold-hover: #e0b44a;
+  --color-gold-pressed: #b88f2c;
+  --color-cream: #f5ede0;
+  --color-text-muted: #a39b8f;
+  --color-on-gold: #121110;
+  --color-focus: #d4a537;
+  color-scheme: dark;
+}
+
+/* Repeated on .theme-dark so the aliases resolve against that scope's tokens. */
+:root,
+.theme-dark {
   /* shadcn/ui semantic aliases, mapped onto the tokens above */
   --background: var(--color-bg);
   --foreground: var(--color-cream);
@@ -129,6 +151,7 @@
   --color-success: var(--color-success);
   --color-warning: var(--color-warning);
   --color-danger: var(--color-danger);
+  --color-scrim: var(--color-scrim);
   --color-mountain-far: var(--color-mountain-far);
   --color-mountain-mid: var(--color-mountain-mid);
   --color-mountain-near: var(--color-mountain-near);
@@ -162,9 +185,9 @@
 
   /* Fonts (variables set by next/font in app/layout.tsx) */
   --font-display: var(--font-playfair), Georgia, serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-karla), system-ui, sans-serif;
   --font-heading: var(--font-playfair), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-karla), system-ui, sans-serif;
 
   /* Type scale */
   --text-xs: 0.75rem;
@@ -203,7 +226,7 @@
   }
   html {
     @apply bg-background font-body text-foreground;
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
     @apply min-h-dvh bg-background text-base text-foreground antialiased;
@@ -213,6 +236,12 @@
   h3,
   h4 {
     @apply font-display;
+  }
+  /* Tailwind v4 resets buttons to cursor: default; clickable controls should show the pointer. */
+  button:not(:disabled),
+  [role="button"],
+  summary {
+    cursor: pointer;
   }
   :focus-visible {
     outline: 2px solid var(--color-focus);

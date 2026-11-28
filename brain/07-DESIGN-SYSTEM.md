@@ -1,7 +1,7 @@
 ---
 file: 07-DESIGN-SYSTEM.md
-last_updated: 2026-11-20
-updated_by: claude-session-003
+last_updated: 2026-11-29
+updated_by: claude-session-014
 status: DRAFT
 ---
 
@@ -9,7 +9,7 @@ status: DRAFT
 
 Implementation: all tokens below live in `app/globals.css` (see 04 Styling). Spacing maps to Tailwind classes per D008.
 
-Direction: dark and rich, derived from the logo (black background, gold script, red accents, cream or white text) [CONFIRMED source]. Every value below is a proposal [ASSUMED] pending owner approval (see D006).
+Direction: light and warm (D038) [CONFIRMED owner approved 2026-11-29]: cream page, white cards, dark brown text, darker gold accents, red primary action. Navbar and footer stay dark (`.theme-dark` scope in `app/globals.css`) because the logo has a black background. The dark table below now applies only inside `.theme-dark`. Every value below is a proposal [ASSUMED] pending owner approval (see D006).
 
 ## Hard rules [CONFIRMED] (rule 12)
 - Use tokens only. No hardcoded colors or spacing.
@@ -17,9 +17,28 @@ Direction: dark and rich, derived from the logo (black background, gold script, 
 - No colored outer shadows. Shadows are neutral black only.
 - No em dashes in any copy or content.
 - The logo's metallic shine and flame are not echoed as glow effects on the site.
+- UI work is checked against the `ui-ux-pro-max` skill pre-delivery checklist: 44 px tap targets, pointer cursor on clickable controls, 4.5:1 text contrast, visible focus, reduced motion, no horizontal scroll at 375 / 768 / 1024 / 1440. Its palette and font suggestions are proposals only. [CONFIRMED] owner instruction 2026-11-29
 - Any open modal, sheet, drawer, menu or toggle panel locks the page behind it (no background scroll). Use a native `<dialog>` or add `data-scroll-lock` to the open panel; `app/globals.css` and Lenis `autoToggle` do the rest. [CONFIRMED] owner instruction 2026-11-29
 
-## Colors [ASSUMED]
+## Light page colors (default `:root`, D038)
+| Token | Hex | Use |
+|---|---|---|
+| color-bg | #FAF6EF | Page background (warm cream) |
+| color-surface | #FFFFFF | Cards, sheets |
+| color-surface-raised | #F3ECE0 | Hover surface, inputs, suggestion cards |
+| color-border | #E8DFD0 | Hairlines, card and input borders |
+| color-gold | #8A5F0A | Headings, prices, Add buttons (about 5:1 on bg) |
+| color-gold-hover / pressed | #74500A / #5F4108 | Button states |
+| color-cream | #2A211A | Primary text (name kept; it means "primary text") |
+| color-text-muted | #6B6258 | Secondary text (about 5.8:1 on bg) |
+| color-on-gold / on-red | #FFFFFF | Text on gold and red fills |
+| color-focus | #8A5F0A | Focus ring |
+| color-scrim | rgb(18 17 16 / 0.6) | Modal backdrop |
+| color-mountain-far / mid / near | #EFE5D4 / #F4ECDF / #F8F2E8 | Hero silhouettes |
+
+Shadows on the light page: 0.06 / 0.08 / 0.14 black alpha (sm / md / lg).
+
+## Dark scope colors (`.theme-dark`: navbar, footer) [ASSUMED values from the original dark theme]
 | Token | Hex | Use |
 |---|---|---|
 | color-bg | #121110 | Page background (charcoal black) |
@@ -49,11 +68,13 @@ Mountain silhouette layers (hero parallax, flat fills only) [ASSUMED]:
 | color-mountain-mid | #1F1C19 |
 | color-mountain-near | #161412 |
 
-## Typography [ASSUMED]
+## Typography [CONFIRMED owner 2026-11-29, D039, D040]
 | Token | Family | Use | Fallback |
 |---|---|---|---|
-| font-display | Playfair Display (Google Fonts, OFL) | Headings, dish names | Georgia, serif |
-| font-body | Inter (Google Fonts, OFL) | Body, UI, admin | system-ui, sans-serif |
+| font-display | Playfair Display (Google Fonts, OFL, variable) | Headings, dish names | Georgia, serif |
+| font-body | Karla (Google Fonts, OFL, variable 200 to 800) | Body, UI, admin | system-ui, sans-serif |
+
+Playfair Display SC was tried and dropped (D040): the owner found the all-caps headings robotic.
 
 Urdu script support is [TBD] until language is decided.
 

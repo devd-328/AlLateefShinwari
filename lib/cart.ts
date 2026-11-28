@@ -85,7 +85,14 @@ export const cartTotal = (lines: CartLine[]) => lines.reduce((n, l) => n + l.qty
 export const lineName = (l: Pick<CartLine, "name" | "label">) =>
   l.label ? `${l.name} (${l.label})` : l.name;
 
-export type Customer = { name: string; phone: string; address: string; notes: string };
+export type Customer = {
+  name: string;
+  phone: string;
+  altPhone: string;
+  address: string;
+  landmark: string;
+  notes: string;
+};
 
 /** The order text the restaurant receives on WhatsApp. Delivery charges are not known yet ([TBD] in brain/15). */
 export function orderMessage(lines: CartLine[], c: Customer) {
@@ -99,8 +106,10 @@ export function orderMessage(lines: CartLine[], c: Customer) {
     "",
     `Name: ${c.name}`,
     `Phone: ${c.phone}`,
+    ...(c.altPhone ? [`Alternate phone: ${c.altPhone}`] : []),
     `Address: ${c.address}`,
-    ...(c.notes ? [`Notes: ${c.notes}`] : []),
+    ...(c.landmark ? [`Landmark: ${c.landmark}`] : []),
+    ...(c.notes ? [`Instructions: ${c.notes}`] : []),
   ].join("\n");
 }
 

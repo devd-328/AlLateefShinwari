@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Karla, Playfair_Display } from "next/font/google";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+// Headings: Playfair Display (D040, small caps read as robotic). Body: Karla (D039).
+const karla = Karla({ subsets: ["latin"], display: "swap", variable: "--font-karla" });
 const playfair = Playfair_Display({
   subsets: ["latin"],
   display: "swap",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 // Root layout shared by the (site) and (admin) route groups. lang is "en" until site language is decided (01 open question 7).
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn(inter.variable, playfair.variable)}>
+    <html lang="en" className={cn(karla.variable, playfair.variable)}>
       <body>{children}</body>
     </html>
   );

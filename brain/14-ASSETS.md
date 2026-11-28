@@ -1,7 +1,7 @@
 ---
 file: 14-ASSETS.md
 last_updated: 2026-11-29
-updated_by: claude-session-012
+updated_by: claude-session-014
 status: DRAFT
 ---
 
@@ -31,8 +31,8 @@ Real karahi, tikka, naan and kunafa models: not supplied yet [TBD]. Menu item mo
 ## Fonts
 | Family | Source | License |
 |---|---|---|
-| Playfair Display (in use via next/font/google, self-hosted at build; design approval [ASSUMED]) | Google Fonts | OFL |
-| Inter (in use via next/font/google, self-hosted at build; design approval [ASSUMED]) | Google Fonts | OFL |
+| Playfair Display (in use via next/font/google, self-hosted at build; approved D040) | Google Fonts | OFL |
+| Karla (in use via next/font/google, self-hosted at build; approved D039) | Google Fonts | OFL |
 
 ## Icons
 | Set | Source | License |

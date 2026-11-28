@@ -15,7 +15,7 @@ test("admin route exists and is not indexable", async ({ page }) => {
 test("design tokens are applied", async ({ page }) => {
   await page.goto("/");
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe("rgb(18, 17, 16)"); // color-bg #121110
+  expect(bg).toBe("rgb(250, 246, 239)"); // color-bg #faf6ef
 });
 
 test.describe("hero", () => {
@@ -28,34 +28,42 @@ test.describe("hero", () => {
     );
   });
 
-  test("hero shows the biryani photo and the journey stage shows four dish photos", async ({
+  test("hero shows the biryani photo and the signature row shows four dish photos", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(page.locator("[data-hero-mode=photo] img")).toBeVisible();
-    await expect(page.locator('[data-journey-mode="pinned"] [data-journey-stage] img')).toHaveCount(
-      4,
-    );
+    await expect(page.locator("[data-journey-card] img")).toHaveCount(4);
     await expect(page.locator("canvas")).toHaveCount(0); // 3D removed (D031)
   });
 
-  test("reduced motion shows the hero photo and stacked journey", async ({ browser }) => {
+  test("reduced motion shows the hero photo and the signature row", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto("/");
     await expect(page.locator("[data-hero-mode=photo] img")).toBeVisible();
-    await expect(page.locator('[data-journey-mode="stacked"]')).toBeVisible();
+    await expect(page.locator("[data-journey-card]").first()).toBeVisible();
     await context.close();
   });
 });
 
 test.describe("journey", () => {
-  test("shows the four stops with their one-line copy and no [TBD]", async ({ page }) => {
+  test("shows the four dishes with their one-line copy, menu links and no [TBD]", async ({
+    page,
+  }) => {
     await page.goto("/");
-    const journey = page.locator("[data-journey-mode]");
-    for (const name of ["Karahi", "BBQ Tikka", "Tandoor Naan", "Kunafa"]) {
-      // Inactive pinned panels are aria-hidden, so match the h2 elements directly.
-      await expect(journey.locator("h2", { hasText: new RegExp(`^${name}$`) })).toHaveCount(1);
+    const journey = page.locator("#dishes");
+    const links = {
+      Karahi: "karahi",
+      "BBQ Tikka": "bbq",
+      "Tandoor Naan": "tandoor",
+      Kunafa: "desserts",
+    };
+    for (const [name, slug] of Object.entries(links)) {
+      const card = journey.locator("[data-journey-card]", {
+        has: page.locator("h3", { hasText: new RegExp(`^${name}$`) }),
+      });
+      await expect(card).toHaveAttribute("href", `#cat-${slug}`);
     }
     await expect(journey.getByText("[TBD]")).toHaveCount(0);
     await expect(journey.getByText("fresh from the tandoor", { exact: false })).toHaveCount(1);
@@ -99,7 +107,7 @@ test("navbar links jump to sections", async ({ page }) => {
     ["Menu", "menu"],
     ["Contact", "contact"],
   ]) {
-    await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("href", `#${id}`);
+    await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("href", `/#${id}`);
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
 });
@@ -147,19 +155,27 @@ test.describe("cart and COD checkout", () => {
       .getByRole("button", { name: "Add Test Item Two Prices (Full) to cart" })
       .click();
     await page.getByRole("button", { name: /View cart/ }).click();
-    await page.getByRole("button", { name: "Checkout" }).click();
-    const sheet = page.getByRole("dialog", { name: "Delivery details" });
+    await page.getByRole("link", { name: "Checkout" }).click();
+    // Checkout is a separate page (D043); the sheet closes and the bottom cart bar is hidden there.
+    await expect(page).toHaveURL(/\/checkout$/);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /View cart/ })).toHaveCount(0);
+    const sheet = page.locator("main");
+    await expect(sheet.getByRole("list", { name: "Items in your order" })).toContainText(
+      "Test Item Two Prices (Full)",
+    );
     const place = sheet.getByRole("button", { name: "Place order on WhatsApp" });
 
     await place.click();
     await expect(sheet.getByText("Please enter your name.")).toBeVisible();
     await expect(sheet.getByLabel("Full name")).toBeFocused();
     await sheet.getByLabel("Full name").fill("Test Customer");
-    await sheet.getByLabel("Mobile number").fill("12345");
+    await sheet.getByLabel("Mobile number", { exact: true }).fill("12345");
     await sheet.getByLabel("Delivery address").fill("House 1, Street 2, Test Block");
     await place.click();
     await expect(sheet.getByText("Enter a mobile number like 0300 1234567.")).toBeVisible();
-    await sheet.getByLabel("Mobile number").fill("0300 1234567");
+    await sheet.getByLabel("Mobile number", { exact: true }).fill("0300 1234567");
+    await sheet.getByLabel("Nearest landmark").fill("Near Test Park");
 
     const popup = page.waitForEvent("popup");
     await place.click();
@@ -173,8 +189,10 @@ test.describe("cart and COD checkout", () => {
     expect(text).toContain("Name: Test Customer");
     expect(text).toContain("Phone: 0300 1234567");
     expect(text).toContain("Address: House 1, Street 2, Test Block");
+    expect(text).toContain("Landmark: Near Test Park");
+    expect(text).not.toContain("Alternate phone");
 
-    await expect(page.getByRole("dialog", { name: "Order sent" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Order sent" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Open cart, 0 items" })).toBeVisible();
   });
 });

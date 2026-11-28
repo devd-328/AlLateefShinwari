@@ -1,11 +1,61 @@
 ---
 file: 11-CHANGELOG.md
 last_updated: 2026-11-29
-updated_by: claude-session-013
+updated_by: claude-session-014
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-11-29 | claude-session-014g
+- **What changed:** New `/checkout` page (D043) with a details form and an order summary, styled after yoursbakerycafe.com/guestcheckout. Added optional Alternate mobile (validated if filled) and Nearest landmark; Notes became Delivery instructions; the WhatsApp message includes them only when filled. Cart drawer lost its form and "Order sent" steps; its Checkout button links to the page. Cart bar hidden on /checkout; navbar cart button scrolls to the order card there; navbar links now `/#...` via next/link. After sending, the page scrolls to the top to show the confirmation.
+- **Files touched:** `app/(site)/checkout/page.tsx` (new), `components/site/cart/Checkout.tsx` (new), `components/site/cart/{CartSheet,CartBar}.tsx`, `components/site/Navbar.tsx`, `lib/cart.ts`, `tests/smoke.spec.ts`; brain `04`, `06`, `10`, `11`, `15`.
+- **Why:** Owner asked for a separate checkout like the reference site.
+- **Verified:** browser pane 1366x768 and 390x844: drawer Checkout opens /checkout with the drawer closed and page unlocked; empty submit shows three errors and focuses Full name; a bad alternate number is rejected; a valid submit (window.open stubbed, nothing sent) builds the message to 923032866112 with the landmark line and no alternate line; confirmation shows; labels read cleanly to screen readers; no horizontal overflow. Lint, typecheck, prettier clean; 12/12 Playwright pass (checkout test rewritten for the page).
+- **Unfinished:** On phones the order total sits below the form, so customers scroll to see it. New checkout copy is [ASSUMED] (15). Orders still not stored (K031).
+
+## 2026-11-29 | claude-session-014f
+- **What changed:** Signature Dishes is now one row of four cards on every screen (D042); the pinned desktop scroll journey and its GSAP ScrollTrigger code are deleted, and the component is a server component. Each card links to its menu category and shows "See on menu"; hover lifts the border and gently zooms the photo (off under reduced motion). `JOURNEY_STOPS` gained a `menu` slug per dish.
+- **Files touched:** `components/site/journey/Journey.tsx` (rewritten), `lib/journey.ts`, `tests/smoke.spec.ts` (journey tests now check four cards and their menu links); brain `06`, `08`, `10`, `11`.
+- **Why:** Owner felt the desktop section needed too much scrolling.
+- **Verified:** browser pane at 1366x768: section 598 px tall (was 400vh), 4 cards, all four links resolve; clicking Kunafa lands on Desserts with the Desserts chip active; 390 wide: swipe row, no horizontal overflow. Lint, typecheck, prettier clean; 12/12 Playwright pass.
+- **Unfinished:** `scripts/measure-site.mjs` still has a journey FPS step; it now skips itself (no pinned section). 16-TESTING journey FPS row is obsolete.
+
+## 2026-11-29 | claude-session-014e
+- **What changed:** On phones the whole biryani plate now shows on the first screen (D041): the hero logo is hidden below 768 px (the navbar has it) and the plate is capped by screen height.
+- **Files touched:** `components/site/hero/{Hero,HeroStage}.tsx`; brain `10`, `11`.
+- **Why:** Owner asked for the full plate on phones too.
+- **Verified:** browser pane, plate bottom inside the screen at 320x568 (136 px plate), 360x640 (272), 375x667 (299), 390x844 (358), 412x915 (380); desktop unchanged at 1366x657 (logo shown); no horizontal overflow; lint, typecheck, prettier clean; 12/12 Playwright pass.
+- **Unfinished:** Once something is in the cart, the sticky "View cart" bar covers the bottom of the plate on phones. Not checked on a real phone.
+
+## 2026-11-29 | claude-session-014d
+- **What changed:** Headings switched back to Playfair Display; Karla stays for body (D040). Hero biryani plate is now at most `100dvh - 7rem` wide (navbar plus padding), and hero vertical padding went from 48 px to 24 px, so the full plate shows on the first screen.
+- **Files touched:** `app/layout.tsx`, `app/globals.css`, `components/site/hero/{Hero,HeroStage}.tsx`; brain `07`, `10`, `11`, `14`.
+- **Why:** Owner screenshot: small-caps headings looked robotic, and the plate was cut off below the navbar.
+- **Verified:** browser pane, plate fully inside the viewport at 1778x888 (208 to 744), 1366x657 (93 to 629), 1185x592 (88 to 568), 1024x768; lint, typecheck, prettier clean; 12/12 Playwright pass.
+- **Unfinished:** On phones the plate sits below the buttons (stacked layout), so it needs a short scroll; not changed. A stray `next dev` (PID 23460, port 3001) kept running after the preview was stopped.
+
+## 2026-11-29 | claude-session-014c
+- **What changed:** Fonts switched to Playfair Display SC (headings) and Karla (body) (D039). CSS variables renamed `--font-playfair` to `--font-playfair-sc` and `--font-inter` to `--font-karla`.
+- **Files touched:** `app/layout.tsx`, `app/globals.css`; brain `07`, `10`, `11`, `14`.
+- **Why:** Owner picked the ui-ux-pro-max font pairing after a browser preview.
+- **Verified:** browser pane: both fonts load (Karla 200 to 800, Playfair Display SC 700), no horizontal overflow at desktop or 375 wide; lint, typecheck, prettier clean; 12/12 Playwright pass.
+- **Unfinished:** Long dish names now wrap to two lines more often on phones. `npm run test:e2e` runs `next build`, which stops a running dev server (it shares `.next`); restart the dev server after tests.
+
+## 2026-11-29 | claude-session-014b
+- **What changed:** Installed the `ui-ux-pro-max` skill (github.com/nextlevelbuilder/ui-ux-pro-max-skill, commit 75992e4) into the user's personal skills folder (`~/.claude/skills/ui-ux-pro-max`, not in this repo). Scripts reviewed first: Python standard library only, local CSV search, no network. Ran its pre-delivery checklist against the site and fixed: buttons now show the pointer cursor (Tailwind v4 resets it), footer contact links and the navbar logo link are now 44 px tap targets, journey progress dots are visible on the light page. Fixed the token test, which still expected the dark background.
+- **Files touched:** `app/globals.css`, `components/site/{Navbar,Footer}.tsx`, `components/site/journey/Journey.tsx`, `tests/smoke.spec.ts`; brain `07`, `11`.
+- **Why:** Owner asked to add the skill and use it on the website.
+- **Verified:** in-page audit at 1024: 0 buttons without pointer, 0 links or buttons under 44 px, no text contrast failures (one false positive on a screen-reader-only label), no images without alt, no emoji; no horizontal overflow at 375, 768, 1024, 1440. Lint, typecheck, prettier clean; 12/12 Playwright pass on a fresh build. Correction to session 014: its "12/12 pass" ran against an older build (the token test could not have passed), so that run did not cover the light theme.
+- **Not applied (needs owner OK, rule 8):** the skill's design-system output suggested red #DC2626 as primary, a pink-tinted background and Playfair Display SC + Karla fonts. These change the approved direction, so they were not applied.
+- **Unfinished:** Categories with no photo show an empty arch frame, more noticeable on the light page (K029).
+
+## 2026-11-29 | claude-session-014
+- **What changed:** Site switched from dark to a light cream theme (D038), inspired by yoursbakerycafe.com. Navbar is always solid dark (scroll listener removed, now a server component) and the footer is dark, both through a `.theme-dark` token scope. Cart backdrop uses the new `color-scrim` token.
+- **Files touched:** `app/globals.css`, `components/site/{Navbar,Footer}.tsx`, `components/site/cart/CartSheet.tsx`; brain `07`, `10`, `11`, `12`.
+- **Why:** Owner said the site felt too dark and nothing was visible; approved a browser preview of the light look.
+- **Verified:** lint, typecheck, prettier clean; 12/12 Playwright pass; browser pane at desktop and 375 wide: hero, signature dishes, menu, cart sheet, footer all readable; no console errors.
+- **Unfinished:** Not checked on a real phone. Admin pages not reviewed in the light theme. `npm run test:e2e` left `.next` built with the mock (K021); rebuild before deploying locally. The token name `cream` now means "primary text" (dark brown on the page).
 
 ## 2026-11-29 | claude-session-013
 - **What changed:** Created the git repository (branch `main`) and the first commit `f21ccfa` with all project files (96 files). `.gitignore` keeps out `node_modules`, `.next`, `.env*` (except `.env.example`), test output and `.vercel`.
