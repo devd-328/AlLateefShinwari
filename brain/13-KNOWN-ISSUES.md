@@ -37,7 +37,7 @@ status: DRAFT
 | K026 | Bug (pre-existing) | A menu card 3D model that fails to load (bad model_url) crashes the whole page to an error screen: there is no error boundary around the R3F scenes. Only reachable with Supabase items that have model_url. | RESOLVED (session 009: SceneBoundary in components/three/SiteCanvas.tsx; the card keeps its photo; a loader log line remains) |
 | K027 | Limitation | Opening a direct `#cat-...` link highlights the right chip only after the first scroll event (the spy runs on scroll). | OPEN |
 | K028 | Tech debt | `next start` keeps old optimized images in `.next/cache/images` after a file under `public/` is replaced with the same name. Delete that folder (done once in session 008) or rename files when swapping photos. | OPEN |
-| K029 | Limitation | Menu items have no individual photos or descriptions; one photo per category from the owner's sheets. Rolls, Raita & Salad and Beverages have no photo. | OPEN |
+| K029 | Limitation | Menu items now have Pexels stock photos (D044), which are look-alikes, not the restaurant's own dishes. Only the disposable glass has none. Items still have no descriptions. | OPEN |
 | K030 | Limitation | Mobile app references from Mobbin could not be used: the Mobbin connector needs a paid plan. Cart UI follows common food delivery patterns instead. | OPEN |
 | K031 | Limitation | Orders are not stored. The customer must tap Send in WhatsApp; if they do not, the restaurant never sees the order. Fix: orders table + admin list once 05 is approved (F22). | OPEN |
 | K032 | Ambiguity | Delivery charges and minimum order are unknown; the cart says "Delivery charges, if any, are confirmed by the restaurant". | OPEN |

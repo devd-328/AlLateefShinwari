@@ -7,6 +7,27 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-11-29 | claude-session-014j
+- **What changed:** Brain Masala now shows `brain-masala.webp` (Pexels 32825911, a minced masala with green chillies in a karahi bowl), a look-alike chosen by the owner instead of the watermarked Food Fusion photo.
+- **Files touched:** `lib/menu-static.ts`, `public/images/menu/items/brain-masala.webp`; brain `06`, `10`, `11`, `13`, `14`.
+- **Why:** Owner chose "Use a stock look-alike".
+- **Verified:** dev server: the Brain Masala photo loads (HTTP 200). Typecheck and prettier clean. Playwright not rerun (mapping-only change).
+- **Unfinished:** Disposable Glass is the only item without a photo. Not committed.
+
+## 2026-11-29 | claude-session-014i
+- **What changed:** 1 L / 1.5 L Cold Drink use `cold-drink.webp` (Pexels 8879617, iced cola glass) and 345 ml Drink uses `drink-can.webp` (Pexels 6920721, red can with no brand logo). The Brain Masala photo the owner sent was not added: it is watermarked "Copyright FoodFusion.com".
+- **Files touched:** `lib/menu-static.ts`, `public/images/menu/items/{cold-drink,drink-can}.webp`; brain `10`, `11`, `13`, `14`.
+- **Why:** Owner asked for cold drink photos and a Brain Masala photo.
+- **Verified:** dev server: all five beverage photos with a file load (HTTP 200). Typecheck and prettier clean. Playwright not rerun (mapping-only change).
+- **Unfinished:** Brain Masala still has no photo, waiting on the owner's own photo or Food Fusion's permission. Not committed.
+
+## 2026-11-29 | claude-session-014h
+- **What changed:** Every menu item except five now shows a photo (D044): 33 Pexels stock photos, cropped to 800x600 and saved as WebP (1.5 MB total) in `public/images/menu/items/`, assigned per item by name rules (`itemPhoto` in `lib/menu-static.ts`). Deleted the temporary `public/_photo-sheet.html`.
+- **Files touched:** `lib/menu-static.ts`, `public/images/menu/items/*.webp` (33 new); brain `06`, `10`, `11`, `13`, `14`.
+- **Why:** Owner asked for a picture on every item, with no credits, for promotion.
+- **Verified:** a script printed all 71 item-to-photo matches (all correct, every file exists); browser pane on the dev server: menu photos load, none broken, no horizontal overflow. Lint, typecheck, prettier clean; 12/12 Playwright pass.
+- **Unfinished:** No photo for Brain Masala, cold drinks, 345 ml drink, disposable glass. Photos are stock look-alikes, not the restaurant's food. Not committed.
+
 ## 2026-11-29 | claude-session-014g
 - **What changed:** New `/checkout` page (D043) with a details form and an order summary, styled after yoursbakerycafe.com/guestcheckout. Added optional Alternate mobile (validated if filled) and Nearest landmark; Notes became Delivery instructions; the WhatsApp message includes them only when filled. Cart drawer lost its form and "Order sent" steps; its Checkout button links to the page. Cart bar hidden on /checkout; navbar cart button scrolls to the order card there; navbar links now `/#...` via next/link. After sending, the page scrolls to the top to show the confirmation.
 - **Files touched:** `app/(site)/checkout/page.tsx` (new), `components/site/cart/Checkout.tsx` (new), `components/site/cart/{CartSheet,CartBar}.tsx`, `components/site/Navbar.tsx`, `lib/cart.ts`, `tests/smoke.spec.ts`; brain `04`, `06`, `10`, `11`, `15`.
