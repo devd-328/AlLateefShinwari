@@ -1,0 +1,46 @@
+---
+file: 13-KNOWN-ISSUES.md
+last_updated: 2026-11-29
+updated_by: claude-session-012
+status: DRAFT
+---
+
+# Known Issues
+
+| # | Type | Issue | Status |
+|---|---|---|---|
+| K001 | Limitation | Logo exists only as a 960x960 JPG with black background (no transparency, no vector). Unsuitable for crisp scaling or non-black backgrounds. | OPEN |
+| K002 | Conflict | Logo uses metallic shine and flame styling; rule 12 forbids glow/neon on the site. Need owner guidance on how far to echo the logo. | OPEN |
+| K003 | Ambiguity | Logo wordmark reads "AlLateefShinwari"; identifier is "ALLateefShinwari". Display name confirmed as "Al Lateef Shinwari" (D007). | RESOLVED |
+| K004 | Ambiguity | Karahi and handi have two price columns; assumed half and full, unconfirmed. Schema handles it with free-text variant labels (05), so the answer no longer blocks the database. | OPEN |
+| K005 | Limitation | GLB compression toolchain is not yet an approved dependency. Fonts are installed but the design system is still [ASSUMED]. | OPEN |
+| K006 | Security | `npm audit`: 4 moderate vulns via shadcn CLI -> ts-morph -> minimatch. CLI tooling only, not shipped to the browser. `npm audit fix --force` would change shadcn major; not applied. | OPEN |
+| K007 | Limitation | `/admin` has no auth guard yet (F07). Do not put real data behind it. | OPEN |
+| K008 | Ambiguity | `<html lang="en">` until site language is decided. | OPEN |
+| K009 | Tech debt | `LayoutProps` type is generated; run `npm run typecheck` (does `next typegen`) not bare `tsc`. | OPEN |
+| K010 | Performance | On throttled mobile (slow 4G + 4x CPU) the 3D karahi appears after about 15.5 s (260 KB gzip of three/R3F/drei plus a 220 KB GLB). Text and buttons paint by 2 s and the loader shows meanwhile. Options: smaller drei imports, Draco/Meshopt GLB, or showing the poster under the loader. | RESOLVED (session 010: 3D removed, D033) |
+| K011 | Tech debt | The single Canvas lives in the hero. S2/S3 must reuse it (site-level Canvas + drei `View`), not add a second one. | RESOLVED (session 006, D019) |
+| K012 | Limitation | Device tilt works on Android only. iOS needs `DeviceOrientationEvent.requestPermission()` from a tap (`shortcut:` comment in `components/site/hero/hero-input.ts`). | RESOLVED (session 011: device tilt removed, D036) |
+| K013 | Limitation | "View Menu" links to `/menu`, which does not exist yet (404). | RESOLVED (session 006: links to the `#menu` section) |
+| K014 | Placeholder | All four dish GLBs are placeholders. Hero and journey now use real photos (D025), so the GLBs are unused for now. | RESOLVED (session 010: GLBs deleted, D033) |
+| K015 | Tech debt | R3F 9.8.2 triggers a three.js console warning "THREE.Clock: This module has been deprecated" from inside the library. Harmless. | RESOLVED (session 010: R3F removed) |
+| K016 | Ambiguity | WhatsApp prefilled message wording is [ASSUMED] (15-CONTENT). | OPEN |
+| K017 | Performance | Emulated mobile (slow 4G + 4x CPU) LCP is 3.3 to 4.1 s, over the 2.5 s budget. The LCP is the hero h1; first paint waits on a ~2.9 s first layout spent on text shaping (trace in 16). Not JS, not web fonts. Verify on a real phone / Lighthouse before optimizing. | OPEN |
+| K018 | Blocked | The menu reads Supabase, but no database exists (05 awaiting approval, Q1 to Q10). | RESOLVED for display (D028: static owner menu); admin editing still blocked |
+| K019 | Placeholder | Journey one-line copy is [TBD] and shows as "[TBD]" on the live site (15-CONTENT). | RESOLVED (session 009: [ASSUMED] copy from menu items, 15-CONTENT) |
+| K020 | Limitation | Menu photos from Supabase Storage are untested: `next.config.ts` allows only `<NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/images/**`, and the test mock has no photos. | OPEN |
+| K021 | Tech debt | `npm run test:e2e` leaves `.next` built against the mock Supabase. Run `npm run build` with real env vars before deploying (Vercel builds fresh, so production is unaffected). | OPEN |
+| K022 | Limitation | A mouse-hovered menu card keeps its model if the page scrolls away under a still mouse (pointerleave fires on the next mouse move). Harmless. | RESOLVED (session 010: card 3D removed) |
+| K023 | Tech debt | Unused since D025: `HeroScene`, `JourneyScene` (components/three/scenes.tsx), `Steam.tsx`, `hero-input.ts`, `HeroLoader.tsx`, `HeroBackdrop` stays in use. `scripts/capture-posters.mjs`, `screenshot-site.mjs` and `measure-site.mjs` still wait for 3D hero/journey and will hang. Delete or restore once the owner decides on 3D. | RESOLVED (session 010: dead code deleted, scripts fixed, D033) |
+| K024 | Performance | In 3D mode the site Canvas (about 260 KB gzip of three/R3F/drei) still loads even with no menu card models. Mount it only when a card slot registers. | RESOLVED (session 010: Canvas removed) |
+| K025 | Ambiguity | License of the owner's biryani PSD is unknown (14-ASSETS). | OPEN |
+| K026 | Bug (pre-existing) | A menu card 3D model that fails to load (bad model_url) crashes the whole page to an error screen: there is no error boundary around the R3F scenes. Only reachable with Supabase items that have model_url. | RESOLVED (session 009: SceneBoundary in components/three/SiteCanvas.tsx; the card keeps its photo; a loader log line remains) |
+| K027 | Limitation | Opening a direct `#cat-...` link highlights the right chip only after the first scroll event (the spy runs on scroll). | OPEN |
+| K028 | Tech debt | `next start` keeps old optimized images in `.next/cache/images` after a file under `public/` is replaced with the same name. Delete that folder (done once in session 008) or rename files when swapping photos. | OPEN |
+| K029 | Limitation | Menu items have no individual photos or descriptions; one photo per category from the owner's sheets. Rolls, Raita & Salad and Beverages have no photo. | OPEN |
+| K030 | Limitation | Mobile app references from Mobbin could not be used: the Mobbin connector needs a paid plan. Cart UI follows common food delivery patterns instead. | OPEN |
+| K031 | Limitation | Orders are not stored. The customer must tap Send in WhatsApp; if they do not, the restaurant never sees the order. Fix: orders table + admin list once 05 is approved (F22). | OPEN |
+| K032 | Ambiguity | Delivery charges and minimum order are unknown; the cart says "Delivery charges, if any, are confirmed by the restaurant". | OPEN |
+| K033 | Tech debt | The checkout test lets the popup load wa.me (fake test data only, no message is sent). | OPEN |
+| K034 | Tech debt | Five installed packages are not imported anywhere: framer-motion, @tanstack/react-table, react-hook-form, @hookform/resolvers, zod. They do not reach the browser bundle; removal needs owner approval (rule 9). | OPEN |
+| K035 | Limitation | No social share image (`opengraph-image`) or `metadataBase`; WhatsApp/Facebook link previews show title and description only. | OPEN |

@@ -1,0 +1,47 @@
+---
+file: 14-ASSETS.md
+last_updated: 2026-11-29
+updated_by: claude-session-012
+status: DRAFT
+---
+
+# Assets
+
+## Images
+| Path | Description | Source | License | Size | Tag |
+|---|---|---|---|---|---|
+| images/allateefshinwari.jpg | Restaurant logo, 960x960 JPG, black background (original) | [TBD] (owner provided?) | [TBD] | 101,701 bytes | [CONFIRMED] exists |
+| public/images/allateefshinwari.jpg | Copy of the logo served by the site (hero, loader), shown clipped to a circle | same as above | same | 101,701 bytes | [CONFIRMED] |
+| public/images/hero-biryani.webp | Hero image: chicken biryani plate, 1200x1200 WebP with transparent background, cut from the owner PSD with a circular mask (the PSD's cutout layer is a smart object Pillow cannot read) | Owner-supplied `176b53ef-e721-4005-b26a-5a264a7e0eaf.psd` (2026-11-23) | [TBD] ask owner where the PSD came from (looks like a stock cutout) | 232,200 bytes | [CONFIRMED] |
+| public/images/journey-karahi.jpg | Journey stop 1, mutton karahi, 900x900 crop | "A rich, thick mutton karahi curry" by Mohammed Kateregga, https://wordpress.org/photos/photo/6176a27016/ | CC0 | 153,362 bytes | [CONFIRMED] |
+| public/images/journey-tikka.jpg | Journey stop 2, chicken tikka, 900x900 crop | "Chicken Tikka Kebab from Zupadi", WordPress Photo Directory via Openverse id 63bd9ba2-ba03-4b95-898c-81f2afddefdf | CC0 (no credit required) | 171,366 bytes | [CONFIRMED] |
+| public/images/journey-naan.jpg | Journey stop 3, garlic naan, 900x900 crop | "Food, garlic naan", WordPress Photo Directory via Openverse id b97bba94-e819-4ae6-adec-342744eaeb2c | CC0 | 150,744 bytes | [CONFIRMED] |
+| public/images/journey-kunafa.jpg | Journey stop 4, kunafa, 600x600 crop | "Kunefe", Flickr via Openverse id 315234c7-fa13-4f18-bf0d-ee51dd78dadd | CC0 | 80,260 bytes | [CONFIRMED] |
+| public/images/menu/*.jpg (11 files: al-lateef-special, karahi, mutton, handi, bbq, tandoor, fast-food, broast, sandwiches, starters, desserts) | Menu category header photos, circles cropped from the owner menu sheets | Owner `menu/menu1-4.jpg` | [TBD] same as the sheets (they look like stock photos) | 20 to 40 KB each | [CONFIRMED] |
+| menu/menu1.jpg to menu4.jpg | Owner printed menu, 4 pages (source of `lib/menu-static.ts`) | Owner-supplied 2026-11-23 | Owner | 145 to 165 KB each | [CONFIRMED] |
+
+Deleted 2026-11-23 (session 007): `public/images/hero-poster.png` and `public/images/journey-{karahi,tikka,naan,kunafa}.png` (placeholder 3D captures, replaced by the photos above). `scripts/capture-posters.mjs` would recreate them but is now obsolete.
+
+## 3D models (GLB)
+| Path | Description | Source | License | Size (max 3 MB) |
+|---|---|---|---|---|
+
+Real karahi, tikka, naan and kunafa models: not supplied yet [TBD]. Menu item models will come from the Supabase `models` bucket via `model_url`. Source (commission, buy, photogrammetry) [TBD].
+
+## Fonts
+| Family | Source | License |
+|---|---|---|
+| Playfair Display (in use via next/font/google, self-hosted at build; design approval [ASSUMED]) | Google Fonts | OFL |
+| Inter (in use via next/font/google, self-hosted at build; design approval [ASSUMED]) | Google Fonts | OFL |
+
+## Icons
+| Set | Source | License |
+|---|---|---|
+| lucide-react 1.76.0 (in use: `Flame` spice tag, `UtensilsCrossed` photo placeholder) | npm | ISC |
+
+Credits line removed from the footer on owner request (2026-11-23); every photo now in use needs no attribution.
+
+
+Deleted 2026-11-29 (session 010, D033): `public/models/{karahi,tikka,naan,kunafa}-placeholder.glb` and the script that generated them.
+
+Added 2026-11-29 (session 012): `app/icon.jpg`, a copy of `public/images/allateefshinwari.jpg` (960x960, black background), used by Next.js as the browser tab icon.

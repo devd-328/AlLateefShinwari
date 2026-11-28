@@ -1,0 +1,146 @@
+---
+file: 07-DESIGN-SYSTEM.md
+last_updated: 2026-11-20
+updated_by: claude-session-003
+status: DRAFT
+---
+
+# Design System
+
+Implementation: all tokens below live in `app/globals.css` (see 04 Styling). Spacing maps to Tailwind classes per D008.
+
+Direction: dark and rich, derived from the logo (black background, gold script, red accents, cream or white text) [CONFIRMED source]. Every value below is a proposal [ASSUMED] pending owner approval (see D006).
+
+## Hard rules [CONFIRMED] (rule 12)
+- Use tokens only. No hardcoded colors or spacing.
+- Flat solid colors. No glow, no neon, no glowing gradients.
+- No colored outer shadows. Shadows are neutral black only.
+- No em dashes in any copy or content.
+- The logo's metallic shine and flame are not echoed as glow effects on the site.
+- Any open modal, sheet, drawer, menu or toggle panel locks the page behind it (no background scroll). Use a native `<dialog>` or add `data-scroll-lock` to the open panel; `app/globals.css` and Lenis `autoToggle` do the rest. [CONFIRMED] owner instruction 2026-11-29
+
+## Colors [ASSUMED]
+| Token | Hex | Use |
+|---|---|---|
+| color-bg | #121110 | Page background (charcoal black) |
+| color-surface | #1C1A18 | Cards, nav, footer |
+| color-surface-raised | #262320 | Hover surface, inputs, dialogs |
+| color-border | #3A3530 | Hairlines, card and input borders |
+| color-gold | #D4A537 | Headings accent, primary button, links, icons |
+| color-gold-hover | #E0B44A | Primary button hover (solid swap, no glow) |
+| color-gold-pressed | #B88F2C | Primary button active |
+| color-red | #9E1B1B | Accent: badges, secondary button, small highlights |
+| color-red-hover | #B32222 | Secondary button hover |
+| color-cream | #F5EDE0 | Primary text, headings on dark |
+| color-text-muted | #A39B8F | Secondary text, captions, placeholders |
+| color-on-gold | #121110 | Text on gold fills |
+| color-on-red | #F5EDE0 | Text on red fills |
+| color-focus | #D4A537 | Focus ring (solid outline, not a glow) |
+| color-success | #3F7D4E | Admin success state |
+| color-warning | #C98A1B | Admin warning state |
+| color-danger | #C0392B | Admin error state |
+
+Contrast (computed, WCAG 2): cream on bg about 16:1, muted on bg about 6.8:1, charcoal on gold about 8.2:1, cream on red about 6.8:1. All pass AA for body text. Red is not used for body text on the dark background.
+
+Mountain silhouette layers (hero parallax, flat fills only) [ASSUMED]:
+| Token | Hex |
+|---|---|
+| color-mountain-far | #2A2622 |
+| color-mountain-mid | #1F1C19 |
+| color-mountain-near | #161412 |
+
+## Typography [ASSUMED]
+| Token | Family | Use | Fallback |
+|---|---|---|---|
+| font-display | Playfair Display (Google Fonts, OFL) | Headings, dish names | Georgia, serif |
+| font-body | Inter (Google Fonts, OFL) | Body, UI, admin | system-ui, sans-serif |
+
+Urdu script support is [TBD] until language is decided.
+
+Type scale (rem, 1rem = 16px):
+| Token | Size | Line height | Weight | Family |
+|---|---|---|---|---|
+| text-xs | 0.75 | 1.5 | 400 | body |
+| text-sm | 0.875 | 1.5 | 400 | body |
+| text-base | 1 | 1.6 | 400 | body |
+| text-lg | 1.125 | 1.6 | 500 | body |
+| text-xl | 1.5 | 1.3 | 600 | display |
+| text-2xl | 2 | 1.2 | 600 | display |
+| text-3xl | 2.75 | 1.1 | 700 | display |
+| text-hero | clamp(2.75rem, 7vw, 5.5rem) | 1.05 | 700 | display |
+
+## Spacing [ASSUMED]
+4px base.
+| Token | Value |
+|---|---|
+| space-1 | 4px |
+| space-2 | 8px |
+| space-3 | 12px |
+| space-4 | 16px |
+| space-5 | 24px |
+| space-6 | 32px |
+| space-7 | 48px |
+| space-8 | 64px |
+| space-9 | 96px |
+| space-10 | 128px |
+
+Page gutter: space-4 on mobile, space-6 on tablet, space-7 on desktop. Max content width: 1200px.
+
+## Radius [ASSUMED]
+| Token | Value | Use |
+|---|---|---|
+| radius-sm | 4px | Badges, inputs |
+| radius-md | 8px | Buttons |
+| radius-lg | 16px | Cards, dialogs |
+| radius-full | 9999px | Pills, icon buttons |
+
+## Shadows [ASSUMED]
+Neutral black only. No colored or glowing shadows.
+| Token | Value |
+|---|---|
+| shadow-sm | 0 1px 2px rgba(0, 0, 0, 0.30) |
+| shadow-md | 0 4px 12px rgba(0, 0, 0, 0.35) |
+| shadow-lg | 0 12px 32px rgba(0, 0, 0, 0.45) |
+
+On the dark background, separation comes mainly from surface color steps and color-border; shadows add depth only.
+
+## Components [ASSUMED]
+
+### Button
+| Variant | Background | Text | Border | Hover | Active |
+|---|---|---|---|---|---|
+| Primary | color-gold | color-on-gold | none | color-gold-hover | color-gold-pressed |
+| Secondary | color-red | color-on-red | none | color-red-hover | color-red |
+| Ghost | transparent | color-cream | 1px color-border | border color-gold, text color-gold | color-surface-raised |
+
+- Size: height 44px min (touch target), padding space-3 space-5, radius-md, font-body text-base weight 600.
+- Focus: 2px solid color-focus outline, 2px offset.
+- Disabled: 40% opacity, no hover change.
+- Motion: background-color over duration-fast ease-standard. No scale bounce.
+
+### Card (incl. MenuCard)
+- Background color-surface, 1px color-border, radius-lg, padding space-5, shadow-sm.
+- Hover / focus-within: background color-surface-raised, shadow-md, translateY(-2px) over duration-base ease-standard.
+- MenuCard: 3D model area on top (see 08 scene S3), dish name in font-display text-xl color-cream, description text-sm color-text-muted, price in color-gold. Karahi and handi cards show two price columns (labels [ASSUMED] Half / Full).
+- Badge (e.g. Al Lateef Special): color-red fill, color-on-red text, radius-sm, text-xs uppercase.
+
+### Input
+- Background color-surface-raised, 1px color-border, radius-sm, height 44px, padding space-3, text color-cream, placeholder color-text-muted.
+- Focus: border color-gold plus 2px solid color-focus outline. No glow.
+- Error: border color-danger, helper text text-sm color-danger below.
+- Label: text-sm color-cream weight 500, space-2 above the field.
+
+## Motion tokens [ASSUMED]
+| Token | Value | Use |
+|---|---|---|
+| duration-instant | 100ms | Press feedback |
+| duration-fast | 150ms | Color changes, hovers |
+| duration-base | 250ms | Card lift, menu open |
+| duration-slow | 400ms | Section reveals |
+| duration-scene | 1200ms | 3D camera moves not tied to scroll |
+| ease-standard | cubic-bezier(0.2, 0, 0, 1) | Default UI |
+| ease-emphasized | cubic-bezier(0.3, 0, 0, 1) | Entrances, reveals |
+| ease-exit | cubic-bezier(0.4, 0, 1, 1) | Exits |
+| ease-drift | sine.inOut (GSAP) | Ambient loops, camera drift |
+
+Reduced motion [CONFIRMED]: under `prefers-reduced-motion: reduce`, all non-essential motion is off. Durations collapse to 0ms except color changes (duration-fast). No parallax, no drift, no ambient loops.

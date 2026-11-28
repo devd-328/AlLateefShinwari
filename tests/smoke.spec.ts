@@ -1,0 +1,196 @@
+import { expect, test } from "@playwright/test";
+
+test("home renders the display name and tagline", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Al Lateef Shinwari");
+  await expect(page.locator("main").getByText("Traditional, Tasty, Always Fresh")).toBeVisible();
+});
+
+test("admin route exists and is not indexable", async ({ page }) => {
+  await page.goto("/admin");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Admin");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
+test("design tokens are applied", async ({ page }) => {
+  await page.goto("/");
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(bg).toBe("rgb(18, 17, 16)"); // color-bg #121110
+});
+
+test.describe("hero", () => {
+  test("Order Now jumps to the menu and Call uses the confirmed number", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Order Now" })).toHaveAttribute("href", "#menu");
+    await expect(page.getByRole("link", { name: "Call 0303 2866112" })).toHaveAttribute(
+      "href",
+      "tel:+923032866112",
+    );
+  });
+
+  test("hero shows the biryani photo and the journey stage shows four dish photos", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator("[data-hero-mode=photo] img")).toBeVisible();
+    await expect(page.locator('[data-journey-mode="pinned"] [data-journey-stage] img')).toHaveCount(
+      4,
+    );
+    await expect(page.locator("canvas")).toHaveCount(0); // 3D removed (D031)
+  });
+
+  test("reduced motion shows the hero photo and stacked journey", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.locator("[data-hero-mode=photo] img")).toBeVisible();
+    await expect(page.locator('[data-journey-mode="stacked"]')).toBeVisible();
+    await context.close();
+  });
+});
+
+test.describe("journey", () => {
+  test("shows the four stops with their one-line copy and no [TBD]", async ({ page }) => {
+    await page.goto("/");
+    const journey = page.locator("[data-journey-mode]");
+    for (const name of ["Karahi", "BBQ Tikka", "Tandoor Naan", "Kunafa"]) {
+      // Inactive pinned panels are aria-hidden, so match the h2 elements directly.
+      await expect(journey.locator("h2", { hasText: new RegExp(`^${name}$`) })).toHaveCount(1);
+    }
+    await expect(journey.getByText("[TBD]")).toHaveCount(0);
+    await expect(journey.getByText("fresh from the tandoor", { exact: false })).toHaveCount(1);
+  });
+});
+
+// Menu data comes from tests/mock-supabase.mjs (fake fixture rows).
+test.describe("menu", () => {
+  test("category chips, variants with PKR prices, veg and spice tags", async ({ page }) => {
+    await page.goto("/#menu");
+    const menu = page.locator("#menu");
+    const chips = menu.getByRole("list", { name: "Menu categories" });
+    await expect(chips.getByRole("link", { name: "Test Category A" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    const card = menu.locator("article", { hasText: "Test Item Two Prices" });
+    await expect(card.getByText("Half")).toBeVisible();
+    await expect(card.getByText("Rs 1,200")).toBeVisible();
+    await expect(card.getByText("Rs 2,300")).toBeVisible();
+    await expect(card.getByRole("img", { name: "Spice level 2 of 3" })).toBeVisible();
+    const veg = menu.locator("article", { hasText: "Test Item Veg Unavailable" });
+    await expect(veg.getByText("Veg", { exact: true })).toBeVisible();
+    await expect(veg.getByText("Unavailable", { exact: true })).toBeVisible();
+
+    await chips.getByRole("link", { name: "Test Category B" }).click();
+    await expect(menu.getByText("Test Item B", { exact: true })).toBeVisible();
+    await expect(chips.getByRole("link", { name: "Test Category B" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await expect(menu.getByText("Rs 99")).toBeVisible();
+  });
+});
+
+test("navbar links jump to sections", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  for (const [name, id] of [
+    ["Signature", "dishes"],
+    ["Menu", "menu"],
+    ["Contact", "contact"],
+  ]) {
+    await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("href", `#${id}`);
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  }
+});
+
+test.describe("cart and COD checkout", () => {
+  test("add, change quantity, suggestions, and the cart survives a reload", async ({ page }) => {
+    await page.goto("/#menu");
+    const menu = page.locator("#menu");
+    await menu.getByRole("button", { name: "Add Test Item Two Prices (Half) to cart" }).click();
+    await menu.getByRole("button", { name: "One more Test Item Two Prices (Half)" }).click();
+    await menu.getByRole("button", { name: "Add Test Item B (Regular) to cart" }).click();
+    await expect(page.getByRole("button", { name: "Open cart, 3 items" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /View cart/ })).toContainText("Rs 2,499");
+
+    await page.reload();
+    await page.getByRole("button", { name: "Open cart, 3 items" }).click();
+    const sheet = page.getByRole("dialog", { name: "Your cart" });
+    await expect(sheet.getByRole("list", { name: "Items in your cart" }).locator("li")).toHaveCount(
+      2,
+    );
+    // Suggestions: drinks not already in the cart; items under Rs 50 are never suggested.
+    await expect(sheet.getByText("Complete your meal")).toBeVisible();
+    await expect(sheet.getByText("Test Glass")).toHaveCount(0);
+    await sheet.getByRole("button", { name: "Add Test Drink to cart" }).click();
+    await expect(sheet.getByText("Total (4 items)")).toBeVisible();
+    await expect(sheet.getByText("Rs 2,619")).toBeVisible();
+
+    // Rule (brain/07): an open modal locks the page behind it.
+    const y = await page.evaluate(() => scrollY);
+    await page.mouse.move(5, 5);
+    await page.mouse.wheel(0, 2000);
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => scrollY)).toBe(y);
+
+    await sheet.getByRole("button", { name: "Remove Test Item B (Regular)" }).click();
+    await expect(sheet.getByText("Total (3 items)")).toBeVisible();
+  });
+
+  test("checkout validates details and sends the full order to the restaurant WhatsApp", async ({
+    page,
+  }) => {
+    await page.goto("/#menu");
+    await page
+      .locator("#menu")
+      .getByRole("button", { name: "Add Test Item Two Prices (Full) to cart" })
+      .click();
+    await page.getByRole("button", { name: /View cart/ }).click();
+    await page.getByRole("button", { name: "Checkout" }).click();
+    const sheet = page.getByRole("dialog", { name: "Delivery details" });
+    const place = sheet.getByRole("button", { name: "Place order on WhatsApp" });
+
+    await place.click();
+    await expect(sheet.getByText("Please enter your name.")).toBeVisible();
+    await expect(sheet.getByLabel("Full name")).toBeFocused();
+    await sheet.getByLabel("Full name").fill("Test Customer");
+    await sheet.getByLabel("Mobile number").fill("12345");
+    await sheet.getByLabel("Delivery address").fill("House 1, Street 2, Test Block");
+    await place.click();
+    await expect(sheet.getByText("Enter a mobile number like 0300 1234567.")).toBeVisible();
+    await sheet.getByLabel("Mobile number").fill("0300 1234567");
+
+    const popup = page.waitForEvent("popup");
+    await place.click();
+    const url = new URL((await popup).url());
+    // WhatsApp may redirect (api.whatsapp.com); the number and text survive in the URL.
+    expect(url.href).toContain("923032866112");
+    const text = url.searchParams.get("text")!;
+    expect(text).toContain("1 x Test Item Two Prices (Full) = Rs 2,300");
+    expect(text).toContain("Total: Rs 2,300");
+    expect(text).toContain("Payment: Cash on delivery");
+    expect(text).toContain("Name: Test Customer");
+    expect(text).toContain("Phone: 0300 1234567");
+    expect(text).toContain("Address: House 1, Street 2, Test Block");
+
+    await expect(page.getByRole("dialog", { name: "Order sent" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Open cart, 0 items" })).toBeVisible();
+  });
+});
+
+test("footer shows confirmed contact facts, a maps link, and no hours", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator("footer");
+  await expect(
+    footer.getByText("Gulshan e Iqbal Block 11, Karachi 75300", { exact: false }),
+  ).toBeVisible();
+  await expect(footer.getByRole("link", { name: "0303 2866112" })).toHaveAttribute(
+    "href",
+    "tel:+923032866112",
+  );
+  await expect(footer.getByRole("link", { name: "allateeffood@gmail.com" })).toBeVisible();
+  const maps = await footer.getByRole("link", { name: "Open in Google Maps" }).getAttribute("href");
+  expect(maps).toMatch(/^https:\/\/www\.google\.com\/maps\/search\//);
+  await expect(footer.getByText(/hours/i)).toHaveCount(0);
+});

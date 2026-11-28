@@ -1,0 +1,110 @@
+---
+file: 11-CHANGELOG.md
+last_updated: 2026-11-29
+updated_by: claude-session-012
+status: CONFIRMED
+---
+
+# Changelog (newest first)
+
+## 2026-11-29 | claude-session-012
+- **What changed:** Pre-deploy cleanup: deleted `.next`, `test-results`, `tsconfig.tsbuildinfo`, `node_modules/.cache` and verified the npm cache. Added `app/icon.jpg` (copy of the logo) so the site has a browser tab icon. Added a `prod` entry to `.claude/launch.json` (`npm run start`). Final clean production build left in `.next` (not the test build, K021).
+- **Files touched:** `app/icon.jpg` (new), `.claude/launch.json`; brain `11`, `12`, `13`, `14`.
+- **Why:** Owner asked to clear caches, fix issues and prepare for Vercel.
+- **Verified:** clean `npm run build` with no Supabase env vars (no warnings; `/` prerendered static, revalidate 1m); lint, typecheck, prettier clean; 12/12 Playwright pass; `next start` checked in the browser pane: 71 cards in 14 categories, no broken images, `/icon.jpg` 200, `/admin` 200 (noindex placeholder), clean server log. `npm audit`: same 4 moderate (K006, shadcn CLI only).
+- **Unfinished:** Not a git repo yet, so nothing is deployed. Unused packages remain (framer-motion, @tanstack/react-table, react-hook-form, @hookform/resolvers, zod); removing them needs owner OK (rule 9). No social share image or `metadataBase`.
+
+## 2026-11-29 | claude-session-011c
+- **What changed:** New standing rule (owner): any open modal or toggle locks the page behind it. `app/globals.css` now locks on any open `<dialog>` or any element with `data-scroll-lock`; Lenis runs with `autoToggle: true` so smooth scrolling pauses too. Rule added to 07 hard rules.
+- **Files touched:** `app/globals.css`, `components/site/SmoothScroll.tsx`, `tests/smoke.spec.ts` (wheel scroll behind the open cart must not move the page); brain `07`, `11`.
+- **Why:** Owner instruction "if any modal or toggle is open then lock the bg".
+- **Verified:** browser pane, cart open: mouse wheel over the backdrop and the sheet left the page in place at desktop (Lenis on) and 375 wide; page scrolls again after closing. Playwright suite run below.
+- **Unfinished:** Not checked with real touch on iOS Safari.
+
+## 2026-11-29 | claude-session-011b
+- **What changed:** On phones (and with reduced motion) the signature dishes are now one swipeable row of compact cards (photo, name, line) under a "Signature Dishes" heading, instead of four stacked full-width photos with a left-aligned ornament under centered text. Tablet shows 2 columns, wide screens 4. Desktop with motion keeps the pinned cross-fade. Removed the unused scroll reveal in the journey.
+- **Files touched:** `components/site/journey/Journey.tsx`; brain `10`, `11`, `15`.
+- **Why:** Owner sent a phone screenshot: the section took about four screens and looked unstructured.
+- **Verified:** lint and typecheck clean; 12/12 Playwright tests pass; browser pane at 375 wide: section height 593 px (about one screen), no horizontal overflow, cards snap to center.
+- **Unfinished:** Not checked on a real phone. Heading "Signature Dishes" is [ASSUMED] copy.
+
+## 2026-11-29 | claude-session-011
+- **What changed:** Cart and cash on delivery checkout (D034): Add / quantity stepper on every price, navbar cart button with count, sticky "View cart" bar, bottom sheet (drawer on desktop) with items, "Complete your meal" suggestions (D035), total, then a form for name, mobile, address and notes, and "Place order on WhatsApp" that opens WhatsApp to the restaurant with the full order and clears the cart. Hero buttons are now "Order Now" and "Call 0303 2866112". Mobile fixes (D036): removed permanent GPU layers, scroll reveal and parallax loop on touch, throttled scroll spy, memoized cards; navbar no longer overflows at 320 px; empty tag rows no longer add space on cards.
+- **Files touched:** `lib/cart.ts` (new), `components/site/cart/{AddToCart,CartSheet,CartBar}.tsx` (new), `components/site/menu/{MenuCard,MenuSection,MenuTabs}.tsx`, `components/site/{Navbar,Footer,Depth}.tsx`, `components/site/hero/{Hero.tsx,HeroBackdrop.tsx,hero-input.ts}`, `app/(site)/layout.tsx`, `app/globals.css` (scroll lock), `lib/site.ts` (one `whatsappUrl` helper replaces the two prefilled ones), `tests/{smoke.spec.ts,mock-supabase.mjs}`; brain `06`, `10`, `11`, `12`, `13`, `15`, `16`.
+- **Why:** Owner asked for a cart before WhatsApp, COD with customer details sent to the owner, suggestions in the cart, and a fix for laggy, messy mobile layout.
+- **Verified:** lint and typecheck clean; 12/12 Playwright tests pass (2 new); manual run in the browser pane at 375, 320 and desktop widths (order message text checked with a stubbed `window.open`); `measure-site.mjs` run (16).
+- **Unfinished:** Orders are not stored and need the customer to tap Send (K031); delivery charges unknown (K032); mobile LCP still 3.1 s (K017); no real-phone test; Mobbin references unavailable (K030); checkout copy [ASSUMED].
+
+## 2026-11-29 | claude-session-010
+- **What changed:** Deleted all 3D code (D033): the site Canvas and scenes, steam, hero loader, slot store, `useThreeMode`, `readToken`, the four placeholder GLBs, the menu card "Show 3D model" toggle, and the packages three, @react-three/fiber, @react-three/drei, @types/three. The journey now chooses pinned or stacked from screen size and reduced motion. Fixed `measure-site.mjs` and `screenshot-site.mjs`, which waited for the 3D hero and hung. Added `.claude/launch.json` (dev server on port 3000).
+- **Files touched:** deleted `components/three/*`, `components/site/hero/HeroLoader.tsx`, `lib/{three-mode,three-slots,tokens}.ts`, `public/models/*.glb`, `scripts/{capture-posters,make-placeholder-models}.mjs`; edited `app/(site)/layout.tsx`, `components/site/journey/Journey.tsx` (`data-journey-mode` value "3d" is now "pinned"), `components/site/menu/MenuCard.tsx`, `components/site/hero/{Hero.tsx,hero-input.ts}` (comments), `lib/journey.ts`, `tests/{smoke.spec.ts,mock-supabase.mjs}`, `scripts/{measure-site,screenshot-site}.mjs`, `package.json`, `package-lock.json`; brain `03`, `04`, `06`, `08`, `10`, `11`, `12`, `13`, `14`.
+- **Why:** Owner asked to remove the unused 3D code and run the site locally.
+- **Verified:** lint and typecheck clean; 10/10 Playwright tests pass (3 tests covering only 3D were removed); site checked at http://localhost:3000: no canvas, pinned journey, 71 menu cards, no console errors.
+- **Unfinished:** `measure-site.mjs` and `screenshot-site.mjs` were edited but not run. Mobile LCP (K017) not re-measured. `model_url` remains in the proposed schema and types, unused by the UI.
+
+## 2026-11-24 | claude-session-009
+- **What changed:** Fixed K026: a 3D scene that fails (for example a model URL that will not load) is now caught by `SceneBoundary` in `components/three/SiteCanvas.tsx`; the card keeps its photo and the page stays up. Replaced the four "[TBD]" journey lines with copy built from menu items (K019).
+- **Files touched:** `components/three/SiteCanvas.tsx`, `lib/journey.ts`, `tests/smoke.spec.ts` (new test: blocked .glb does not crash the page; journey test now asserts no "[TBD]"); brain `06`, `10`, `11`, `12`, `13`, `15`.
+- **Why:** Owner asked to fix the bug and remove TBD.
+- **Verified:** lint, typecheck and prettier clean; 14/14 Playwright tests pass; production build OK with the static menu.
+- **Unfinished:** The failed model still logs one "Could not load" line in the browser console (harmless). Journey copy is [ASSUMED] pending owner approval.
+
+## 2026-11-23 | claude-session-008
+- **What changed:** Removed the footer photo credits and swapped the tikka, naan and kunafa journey photos for CC0 ones so no credit is needed (D027). Added the owner's full printed menu (14 categories, 71 items) as a static fallback (D028) with category photos cropped from the menu sheets. Added a fixed navbar and an app-style menu with sticky category chips, scroll spy and a WhatsApp "Order" link per item (D029). Added CSS depth and desi styling: pointer tilt on hero plate, journey photo, category photos and cards; scroll reveal; Mughal arch frames; gold ornament dividers (D030).
+- **Files touched:** `components/site/{Navbar,Depth}.tsx` (new), `components/site/menu/{MenuTabs,MenuCard,MenuSection}.tsx`, `components/site/hero/{Hero,HeroStage}.tsx`, `components/site/journey/Journey.tsx`, `components/site/Footer.tsx`, `app/(site)/layout.tsx`, `lib/menu-static.ts` (new), `lib/{menu,menu-types,site}.ts`, `tests/smoke.spec.ts`, `public/images/journey-{tikka,naan,kunafa}.jpg` (replaced), `public/images/menu/*.jpg` (new); brain `06`, `10`, `11`, `12`, `13`, `14`, `15`.
+- **Why:** Owner asked to remove the credits, add the menu, add a navbar, KFC-app-like scrolling, and a 3D look with desi vibes.
+- **Verified:** lint and typecheck clean; 13/13 Playwright tests pass (new navbar and order-link test; menu test now checks chips); screenshots reviewed at 1440 and 390 wide (hero, solid navbar, journey arch, menu chips, BBQ jump, mobile menu).
+- **Unfinished:** K026 (3D load failure crashes page), K027, K028, K029; journey copy still [TBD]; design direction D030 awaits owner review.
+
+## 2026-11-23 | claude-session-007
+- **What changed:** Hero now shows the owner's biryani photo (cut from the supplied PSD, slow 90 s turn, off under reduced motion) instead of the 3D karahi. Scroll journey now shows real dish photos (desktop: cross-fade in the sticky stage; mobile/reduced motion: stacked), from CC0 / CC BY / CC BY-SA sources, with photo credits in the footer. Tests updated for the photo hero.
+- **Files touched:** `components/site/hero/HeroStage.tsx` (rewritten), `components/site/journey/Journey.tsx`, `components/site/Footer.tsx`, `lib/journey.ts` (photo paths), `tests/smoke.spec.ts`, `public/images/hero-biryani.webp` (new), `public/images/journey-*.jpg` (new), `public/images/hero-poster.png` and `journey-*.png` (deleted); brain `06`, `10`, `11`, `12`, `13`, `14`.
+- **Why:** Owner asked to use the biryani image as the homepage and to replace placeholders with real images.
+- **Verified:** lint and typecheck clean; 12/12 Playwright tests pass; desktop (1440) hero and journey and mobile (390) hero screenshots reviewed.
+- **Decisions:** D025, D026.
+- **Unfinished:** Dead 3D code and broken capture/measure scripts (K023), canvas still loads (K024), biryani license (K025), journey copy still [TBD] (K019). Google Images was not used for licensing reasons (D026); Wikimedia Commons downloads were rate limited, so Flickr/WordPress sources were used.
+
+## 2026-11-20 | claude-session-006
+- **What changed:** Moved 3D to one fixed, click-through site Canvas with a drei View per DOM slot (resolves K011). Built the scroll journey (Lenis + GSAP ScrollTrigger, sticky stage, 4 stops, [TBD] copy, stacked static fallback), the menu section (Supabase read in `"use cache"`, category tabs, cards with variants, Rs prices, veg, spice and unavailable tags), menu card 3D on hover or toggle, and the footer (confirmed address and contact, Maps search link, no hours). Added tikka, naan and kunafa placeholder models and journey static images. Added a mock Supabase for tests and 5 new tests (12 total). Fixed two bugs found during testing: the canvas overlay blocked all clicks, and a mouse click on the 3D toggle undid the hover.
+- **Files touched:** `app/(site)/layout.tsx`, `app/(site)/page.tsx`, `app/globals.css` (Lenis CSS), `next.config.ts` (remote images), `components/three/{SiteCanvas,SiteCanvasMount,scenes}.tsx` (new), `components/three/HeroCanvas.tsx` (deleted), `components/site/hero/{Hero,HeroStage}.tsx`, `components/site/{SmoothScroll,Footer}.tsx`, `components/site/journey/Journey.tsx`, `components/site/menu/{MenuSection,MenuTabs,MenuCard}.tsx`, `components/ui/tabs.tsx` (shadcn add, restyled), `lib/{three-mode,three-slots,journey,gsap,menu,menu-types}.ts` (new), `lib/site.ts`, `public/models/{tikka,naan,kunafa}-placeholder.glb`, `public/images/journey-*.png`, `public/images/hero-poster.png` (re-captured), `scripts/make-placeholder-models.mjs` (renamed from make-placeholder-karahi.mjs), `scripts/capture-posters.mjs` (replaces capture-hero-poster.mjs), `scripts/measure-site.mjs` (renamed from measure-hero.mjs), `scripts/screenshot-site.mjs` (new), `tests/{smoke.spec.ts,mock-supabase.mjs,wait-for.mjs}`, `playwright.config.ts`; brain `04`, `05`, `06`, `08`, `10`, `11`, `12`, `13`, `14`, `15`, `16`.
+- **Why:** Owner asked for the scroll journey, menu, menu card 3D and footer.
+- **Verified:** lint, typecheck, format clean; 12/12 Playwright tests pass; screenshots reviewed (hero, 4 journey stops, menu, card hover, footer, mobile); measured (16): one canvas, CLS 0, desktop 58 to 60 fps in hero, journey scroll and card model, desktop LCP under 0.5 s.
+- **Failed budget:** emulated mobile LCP 3.3 to 4.1 s vs 2.5 s (K017), investigated with a trace, not fixed.
+- **Decisions:** D019 to D024.
+- **Unfinished:** No database (K018), journey copy [TBD] (K019), real models (K014), mobile LCP (K017), Supabase photos untested (K020), INP not measured.
+
+## 2026-11-20 | claude-session-005
+- **What changed:** Built the hero section (08 S1): lazy R3F Canvas with a branded `useProgress` loader, placeholder karahi GLB, soft sprite steam (normal blending, no bloom), camera drift tied to pointer (desktop) and device tilt (mobile), flat SVG mountain parallax, logo, name, tagline, "View Menu" and "Order on WhatsApp" (wa.me + prefilled message). Mobile: DPR max 1.5, no antialias, 5 sprites. No WebGL or reduced motion: static poster. Rendering pauses off screen. Added placeholder and poster generator scripts and a measurement script. 4 new Playwright tests.
+- **Files touched:** `app/(site)/page.tsx`, `components/site/hero/*` (new), `components/three/HeroCanvas.tsx`, `components/three/Steam.tsx` (new), `lib/site.ts`, `lib/tokens.ts`, `lib/use-media-query.ts` (new), `public/images/allateefshinwari.jpg`, `public/images/hero-poster.png`, `public/models/karahi-placeholder.glb` (new), `scripts/*.mjs` (new), `tests/smoke.spec.ts`; brain `04`, `06`, `08`, `10`, `11`, `12`, `13`, `14`, `15`, `16`.
+- **Why:** Owner asked for the hero section.
+- **Verified:** lint, typecheck, format clean; production build OK; 7/7 Playwright tests pass; desktop and mobile screenshots reviewed; performance measured (16): LCP 0.22 s desktop / 1.96 s throttled mobile, CLS 0, desktop 52 to 60 fps on Intel UHD 620, one canvas, 3D lazy, GLB 220 KB, initial JS 144 KB gzip, lazy 3D JS 260 KB gzip.
+- **Decisions:** D015 to D018.
+- **Unfinished:** Real karahi model (K014), slow mobile time-to-3D (K010), iOS tilt (K012), /menu page (K013), INP not measured, scroll-linked mountain parallax waits for S2.
+
+## 2026-11-20 | claude-session-004
+- **What changed:** Designed the Supabase schema in 05 (categories, menu_items, menu_item_variants, specials, reservations, site_settings, gallery_images, profiles, audit_log), RLS matrix, helper functions, storage buckets, auth model, CSV seed behavior, migration plan, 10 open questions. Added CSV template (header only). Logged D014.
+- **Files touched:** `brain/05-DATABASE.md` (rewritten), `brain/04-ARCHITECTURE.md`, `brain/10-DECISIONS.md`, `brain/12-ROADMAP.md`, `brain/13-KNOWN-ISSUES.md`, `brain/11-CHANGELOG.md`, `supabase/seed/menu.template.csv` (new).
+- **Why:** Owner asked for the schema to be documented and approved before any SQL.
+- **Verified:** Doc review only; nothing executable added. No em dashes.
+- **Unfinished:** Waiting for owner approval and answers to 05 Q1 to Q10. No migrations, seed script or generated types yet (by instruction).
+
+## 2026-11-20 | claude-session-003
+- **What changed:** Scaffolded Next.js 16.4.6 (App Router, TS) with create-next-app defaults, Tailwind 4 tokens from 07, shadcn init (base-nova), fonts (Inter, Playfair Display), `(site)` and `(admin)/admin` route groups with placeholder pages, Supabase browser/server clients, `.env.example`, ESLint (+prettier, raw color ban), Prettier (+tailwind plugin), Playwright smoke tests. All versions pinned exactly. Logged D008 to D013, K006 to K009.
+- **Files touched:** `app/**`, `lib/**`, `components.json`, `components/ui/` (empty), `tests/smoke.spec.ts`, `package.json`, `package-lock.json`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `playwright.config.ts`, `next.config.ts`, `tsconfig.json`, `next-env.d.ts`, `.gitignore`, `.env.example`, `.nvmrc`, `README.md`, brain `03`, `04`, `06`, `07`, `10`, `11`, `12`, `13`, `14`.
+- **Why:** Owner asked for the project scaffold.
+- **Verified:** `npm run lint` clean; `npm run typecheck` clean; `npm run format:check` clean; lint rule probe flags `bg-[#fff]` and `rgb(...)`; `npm run test:e2e` builds and passes 3/3 (home heading + tagline, /admin noindex, body bg = #121110). Built CSS checked: `.text-gold`, `.bg-surface`, `.font-display`, `.text-hero` emit token values.
+- **Removed:** default `app/page.tsx` (replaced by `app/(site)/page.tsx`); shadcn's generated `components/ui/button.tsx` (default styling did not match 07; rebuild when needed); clsx, tailwind-merge.
+- **Unfinished:** No scenes, no admin screens, no auth/session proxy, Lenis/GSAP not wired, no shadcn components restyled to 07. Not a git repo yet.
+
+## 2026-11-19 | claude-session-002
+- **What changed:** Added owner-confirmed facts (display name, tagline, phone/WhatsApp, email, Facebook/Messenger, address, menu categories, logo palette). Proposed a full dark design system with tokens. Wrote scene specs S1 to S4. Logged D005 (karahi hero), D006 (design system proposal), D007 (display name). Resolved K003, added K004 and K005.
+- **Files touched:** `01-PROJECT-OVERVIEW.md`, `15-CONTENT.md`, `07-DESIGN-SYSTEM.md`, `08-3D-ANIMATION-SPEC.md`, `10-DECISIONS.md`, `06-FEATURES.md`, `12-ROADMAP.md`, `13-KNOWN-ISSUES.md`, `14-ASSETS.md`, `11-CHANGELOG.md`
+- **Why:** Owner supplied confirmed facts and asked for design and 3D direction.
+- **Unfinished:** Design system and scene specs await approval. Hours, delivery, photos, Instagram, Maps link, language, menu items and prices still [TBD]. No application code written (by instruction).
+
+## 2026-11-19 | claude-session-001
+- **What changed:** Created the project brain (00 to 16), root CLAUDE.md, .cursorrules, README.md.
+- **Files touched:** `/brain/*`, `CLAUDE.md`, `.cursorrules`, `README.md`
+- **Why:** Establish a single source of truth before writing application code.
+- **Notes:** Found existing logo `images/allateefshinwari.jpg` (960x960, 101,701 bytes). Sampled candidate colors from it into 07-DESIGN-SYSTEM.md as [ASSUMED].
+- **Unfinished:** Stack approval, design direction, all [TBD] content. No application code written (by instruction).

@@ -1,0 +1,30 @@
+---
+file: 12-ROADMAP.md
+last_updated: 2026-11-29
+updated_by: claude-session-012
+status: DRAFT
+---
+
+# Roadmap (priority order)
+
+| # | Task | Blocked by |
+|---|---|---|
+| 1 | Approve proposed design system in 07 (palette, fonts, tokens) | Owner approval |
+| 2 | ~~Scaffold Next.js app and pin versions~~ DONE 2026-11-20 | |
+| 3 | Collect remaining content: menu items and prices, hours, delivery, photos, Instagram, Maps link, language (15) | Owner answers |
+| 4 | Approve DB schema (05, answer Q1 to Q10), then write migrations, seed script, generated types. The menu UI is already built and waiting for it (K018) | Owner approval |
+| 5 | Owner review of the new look (D025, D029, D030) and the transcribed menu (15); per-item photos (K029); biryani license (K025). 3D removed (D033) | Owner |
+| 6 | ~~Hero, scroll journey, menu section, footer~~ DONE 2026-11-20 (placeholders). Next: real-device check of mobile LCP (K017), journey copy (K019) | 3 |
+| 6b | Owner review of the cart and checkout (D034, D035), delivery charges (K032), checkout copy (15) | Owner |
+| 6c | Store orders and list them in the admin (F22, K031) | 4 |
+| 7 | Admin auth (Supabase session proxy/middleware + /admin guard) + menu CRUD | 4 |
+| 8 | Remaining site sections and admin screens | above |
+| 9 | Performance and device testing per 16 | build |
+| 10 | Deploy to Vercel | accounts [TBD] |
+
+## Vercel deploy checklist (session 012)
+1. Create a git repo and push to GitHub (the folder is not a repo yet). `.env*` files are ignored; none exist.
+2. Vercel: Add New Project, import the repo. Framework preset Next.js is detected; build command `next build`; Node 24.x comes from `engines` in package.json.
+3. Environment variables: **leave Supabase variables unset** until the database exists (05). With them unset the site shows the owner's printed menu (D028). Setting them before the tables exist makes the menu show "Menu coming soon".
+4. After the first deploy: place a real test order from a phone and confirm the WhatsApp number receives it; check `/admin` is only the placeholder (K007).
+5. Optional: custom domain in Vercel, then set `NEXT_PUBLIC_SITE_URL`.

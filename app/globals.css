@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Site is dark only. dark: variants never apply (no .dark class is set), so OS theme cannot change styling. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens: single source for every color, radius, shadow, type and motion value.
+ * Values come from brain/07-DESIGN-SYSTEM.md. Do not add hex/rgb values anywhere else.
+ */
+:root {
+  /* Colors */
+  --color-bg: #121110;
+  --color-surface: #1c1a18;
+  --color-surface-raised: #262320;
+  --color-border: #3a3530;
+  --color-gold: #d4a537;
+  --color-gold-hover: #e0b44a;
+  --color-gold-pressed: #b88f2c;
+  --color-red: #9e1b1b;
+  --color-red-hover: #b32222;
+  --color-cream: #f5ede0;
+  --color-text-muted: #a39b8f;
+  --color-on-gold: #121110;
+  --color-on-red: #f5ede0;
+  --color-focus: #d4a537;
+  --color-success: #3f7d4e;
+  --color-warning: #c98a1b;
+  --color-danger: #c0392b;
+  --color-mountain-far: #2a2622;
+  --color-mountain-mid: #1f1c19;
+  --color-mountain-near: #161412;
+
+  /* Spacing (4px base). Tailwind's numeric scale is also 4px based: space-N maps to the class in the comment. */
+  --space-1: 4px; /* 1 */
+  --space-2: 8px; /* 2 */
+  --space-3: 12px; /* 3 */
+  --space-4: 16px; /* 4 */
+  --space-5: 24px; /* 6 */
+  --space-6: 32px; /* 8 */
+  --space-7: 48px; /* 12 */
+  --space-8: 64px; /* 16 */
+  --space-9: 96px; /* 24 */
+  --space-10: 128px; /* 32 */
+  --content-max: 1200px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows: neutral black only, never colored or glowing */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.45);
+
+  /* Motion */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-scene: 1200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* shadcn/ui semantic aliases, mapped onto the tokens above */
+  --background: var(--color-bg);
+  --foreground: var(--color-cream);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-cream);
+  --popover: var(--color-surface-raised);
+  --popover-foreground: var(--color-cream);
+  --primary: var(--color-gold);
+  --primary-foreground: var(--color-on-gold);
+  --secondary: var(--color-red);
+  --secondary-foreground: var(--color-on-red);
+  --muted: var(--color-surface-raised);
+  --muted-foreground: var(--color-text-muted);
+  --accent: var(--color-surface-raised);
+  --accent-foreground: var(--color-cream);
+  --destructive: var(--color-danger);
+  --border: var(--color-border);
+  --input: var(--color-border);
+  --ring: var(--color-focus);
+  --radius: var(--radius-lg);
+  --sidebar: var(--color-surface);
+  --sidebar-foreground: var(--color-cream);
+  --sidebar-primary: var(--color-gold);
+  --sidebar-primary-foreground: var(--color-on-gold);
+  --sidebar-accent: var(--color-surface-raised);
+  --sidebar-accent-foreground: var(--color-cream);
+  --sidebar-border: var(--color-border);
+  --sidebar-ring: var(--color-focus);
+}
+
+/* Self-referencing names below (e.g. --color-gold: var(--color-gold)) are safe: Tailwind emits them in @layer theme and the unlayered :root above wins. */
+/* Remove Tailwind's default palette, radius and shadow scales so only tokens exist as utilities. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --ease-*: initial;
+}
+
+@theme inline {
+  /* Brand tokens (07 names) */
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-border: var(--color-border);
+  --color-gold: var(--color-gold);
+  --color-gold-hover: var(--color-gold-hover);
+  --color-gold-pressed: var(--color-gold-pressed);
+  --color-red: var(--color-red);
+  --color-red-hover: var(--color-red-hover);
+  --color-cream: var(--color-cream);
+  --color-text-muted: var(--color-text-muted);
+  --color-on-gold: var(--color-on-gold);
+  --color-on-red: var(--color-on-red);
+  --color-focus: var(--color-focus);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-mountain-far: var(--color-mountain-far);
+  --color-mountain-mid: var(--color-mountain-mid);
+  --color-mountain-near: var(--color-mountain-near);
+
+  /* shadcn semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Fonts (variables set by next/font in app/layout.tsx) */
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.75rem;
+  --text-3xl--line-height: 1.1;
+  --text-hero: clamp(2.75rem, 7vw, 5.5rem);
+  --text-hero--line-height: 1.05;
+
+  /* Radius, shadows, easing */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --ease-standard: var(--ease-standard);
+  --ease-emphasized: var(--ease-emphasized);
+  --ease-exit: var(--ease-exit);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply bg-background font-body text-foreground;
+    color-scheme: dark;
+  }
+  body {
+    @apply min-h-dvh bg-background text-base text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Lenis smooth scroll (copied from lenis/dist/lenis.css 1.3.27; the package does not export the CSS file). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Reduced motion: non-essential motion off; color transitions keep duration-fast. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-property: color, background-color, border-color !important;
+    transition-duration: var(--duration-fast) !important;
+  }
+}
+
+/* Rule: while any modal or toggle panel is open, the page behind it must not scroll.
+   Open <dialog> elements lock automatically; other open panels add the data-scroll-lock attribute. */
+html:has(dialog[open], [data-scroll-lock]) {
+  overflow: hidden;
+}
