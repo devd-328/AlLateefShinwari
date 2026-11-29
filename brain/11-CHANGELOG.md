@@ -7,12 +7,19 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-11-29 | claude-session-016j
+- **What changed:** README updated: "Status: scaffold only" replaced with what is built (site, checkout, tracking, My orders, admin), a Tech line, a Database section pointing to `supabase/README.md`, and the mock Supabase note on `test:e2e`.
+- **Files touched:** `README.md`; brain `11`.
+- **Why:** Owner asked to edit the README; it still described the empty scaffold.
+- **Verified:** feature lines checked against the code (admin actions, report page, menu editor).
+- **Unfinished:** None.
+
 ## 2026-11-29 | claude-session-016i
-- **What changed:** Committed all session 016 work to `main` on owner request (admin dashboard, Supabase migration and seed, checkout to database, order tracking, My orders, side column, navbar active link). Not pushed.
+- **What changed:** Committed all session 016 work to `main` on owner request (admin dashboard, Supabase migration and seed, checkout to database, order tracking, My orders, side column, navbar active link). Pushed after the commit.
 - **Files touched:** all files from 016 to 016h; brain `11`.
 - **Why:** Owner: "commit everything into main".
 - **Verified:** no secrets staged (`supabase/.temp` holds the local keys and is git-ignored; `.env.local` ignored); 14/14 Playwright pass before the commit.
-- **Unfinished:** Not pushed to GitHub.
+- **Unfinished:** None. Pushed to GitHub `main` (5ec968c..69fbeb1).
 
 ## 2026-11-29 | claude-session-016h
 - **What changed:** (1) The 016g side column moved into `components/site/order/OrderAside.tsx` and is now on `/orders` too (photo follows the newest current order, else the newest past one, else a neutral "no orders" caption). Photo is now square. (2) Navbar marks the active link with gold text and a gold underline (`aria-current`). On `/` an IntersectionObserver scroll spy follows the section in the middle of the screen (Signature, Menu, Contact; nothing over the hero); clicking a link marks it right away. "My orders" is active on `/orders` and `/order/<token>`. `Navbar` is a client component now (it needs `usePathname`).
