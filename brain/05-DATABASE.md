@@ -1,13 +1,15 @@
 ---
 file: 05-DATABASE.md
-last_updated: 2026-11-20
-updated_by: claude-session-006
+last_updated: 2026-11-29
+updated_by: claude-session-015
 status: DRAFT
 ---
 
 # Database (Supabase Postgres)
 
-Status: DESIGN ONLY, awaiting owner approval. Note (session 006): the public menu UI already reads `categories -> menu_items -> menu_item_variants` exactly as designed below (`lib/menu.ts`), assuming the proposed answers to Q2 (integer rupees), Q3 (spice 0 to 3) and Q4 (unavailable items shown). If those answers change, update `lib/menu.ts` and `MenuCard.tsx` too. No SQL or migrations exist yet (rule 8). Table list and columns requested by the owner on 2026-11-20 [CONFIRMED]. Types, constraints, defaults and policies below are proposals [ASSUMED] unless tagged otherwise. Items marked **Q1..Q10** need an answer before migrations (see bottom).
+Status (session 015): a first migration exists, `supabase/migrations/20261129000000_admin_dashboard.sql` (D045). It is the source of truth for what is built: categories (+ image_url), menu_items, menu_item_variants, profiles, orders, order_items, functions `is_staff`, `place_order` (returns `{id, token}`), `order_status` (public, by secret token, D046), `save_menu_item`, `sales_report`, `orders.track_token`, RLS, and the `images` bucket. Setup steps: `supabase/README.md`. The rest of this file is the earlier full design; tables not in the migration are not built.
+
+Earlier status: DESIGN ONLY, awaiting owner approval. Note (session 006): the public menu UI already reads `categories -> menu_items -> menu_item_variants` exactly as designed below (`lib/menu.ts`), assuming the proposed answers to Q2 (integer rupees), Q3 (spice 0 to 3) and Q4 (unavailable items shown). If those answers change, update `lib/menu.ts` and `MenuCard.tsx` too. No SQL or migrations exist yet (rule 8). Table list and columns requested by the owner on 2026-11-20 [CONFIRMED]. Types, constraints, defaults and policies below are proposals [ASSUMED] unless tagged otherwise. Items marked **Q1..Q10** need an answer before migrations (see bottom).
 
 ## Conventions [ASSUMED]
 - Schema `public`. Primary keys `id uuid default gen_random_uuid()` except where noted.

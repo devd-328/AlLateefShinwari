@@ -5,8 +5,8 @@ import { supabaseEnv } from "./supabase/env";
 import { STATIC_MENU } from "./menu-static";
 import type { MenuCategory, MenuItem } from "./menu-types";
 
-/** Supabase menu; the owner's printed menu when Supabase is not configured; null if the query failed. */
-export async function getMenu(): Promise<MenuCategory[] | null> {
+/** Supabase menu; the owner's printed menu when Supabase is not configured. Throws if the query fails, so a failure is not cached. */
+export async function getMenu(): Promise<MenuCategory[]> {
   "use cache";
   cacheLife("minutes");
   cacheTag("menu"); // admin writes will call revalidateTag("menu")
@@ -22,17 +22,20 @@ export async function getMenu(): Promise<MenuCategory[] | null> {
   const { data, error } = await supabase
     .from("categories")
     .select(
-      "id, name, slug, menu_items(id, name, description, image_url, model_url, spice_level, is_veg, is_available, sort_order, variants:menu_item_variants(id, label, price_pkr, sort_order))",
+      "id, name, slug, image_url, menu_items(id, name, description, image_url, model_url, spice_level, is_veg, is_available, sort_order, variants:menu_item_variants(id, label, price_pkr, sort_order))",
     )
     .eq("is_active", true)
     .order("sort_order")
     .order("sort_order", { referencedTable: "menu_items" })
     .order("sort_order", { referencedTable: "menu_items.menu_item_variants" });
-  if (error) {
-    console.error("getMenu failed:", error.message);
-    return null;
-  }
+  if (error) throw new Error(`getMenu failed: ${error.message}`);
   return (
     data as unknown as (Omit<MenuCategory, "items"> & { menu_items: MenuItem[] | null })[]
-  ).map((c) => ({ id: c.id, name: c.name, slug: c.slug, items: c.menu_items ?? [] }));
+  ).map((c) => ({
+    id: c.id,
+    name: c.name,
+    slug: c.slug,
+    image_url: c.image_url,
+    items: c.menu_items ?? [],
+  }));
 }

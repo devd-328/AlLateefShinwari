@@ -15,6 +15,8 @@ import {
 } from "@/lib/cart";
 import { formatPkr } from "@/lib/menu-types";
 import { whatsappUrl } from "@/lib/site";
+import { placeOrder } from "@/app/(site)/checkout/actions";
+import { saveMyOrder } from "@/lib/my-orders";
 import { AddToCart } from "./AddToCart";
 
 type Errors = Partial<Record<keyof Customer, string>>;
@@ -50,8 +52,10 @@ export function Checkout() {
   const hydrated = useHydrated();
   const [errors, setErrors] = useState<Errors>({});
   const [sentUrl, setSentUrl] = useState("");
+  const [trackUrl, setTrackUrl] = useState("");
+  const [sending, setSending] = useState(false);
 
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const get = (k: keyof Customer) => String(f.get(k) ?? "").trim();
@@ -70,9 +74,20 @@ export function Checkout() {
       e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    const url = whatsappUrl(orderMessage(lines, c));
-    window.open(url, "_blank", "noopener,noreferrer");
+    // Open the tab now, inside the tap, or the browser blocks it once we wait for the save.
+    const popup = window.open("", "_blank");
+    setSending(true);
+    const order = await placeOrder(lines, c).catch(() => null);
+    if (order) saveMyOrder(order.token);
+    const track = order ? `${location.origin}/order/${order.token}` : "";
+    const url = whatsappUrl(orderMessage(lines, c, order?.id, track));
+    if (popup) {
+      popup.opener = null;
+      popup.location.href = url;
+    } else window.open(url, "_blank", "noopener,noreferrer");
+    setSending(false);
     setSentUrl(url);
+    setTrackUrl(track);
     cart.clear();
     window.scrollTo(0, 0); // the confirmation replaces the form; show it from the top
   }
@@ -92,6 +107,16 @@ export function Checkout() {
         <a href={sentUrl} target="_blank" rel="noopener noreferrer" className={primary}>
           WhatsApp did not open? Tap here
         </a>
+        {trackUrl && (
+          <Link href={trackUrl} className="inline-flex min-h-11 items-center text-gold underline">
+            Track your order
+          </Link>
+        )}
+        {trackUrl && (
+          <Link href="/orders" className="inline-flex min-h-11 items-center text-gold underline">
+            My orders
+          </Link>
+        )}
         <Link href="/#menu" className="inline-flex min-h-11 items-center text-gold underline">
           Back to menu
         </Link>
@@ -218,9 +243,13 @@ export function Checkout() {
             </p>
           </>
         )}
-        <button type="submit" disabled={empty} className={`${primary} disabled:opacity-50`}>
+        <button
+          type="submit"
+          disabled={empty || sending}
+          className={`${primary} disabled:opacity-50`}
+        >
           <ShoppingBag aria-hidden className="size-5" />
-          Place order on WhatsApp
+          {sending ? "Sending…" : "Place order on WhatsApp"}
         </button>
         <Link
           href="/#menu"

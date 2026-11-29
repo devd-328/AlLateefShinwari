@@ -6,9 +6,11 @@ test("home renders the display name and tagline", async ({ page }) => {
   await expect(page.locator("main").getByText("Traditional, Tasty, Always Fresh")).toBeVisible();
 });
 
-test("admin route exists and is not indexable", async ({ page }) => {
+test("admin asks for a login and is not indexable", async ({ page }) => {
   await page.goto("/admin");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Admin");
+  await expect(page).toHaveURL(/\/admin\/login$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Admin sign in");
+  await expect(page.getByLabel("Password")).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
 
@@ -179,10 +181,15 @@ test.describe("cart and COD checkout", () => {
 
     const popup = page.waitForEvent("popup");
     await place.click();
-    const url = new URL((await popup).url());
+    // The tab opens blank first, then goes to WhatsApp once the order is saved.
+    const tab = await popup;
+    await tab.waitForURL(/whatsapp|wa\.me/, { waitUntil: "commit" });
+    const url = new URL(tab.url());
     // WhatsApp may redirect (api.whatsapp.com); the number and text survive in the URL.
     expect(url.href).toContain("923032866112");
     const text = url.searchParams.get("text")!;
+    expect(text).toContain("New order #1001");
+    expect(text).toContain("/order/00000000-0000-4000-8000-000000000001");
     expect(text).toContain("1 x Test Item Two Prices (Full) = Rs 2,300");
     expect(text).toContain("Total: Rs 2,300");
     expect(text).toContain("Payment: Cash on delivery");
@@ -194,7 +201,35 @@ test.describe("cart and COD checkout", () => {
 
     await expect(page.getByRole("heading", { name: "Order sent" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Open cart, 0 items" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Track your order" })).toBeVisible();
+
+    // The order is remembered on this phone: navbar link, then live step on My orders.
+    await page.getByRole("banner").getByRole("link", { name: "My orders" }).click();
+    await expect(page).toHaveURL(/\/orders$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("My orders");
+    await expect(page.locator('[aria-current="step"]')).toContainText("Cooking");
   });
+
+  test("My orders is linked from the navbar and empty before any order", async ({ page }) => {
+    await page.goto("/orders");
+    await expect(page.getByText("No orders on this phone yet")).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "My orders" })).toBeVisible();
+  });
+});
+
+test("tracking link shows the order step and nothing personal; a wrong link finds nothing", async ({
+  page,
+}) => {
+  await page.goto("/order/00000000-0000-4000-8000-000000000001");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Order #1001");
+  await expect(page.locator('[aria-current="step"]')).toContainText("Cooking");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  // A guessed link or a plain order number shows "not found", never an order.
+  for (const bad of ["00000000-0000-4000-8000-000000000002", "1001"]) {
+    await page.goto(`/order/${bad}`);
+    await expect(page.getByText("Order #1001")).toHaveCount(0);
+    await expect(page.getByText(/could not be found|404/i).first()).toBeVisible();
+  }
 });
 
 test("footer shows confirmed contact facts, a maps link, and no hours", async ({ page }) => {

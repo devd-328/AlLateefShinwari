@@ -92,11 +92,33 @@ const categories = [
   },
 ];
 
+const TOKEN = "00000000-0000-4000-8000-000000000001";
+const trackedOrder = {
+  id: 1001,
+  status: "cooking",
+  total_pkr: 2300,
+  created_at: "2026-01-01T12:00:00Z",
+  items: [{ name: "Test Item Two Prices", label: "Full", qty: 1 }],
+};
+
 createServer((req, res) => {
   if (req.url === "/health") return res.end("ok");
   if (req.url?.startsWith("/rest/v1/categories")) {
     res.setHeader("content-type", "application/json");
     return res.end(JSON.stringify(categories));
+  }
+  if (req.url?.startsWith("/rest/v1/rpc/place_order")) {
+    res.setHeader("content-type", "application/json");
+    return res.end(JSON.stringify({ id: 1001, token: TOKEN })); // fake order
+  }
+  if (req.url?.startsWith("/rest/v1/rpc/order_status")) {
+    res.setHeader("content-type", "application/json");
+    let body = "";
+    req.on("data", (c) => (body += c));
+    return req.on("end", () => {
+      const found = JSON.parse(body || "{}").token === TOKEN;
+      res.end(found ? JSON.stringify(trackedOrder) : "null");
+    });
   }
   res.statusCode = 404;
   res.end();

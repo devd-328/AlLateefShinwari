@@ -1,7 +1,7 @@
 ---
 file: 12-ROADMAP.md
 last_updated: 2026-11-29
-updated_by: claude-session-014
+updated_by: claude-session-015
 status: DRAFT
 ---
 
@@ -16,8 +16,9 @@ status: DRAFT
 | 5 | Owner review of the new look (D025, D029, D030, light theme D038) and the transcribed menu (15); per-item photos (K029); biryani license (K025). 3D removed (D033) | Owner |
 | 6 | ~~Hero, scroll journey, menu section, footer~~ DONE 2026-11-20 (placeholders). Next: real-device check of mobile LCP (K017), journey copy (K019) | 3 |
 | 6b | Owner review of the cart and checkout (D034, D035), delivery charges (K032), checkout copy (15) | Owner |
-| 6c | Store orders and list them in the admin (F22, K031) | 4 |
-| 7 | Admin auth (Supabase session proxy/middleware + /admin guard) + menu CRUD | 4 |
+| 6c | ~~Store orders, admin auth, menu editor, monthly report~~ BUILT 2026-11-29 (D045), untested on a real database (K036) | |
+| 6d | Owner review of the order tracking page and My orders (D046, D047) | Owner |
+| 7 | **Next:** create the Supabase project and follow `supabase/README.md`; test login, a real order, menu edit with photo, report (K036) | Owner account |
 | 8 | Remaining site sections and admin screens | above |
 | 9 | Performance and device testing per 16 | build |
 | 10 | Deploy to Vercel | accounts [TBD] |

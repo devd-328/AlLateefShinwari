@@ -1,11 +1,87 @@
 ---
 file: 11-CHANGELOG.md
 last_updated: 2026-11-29
-updated_by: claude-session-014
+updated_by: claude-session-016
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-11-29 | claude-session-016i
+- **What changed:** Committed all session 016 work to `main` on owner request (admin dashboard, Supabase migration and seed, checkout to database, order tracking, My orders, side column, navbar active link). Not pushed.
+- **Files touched:** all files from 016 to 016h; brain `11`.
+- **Why:** Owner: "commit everything into main".
+- **Verified:** no secrets staged (`supabase/.temp` holds the local keys and is git-ignored; `.env.local` ignored); 14/14 Playwright pass before the commit.
+- **Unfinished:** Not pushed to GitHub.
+
+## 2026-11-29 | claude-session-016h
+- **What changed:** (1) The 016g side column moved into `components/site/order/OrderAside.tsx` and is now on `/orders` too (photo follows the newest current order, else the newest past one, else a neutral "no orders" caption). Photo is now square. (2) Navbar marks the active link with gold text and a gold underline (`aria-current`). On `/` an IntersectionObserver scroll spy follows the section in the middle of the screen (Signature, Menu, Contact; nothing over the hero); clicking a link marks it right away. "My orders" is active on `/orders` and `/order/<token>`. `Navbar` is a client component now (it needs `usePathname`).
+- **Files touched:** `components/site/order/OrderAside.tsx` (new), `components/site/order/MyOrders.tsx`, `components/site/order/MyOrdersLink.tsx`, `components/site/Navbar.tsx`, `app/(site)/order/[token]/page.tsx`, `app/(site)/orders/page.tsx`; brain `07`, `11`, `15`.
+- **Why:** Owner: My orders page felt empty at the sides; the navbar should highlight what you clicked.
+- **Verified:** typecheck, lint clean; in the browser on the owner's dev server (port 3000) `/orders` shows the side column, "My orders" is gold and underlined there, and "Menu" is the active link at `/#menu`. Full Playwright suite passes (production build).
+- **Unfinished:** Captions [ASSUMED]. Not committed.
+
+## 2026-11-29 | claude-session-016g
+- **What changed:** Tracking page `/order/<token>` is two columns on desktop (lg+). Right side: an arched dish photo (Journey card arch, reused Journey photos) that changes with the order status, the gold `Ornament`, a one-line status caption, and a contact card (address with maps link, phone). On mobile it stacks under the tracker.
+- **Files touched:** `app/(site)/order/[token]/page.tsx`; brain `11`, `15`.
+- **Why:** Owner said the left and right sides felt empty on desktop.
+- **Verified:** typecheck clean; Playwright tracking-link test passes (production build). Not seen in the browser: owner's dev server holds port 3000 and a second dev server cannot start.
+- **Unfinished:** Status captions are [ASSUMED] copy, owner to approve. Not committed.
+
+## 2026-11-29 | claude-session-016f
+- **What changed:** Tracking page `/order/<token>` calls `await connection()` first. Next's dev check flagged `Date.now()` during prerendering: Supabase's auth client reads the clock when it is created, before the page had marked itself per request. Same fix the admin pages use (`lib/supabase/admin.ts`).
+- **Files touched:** `app/(site)/order/[token]/page.tsx`; brain `11`.
+- **Why:** Owner saw the "Blocking Route" dev overlay (repeated every 30 s by the page's auto reload).
+- **Verified:** on the owner's dev server (port 3000) the page loads order #1002 from curl and from the browser with no new warning in `.next/dev/logs` and no console errors; typecheck, lint clean; 14/14 Playwright pass (production build).
+- **Unfinished:** Not committed.
+
+## 2026-11-29 | claude-session-016e
+- **What changed:** The navbar "My orders" link now always shows, not only after the first order (owner choice). `MyOrdersLink` is a plain link now (no browser storage read).
+- **Files touched:** `components/site/order/MyOrdersLink.tsx`, `tests/smoke.spec.ts`; brain `06`, `10`, `11`.
+- **Why:** Owner could not find the page before placing an order.
+- **Verified:** typecheck, lint clean; 14/14 Playwright pass (navbar link visible before any order); owner's dev server on port 3000 serves the link. Navbar width at 320 to 375 px was measured with the icon present in session 016c.
+- **Unfinished:** Not committed.
+
+## 2026-11-29 | claude-session-016d
+- **What changed:** Stopped all servers and cleared caches (`.next`, `test-results`, `node_modules/.cache`, `tsconfig.tsbuildinfo`) on owner request. Owner then ran `npm run dev` without Supabase, so `getMenu` logged "fetch failed"; restarted local Supabase (data kept). Fix: `getMenu` now throws on a failed query instead of returning null, so the failure is not cached for minutes; `MenuSection` catches it and shows the empty state.
+- **Files touched:** `lib/menu.ts`, `components/site/menu/MenuSection.tsx`; brain `04`, `11`.
+- **Why:** "fetch failed" overlay; a cached failure would keep the menu empty after the database came back.
+- **Verified:** typecheck, lint clean; 14/14 Playwright pass; home on port 3000 shows the database menu. Local data intact (71 dishes, orders #1001, #1002, demo admin).
+- **Unfinished:** "My orders" icon shows only after an order is placed in that browser; orders placed earlier on port 3001 are not visible on port 3000 (browser storage is per address). Not committed.
+
+## 2026-11-29 | claude-session-016c
+- **What changed:** "My orders" page (D047). Checkout saves the order's tracking token on the phone; `/orders` shows current orders with live steps (rechecked every 30 s) and past orders as a list; a receipt icon "My orders" appears in the navbar once the phone has an order; the "Order sent" screen and the tracking page link to it. Tracking steps moved to a shared `OrderSteps` component and the lookup to a `trackOrders` server action (used by both pages). Navbar: logo no longer shrinks, smaller link padding and gaps on phones so everything fits at 320 to 375 px.
+- **Files touched:** `lib/my-orders.ts`, `app/(site)/order/actions.ts`, `app/(site)/orders/page.tsx`, `components/site/order/{OrderSteps,MyOrders,MyOrdersLink}.tsx` (new); `app/(site)/order/[token]/page.tsx`, `components/site/{Navbar.tsx,cart/Checkout.tsx}`, `tests/smoke.spec.ts`; brain `06`, `10`, `11`, `12`, `13`.
+- **Why:** Owner asked for a page where customers see their current and previous orders; chose "remember on this phone" over lookup by mobile number.
+- **Verified:** typecheck, lint, prettier clean; 14/14 Playwright pass (new: after checkout the navbar link opens My orders with the live step; empty state and no navbar link before any order). Local Supabase in the browser pane: current order #1002 with steps and past order #1001 Delivered; changing #1002 in the database showed "On the way" on the page by itself after 23 s; navbar has no overflow at 320, 360, 375 px. Demo data: #1001 Delivered, #1002 New (Chicken Shinwari Karahi Half).
+- **Unfinished:** Orders are per browser (K042). Not committed.
+
+## 2026-11-29 | claude-session-016b
+- **What changed:** Recreated the local demo admin (same login as before, kept in `.env.local`) after the session 016 reset: user added through the local auth admin API, row added to `profiles` (role owner). Local database only.
+- **Files touched:** none in the repo; brain `11`.
+- **Why:** Owner asked for the demo account back to show the admin.
+- **Verified:** signed in at `/admin` in the browser pane (port 3001 dev server); Orders shows test order #1001 (Cooking).
+- **Unfinished:** Local demo data is only test order #1001 (Reshmi Paneer Handi). Not committed.
+
+## 2026-11-29 | claude-session-016
+- **What changed:** Customers can track their order (D046): `/order/<secret link>` shows Order received > Cooking > On the way > Delivered (or Cancelled), the items and the total, and reloads every 30 s. The link goes in the WhatsApp message ("Track this order: ...") and on the "Order sent" screen as "Track your order". Security: the link is a random uuid, so order numbers cannot be guessed to see other orders; the page never shows name, phone or address. The migration now revokes Supabase's default table rights (anon and authenticated had full rights; RLS was the only lock) and lets staff update only `status`. `setOrderStatus` uses `Object.hasOwn` to check the status.
+- **Files touched:** `supabase/migrations/20261129000000_admin_dashboard.sql` (edited, not new), `app/(site)/order/[token]/page.tsx` (new), `app/(site)/checkout/actions.ts`, `components/site/cart/Checkout.tsx`, `lib/cart.ts`, `app/(admin)/admin/actions.ts`, `tests/{smoke.spec.ts,mock-supabase.mjs}`; brain `05`, `06`, `10`, `11`, `12`, `13`.
+- **Why:** Owner asked for customers to see whether their order is cooking or delivered, and whether status updates can be abused.
+- **Verified:** typecheck, lint, prettier clean; 13/13 Playwright pass (new test: tracking page shows the step; a guessed link or plain order number shows nothing). Local Supabase after `db reset` (local test orders and the local test admin login were wiped): public can place and track an order, gets null for a wrong token, is refused reading, updating or deleting orders; a staff login can change the status but is refused changing the address or the token; menu save/delete and report still work as staff. Browser pane at 375 wide: tracking page shows Cooking.
+- **Unfinished:** Local test admin must be recreated (`supabase/README.md`) before using /admin locally. Customer gets no message when the status changes (K041). Not committed. A stray `next dev` (PID 22816, port 3001) is still running.
+
+## 2026-11-29 | claude-session-015b
+- **What changed:** Tested the admin dashboard on a local Supabase (`npx supabase@3.4.0 start` in Docker, owner approved; no package added). The CLI created `supabase/config.jsonc` and `supabase/.gitignore`; `.env.local` (git-ignored) points at the local database and holds the local test admin login. Fixes from testing: admin pages call `connection()` first (Next flagged a clock read while prerendering); the login form keeps the email after a wrong password; the price rows no longer squeeze the Size box on phones; order cards say "Landmark:"; `next.config.ts` sets `dangerouslyAllowLocalIP` only when the Supabase URL is 127.0.0.1/localhost (Next 16 will not resize images from a local IP).
+- **Files touched:** `lib/supabase/admin.ts`, `app/(admin)/admin/actions.ts`, `components/admin/{LoginForm,MenuEditor,OrderBoard}.tsx`, `next.config.ts`, `supabase/{config.jsonc,.gitignore}` (new); brain `06`, `11`, `13`.
+- **Verified:** migration + seed applied cleanly (71 dishes, 89 prices). As the public: `place_order` takes prices from the database (2 x Rs 2,300 + 4 x Rs 30 = Rs 4,720), rejects a bad phone, an out-of-stock dish and qty 100 (whole order rolled back); public cannot read orders, call `save_menu_item`/`sales_report`, or change the menu. In the browser (375 wide): checkout saved order #1004 and the WhatsApp text had the number; wrong password message; login; order New > Cooking > On the way > Delivered; cancel; Finished list; report totals and best sellers correct, cancelled excluded; Out of stock switch shows "Unavailable" on the site at once; add dish with Half/Full and a 3000x2000 photo (stored as 1200x800 WebP) shows on the site; edit kept the Half price id and removed Full; duplicate category message; delete; sign out locks admin pages. Production build clean; lint, typecheck clean; 12/12 Playwright pass.
+- **Unfinished:** Hosted Supabase project not created (owner). Not committed. A stray `next dev` (PID 23460, port 3001) from an earlier session is still running.
+
+## 2026-11-29 | claude-session-015
+- **What changed:** Admin dashboard (D045). Database: one migration (menu, admins, orders, functions, RLS, photo bucket) and `seed.sql` generated from the printed menu by `scripts/menu-seed-sql.mjs`; setup guide `supabase/README.md`. Admin: login, Orders (to do / finished, status steps, cancel, call, WhatsApp, auto refresh), Menu (add, edit, delete, prices, photo upload, out of stock switch, search, add category), Monthly report (sales, orders, average, cancelled, per-day bars, best sellers). Checkout now saves the order before opening WhatsApp and puts the order number in the message. Site menu reads category photos from the database too. Without Supabase keys, admin pages show "Almost ready" and the site works as before.
+- **Files touched:** `supabase/{migrations/20261129000000_admin_dashboard.sql,seed.sql,README.md}`, `scripts/menu-seed-sql.mjs`, `proxy.ts`, `lib/supabase/admin.ts`, `lib/orders.ts`, `lib/menu.ts`, `lib/cart.ts`, `app/(admin)/admin/{layout,page,actions}.tsx|ts`, `app/(admin)/admin/{login,menu,report}/page.tsx`, `app/(site)/checkout/actions.ts`, `components/admin/*`, `components/site/cart/Checkout.tsx`, `tests/{smoke.spec.ts,mock-supabase.mjs}`; brain `04`, `05`, `06`, `10`, `11`, `12`, `13`.
+- **Why:** Owner asked for a simple dashboard to manage orders, menu and photos, stock, and a monthly sales report.
+- **Verified:** typecheck, lint, prettier clean; 12/12 Playwright pass (admin redirects to login; checkout message includes "New order #1001" from the mock). Browser pane at 375 wide: login page and "Almost ready" screen with the three tabs.
+- **Unfinished:** Nothing has run against a real Supabase (K036): SQL, login, orders list, menu editing, photo upload and report are untested. No spam protection on orders (K037). Not committed.
 
 ## 2026-11-29 | claude-session-014j
 - **What changed:** Brain Masala now shows `brain-masala.webp` (Pexels 32825911, a minced masala with green chillies in a karahi bowl), a look-alike chosen by the owner instead of the watermarked Food Fusion photo.

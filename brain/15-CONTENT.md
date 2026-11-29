@@ -117,3 +117,13 @@ Built only from items on the owner's menu, no new claims. Owner to approve or re
 | WhatsApp order message | `*New order: Al Lateef Shinwari website*`, one line per item (`2 x Name (Half) = Rs 2,400`), `*Total: Rs ...*`, `Payment: Cash on delivery`, Name, Phone, Alternate phone, Address, Landmark, Instructions; optional lines only when filled (`lib/cart.ts`) |
 | After sending | Your order is ready in WhatsApp. Tap Send in WhatsApp so the restaurant gets it. Pay cash when your food arrives. |
 | Journey heading (phones, reduced motion) | Signature Dishes |
+
+## Order tracking side captions [ASSUMED] (session 016g, needs owner approval)
+| Status | Caption (photo) |
+|---|---|
+| new | We have your order. The kitchen is getting ready. (naan) |
+| cooking | Your food is on the fire right now. (karahi) |
+| on_the_way | Packed hot and heading to you. (tikka) |
+| delivered | Enjoy your meal. Thank you for ordering. (kunafa) |
+| cancelled | We hope to cook for you soon. (kunafa) |
+| no orders yet (/orders) | Hot from our kitchen to your door. (karahi) |

@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
+import { AdminNav } from "@/components/admin/AdminNav";
 
 export const metadata: Metadata = {
   title: "Admin",
   robots: { index: false, follow: false },
 };
 
-// Auth guard is not built yet (06 F07). Do not put real data behind this route until it is.
+// Login is checked on every page and action by requireStaff() (lib/supabase/admin.ts).
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-dvh bg-surface">{children}</div>;
+  return (
+    <div className="min-h-dvh bg-bg text-cream">
+      <AdminNav />
+      <main id="main" className="mx-auto max-w-(--content-max) px-4 py-6 md:px-8">
+        {children}
+      </main>
+    </div>
+  );
 }

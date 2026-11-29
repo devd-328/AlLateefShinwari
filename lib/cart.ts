@@ -95,9 +95,14 @@ export type Customer = {
 };
 
 /** The order text the restaurant receives on WhatsApp. Delivery charges are not known yet ([TBD] in brain/15). */
-export function orderMessage(lines: CartLine[], c: Customer) {
+export function orderMessage(
+  lines: CartLine[],
+  c: Customer,
+  orderNo?: number | null,
+  trackUrl?: string,
+) {
   return [
-    `*New order: ${SITE.displayName} website*`,
+    `*New order${orderNo ? ` #${orderNo}` : ""}: ${SITE.displayName} website*`,
     "",
     ...lines.map((l) => `${l.qty} x ${lineName(l)} = ${formatPkr(l.qty * l.price)}`),
     "",
@@ -110,6 +115,7 @@ export function orderMessage(lines: CartLine[], c: Customer) {
     `Address: ${c.address}`,
     ...(c.landmark ? [`Landmark: ${c.landmark}`] : []),
     ...(c.notes ? [`Instructions: ${c.notes}`] : []),
+    ...(trackUrl ? ["", `Track this order: ${trackUrl}`] : []),
   ].join("\n");
 }
 

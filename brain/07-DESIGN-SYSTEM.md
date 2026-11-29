@@ -11,6 +11,8 @@ Implementation: all tokens below live in `app/globals.css` (see 04 Styling). Spa
 
 Direction: light and warm (D038) [CONFIRMED owner approved 2026-11-29]: cream page, white cards, dark brown text, darker gold accents, red primary action. Navbar and footer stay dark (`.theme-dark` scope in `app/globals.css`) because the logo has a black background. The dark table below now applies only inside `.theme-dark`. Every value below is a proposal [ASSUMED] pending owner approval (see D006).
 
+Navbar active link (session 016h): `text-gold` plus a 2px gold underline, set by `aria-current` (`navLink` in `components/site/Navbar.tsx`).
+
 ## Hard rules [CONFIRMED] (rule 12)
 - Use tokens only. No hardcoded colors or spacing.
 - Flat solid colors. No glow, no neon, no glowing gradients.

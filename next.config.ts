@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
     remotePatterns: supabaseUrl
       ? [new URL(`${supabaseUrl}/storage/v1/object/public/images/**`)]
       : [],
+    // Next refuses to optimize images from private IPs; allow it only when Supabase itself runs locally (npx supabase start).
+    dangerouslyAllowLocalIP:
+      !!supabaseUrl && /^https?:\/\/(127\.0\.0\.1|localhost)[:/]/.test(supabaseUrl),
   },
   cacheComponents: true,
   partialPrefetching: true,

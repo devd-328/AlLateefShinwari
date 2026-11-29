@@ -1,7 +1,7 @@
 ---
 file: 04-ARCHITECTURE.md
 last_updated: 2026-11-29
-updated_by: claude-session-014
+updated_by: claude-session-015
 status: DRAFT
 ---
 
@@ -80,7 +80,7 @@ proxy or middleware     Supabase session refresh + /admin guard (F07). Check Nex
 - Site is dark only; `dark:` variants never activate.
 
 ## Data flow [ASSUMED]
-- Public pages: server components read published content from Supabase, cached/revalidated. Menu as built: `getMenu()` with `"use cache"`, `cacheLife("minutes")`, `cacheTag("menu")`; returns null when env vars are missing or the query fails, and the section shows its empty state.
+- Public pages: server components read published content from Supabase, cached/revalidated. Menu as built: `getMenu()` with `"use cache"`, `cacheLife("minutes")`, `cacheTag("menu")`; returns the printed menu when env vars are missing; throws when the query fails (so the failure is not cached) and `MenuSection` catches it and shows its empty state.
 - Remote images: `next.config.ts` `images.remotePatterns` allows only the Supabase `images` bucket path derived from `NEXT_PUBLIC_SUPABASE_URL`.
 - Admin: authenticated users write via Server Actions, validated with Zod on the server, protected by RLS.
 - Images and GLB models: uploaded to Supabase Storage buckets `images` and `models` (public read, owner/staff write); public URLs stored in `image_url`, `model_url`, `gallery_images.url`.
@@ -95,10 +95,9 @@ proxy or middleware     Supabase session refresh + /admin guard (F07). Check Nex
 |---|---|---|
 | `/` | Public | [CONFIRMED] exists |
 | `/checkout` | Public, noindex. Client-only form + order summary reading the browser cart (D043) | [CONFIRMED] exists |
-| `/admin` | Placeholder, no auth yet | [CONFIRMED] exists |
+| `/admin` (Orders), `/admin/menu`, `/admin/report` | Admins only: `requireStaff()` in each page and action, RLS in the database, `proxy.ts` refreshes the login | [CONFIRMED] exists (session 015) |
 | `/menu`, `/gallery`, `/reservations`, `/contact` | Public | [ASSUMED] |
-| `/admin/login` | Public | [ASSUMED] |
-| `/admin/*` | Authenticated admin only (proxy/middleware + RLS) | [ASSUMED] |
+| `/admin/login` | Public | [CONFIRMED] exists |
 
 ## State [ASSUMED]
 - Server data: fetched in server components; no global client store unless needed.

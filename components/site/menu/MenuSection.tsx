@@ -24,7 +24,10 @@ function suggestionsFrom(categories: MenuCategory[]) {
 }
 
 export async function MenuSection() {
-  const menu = await getMenu();
+  const menu = await getMenu().catch((e: Error) => {
+    console.error(e.message); // database unreachable: show the empty state, retry on the next visit
+    return null;
+  });
   const categories = menu?.filter((c) => c.items.length > 0) ?? [];
   return (
     <section

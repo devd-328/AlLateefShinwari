@@ -1,7 +1,11 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 import { CartButton } from "./cart/CartBar";
+import { MyOrdersLink } from "./order/MyOrdersLink";
 
 const LINKS = [
   { href: "/#dishes", label: "Signature", narrow: "max-[359px]:hidden" }, // no room on 320px phones
@@ -9,17 +13,47 @@ const LINKS = [
   { href: "/#contact", label: "Contact" },
 ];
 
+// Active link: gold text and a gold underline (aria-current set by the caller).
+export const navLink =
+  "relative inline-flex min-h-11 items-center text-sm font-medium text-cream transition-colors duration-(--duration-fast) hover:text-gold aria-[current]:text-gold after:absolute after:inset-x-2 after:bottom-1.5 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-(--duration-fast) aria-[current]:after:scale-x-100";
+
 // Fixed top bar: always solid and dark so the black-background logo sits well (D038).
 export function Navbar() {
+  const path = usePathname();
+  const [section, setSection] = useState("");
+  // Scroll spy on the home page: the section crossing the middle of the screen is the active link.
+  useEffect(() => {
+    if (path !== "/") return;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setSection(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    const ids = LINKS.map((l) => l.href.slice(2));
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    // Above the first section (hero) nothing is active.
+    const onScroll = () => {
+      const first = document.getElementById(ids[0]);
+      if (first && first.getBoundingClientRect().top > innerHeight / 2) setSection("");
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      removeEventListener("scroll", onScroll);
+    };
+  }, [path]);
+
   return (
     <header className="theme-dark fixed inset-x-0 top-0 z-30 h-16 border-b border-border bg-surface shadow-md">
       <nav
         aria-label="Main"
-        className="mx-auto flex h-full max-w-(--content-max) items-center gap-4 px-4 md:px-8 lg:px-12"
+        className="mx-auto flex h-full max-w-(--content-max) items-center gap-2 px-4 sm:gap-4 md:px-8 lg:px-12"
       >
         <Link
           href="/#top"
-          className="flex min-h-11 items-center gap-2"
+          className="flex min-h-11 shrink-0 items-center gap-2"
           aria-label={`${SITE.displayName} home`}
         >
           <Image
@@ -33,18 +67,21 @@ export function Navbar() {
             {SITE.displayName}
           </span>
         </Link>
-        <ul className="ml-auto flex items-center gap-1 sm:gap-4">
+        <ul className="ml-auto flex items-center sm:gap-4">
           {LINKS.map((l) => (
             <li key={l.href} className={l.narrow}>
               <Link
                 href={l.href}
-                className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-cream transition-colors duration-(--duration-fast) hover:text-gold"
+                onClick={() => setSection(l.href.slice(2))}
+                aria-current={path === "/" && section === l.href.slice(2) ? "location" : undefined}
+                className={`${navLink} px-1.5 sm:px-2`}
               >
                 {l.label}
               </Link>
             </li>
           ))}
         </ul>
+        <MyOrdersLink active={path === "/orders" || path.startsWith("/order/")} />
         <CartButton />
       </nav>
     </header>
