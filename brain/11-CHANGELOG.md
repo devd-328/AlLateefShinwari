@@ -1,11 +1,25 @@
 ---
 file: 11-CHANGELOG.md
-last_updated: 2026-11-29
-updated_by: claude-session-016
+last_updated: 2026-12-08
+updated_by: claude-session-017
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-08 | claude-session-017b
+- **What changed:** Roadmap 0a and 0b (D048). Menu grid is 2 cards per row on phones (3 on large screens); cards are compact (photo, name, tags, "from" price, + badge) and the whole card opens a new item sheet: bottom sheet on phones with a slide-up entrance, centered dialog on desktop. The sheet has the photo, price, size choice (Half/Full), quantity stepper and "Add to cart" with the live total; it adds that quantity and closes. `cart.add` takes an optional quantity. Background scroll is locked (native dialog rule). Playwright tests now add through the sheet. `.claude/launch.json` gained a `test-build-mock` config (serves the Playwright build on port 3100) because port 3000 was held by another project and Docker (local Supabase) was off.
+- **Files touched:** `components/site/menu/ItemSheet.tsx` (new), `components/site/menu/MenuCard.tsx`, `components/site/menu/MenuTabs.tsx`, `lib/cart.ts`, `app/globals.css`, `tests/smoke.spec.ts`, `.claude/launch.json`; brain `06`, `10`, `11`, `12`.
+- **Why:** Owner asked for a foodpanda-like menu.
+- **Verified:** typecheck and lint clean; 14/14 Playwright pass; in the browser pane on the mock-data build at 375 px: 2 cards per row, sheet opens, Full + quantity 2 shows Rs 4,600 and adds 2 items, wheel scroll behind the sheet does not move the page; at 1280 px the sheet is a centered dialog. Not seen with the real menu photos (local Supabase needs Docker).
+- **Unfinished:** Add-ons (owner to list them and prices). Committed to `main` on owner request (not pushed).
+
+## 2026-12-08 | claude-session-017
+- **What changed:** Added four owner tasks to the roadmap (0a to 0d): 2-item menu grid, foodpanda-style item sheet (quantity, Half/Full, add-ons, add to cart), hero biryani photo to platter, 3D animations and motion. No code changed.
+- **Files touched:** brain `11`, `12`.
+- **Why:** Owner asked to create these tasks first.
+- **Verified:** n/a (planning only).
+- **Unfinished:** All four tasks. Open questions: meaning of "2 items", add-on list, platter photo source, CSS 3D vs WebGL (D033).
 
 ## 2026-11-29 | claude-session-016j
 - **What changed:** README updated: "Status: scaffold only" replaced with what is built (site, checkout, tracking, My orders, admin), a Tech line, a Database section pointing to `supabase/README.md`, and the mock Supabase note on `test:e2e`.

@@ -286,3 +286,22 @@ html.lenis body {
 html:has(dialog[open], [data-scroll-lock]) {
   overflow: hidden;
 }
+
+/* Item sheet entrance: slides up on phones, rises slightly on desktop. Reduced motion zeroes it (above). */
+.sheet-in[open] {
+  animation: sheet-in var(--duration-base) var(--ease-standard);
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+@media (min-width: 48rem) {
+  @keyframes sheet-in {
+    from {
+      transform: translateY(24px) scale(0.97);
+      opacity: 0;
+    }
+  }
+}

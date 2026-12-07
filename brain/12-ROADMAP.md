@@ -1,7 +1,7 @@
 ---
 file: 12-ROADMAP.md
-last_updated: 2026-11-29
-updated_by: claude-session-015
+last_updated: 2026-12-08
+updated_by: claude-session-017
 status: DRAFT
 ---
 
@@ -9,6 +9,11 @@ status: DRAFT
 
 | # | Task | Blocked by |
 |---|---|---|
+| 0 | **Owner request 2026-12-08 (session 017), foodpanda-style UX.** Do in this order: | |
+| 0a | ~~Menu grid shows 2 items per row while browsing~~ DONE 2026-12-08 (D048) [ASSUMED: "2 items" means a 2-column grid on phones; confirm] | |
+| 0b | ~~Tapping a menu item opens an item sheet~~ DONE 2026-12-08 (D048) except add-ons. Item sheet (bottom sheet on phone, dialog on desktop): photo, name, price, Half/Full choice (from existing variants), quantity stepper, optional add-ons, "Add to cart" with live total. Background must not scroll (lock-scroll rule). Add-ons list is [TBD] | Add-ons content [TBD] |
+| 0c | Replace the home hero biryani photo (`public/images/hero-biryani.webp`, `components/site/hero/HeroStage.tsx`) with a platter photo | Platter photo [TBD]: owner's own or stock |
+| 0d | 3D animations and motion. Note: all WebGL 3D was removed on owner instruction (D033). Default plan is CSS/GSAP 3D-feel motion (tilt, depth, card flip/lift, sheet spring) with no new dependency; real WebGL needs owner approval and must follow rule 13 | Owner: CSS 3D motion or real WebGL? |
 | 1 | Approve proposed design system in 07 (palette, fonts, tokens) | Owner approval |
 | 2 | ~~Scaffold Next.js app and pin versions~~ DONE 2026-11-20 | |
 | 3 | Collect remaining content: menu items and prices, hours, delivery, photos, Instagram, Maps link, language (15) | Owner answers |

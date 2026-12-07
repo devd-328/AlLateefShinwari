@@ -33,12 +33,12 @@ function load() {
 }
 
 export const cart = {
-  add(line: Omit<CartLine, "qty">) {
+  add(line: Omit<CartLine, "qty">, n = 1) {
     const found = state.lines.find((l) => l.id === line.id);
     set({
       lines: found
-        ? state.lines.map((l) => (l.id === line.id ? { ...l, qty: l.qty + 1 } : l))
-        : [...state.lines, { ...line, qty: 1 }],
+        ? state.lines.map((l) => (l.id === line.id ? { ...l, qty: l.qty + n } : l))
+        : [...state.lines, { ...line, qty: n }],
     });
   },
   setQty(id: string, qty: number) {

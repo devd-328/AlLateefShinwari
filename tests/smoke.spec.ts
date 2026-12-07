@@ -83,13 +83,19 @@ test.describe("menu", () => {
       "true",
     );
     const card = menu.locator("article", { hasText: "Test Item Two Prices" });
-    await expect(card.getByText("Half")).toBeVisible();
-    await expect(card.getByText("Rs 1,200")).toBeVisible();
-    await expect(card.getByText("Rs 2,300")).toBeVisible();
+    await expect(card.getByText("Rs 1,200")).toBeVisible(); // "from" the cheapest size
     await expect(card.getByRole("img", { name: "Spice level 2 of 3" })).toBeVisible();
     const veg = menu.locator("article", { hasText: "Test Item Veg Unavailable" });
     await expect(veg.getByText("Veg", { exact: true })).toBeVisible();
     await expect(veg.getByText("Unavailable", { exact: true })).toBeVisible();
+
+    // Item sheet lists every size with its price.
+    await card.getByRole("button", { name: "View Test Item Two Prices" }).click();
+    const sheet = page.getByRole("dialog", { name: "Test Item Two Prices" });
+    await expect(sheet.getByRole("radio", { name: /Half/ })).toBeChecked();
+    await expect(sheet.getByText("Rs 2,300")).toBeVisible();
+    await sheet.getByRole("button", { name: "Close" }).click();
+    await expect(sheet).toBeHidden();
 
     await chips.getByRole("link", { name: "Test Category B" }).click();
     await expect(menu.getByText("Test Item B", { exact: true })).toBeVisible();
@@ -118,9 +124,15 @@ test.describe("cart and COD checkout", () => {
   test("add, change quantity, suggestions, and the cart survives a reload", async ({ page }) => {
     await page.goto("/#menu");
     const menu = page.locator("#menu");
-    await menu.getByRole("button", { name: "Add Test Item Two Prices (Half) to cart" }).click();
-    await menu.getByRole("button", { name: "One more Test Item Two Prices (Half)" }).click();
-    await menu.getByRole("button", { name: "Add Test Item B (Regular) to cart" }).click();
+    await menu.getByRole("button", { name: "View Test Item Two Prices" }).click();
+    let item = page.getByRole("dialog", { name: "Test Item Two Prices" });
+    await item.getByRole("button", { name: "One more" }).click();
+    await expect(item.getByRole("button", { name: "Add to cart" })).toContainText("Rs 2,400");
+    await item.getByRole("button", { name: "Add to cart" }).click();
+    await expect(item).toBeHidden();
+    await menu.getByRole("button", { name: "View Test Item B" }).click();
+    item = page.getByRole("dialog", { name: "Test Item B" });
+    await item.getByRole("button", { name: "Add to cart" }).click();
     await expect(page.getByRole("button", { name: "Open cart, 3 items" })).toBeVisible();
     await expect(page.getByRole("button", { name: /View cart/ })).toContainText("Rs 2,499");
 
@@ -152,10 +164,10 @@ test.describe("cart and COD checkout", () => {
     page,
   }) => {
     await page.goto("/#menu");
-    await page
-      .locator("#menu")
-      .getByRole("button", { name: "Add Test Item Two Prices (Full) to cart" })
-      .click();
+    await page.locator("#menu").getByRole("button", { name: "View Test Item Two Prices" }).click();
+    const item = page.getByRole("dialog", { name: "Test Item Two Prices" });
+    await item.getByRole("radio", { name: /Full/ }).check();
+    await item.getByRole("button", { name: "Add to cart" }).click();
     await page.getByRole("button", { name: /View cart/ }).click();
     await page.getByRole("link", { name: "Checkout" }).click();
     // Checkout is a separate page (D043); the sheet closes and the bottom cart bar is hidden there.

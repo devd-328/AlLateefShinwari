@@ -1,14 +1,16 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { MenuCategory } from "@/lib/menu-types";
+import type { MenuCategory, MenuItem } from "@/lib/menu-types";
 import { Ornament, Rise, Tilt } from "../Depth";
+import { ItemSheet } from "./ItemSheet";
 import { MenuCard } from "./MenuCard";
 
 // App-style menu (KFC-like): every category is on one long page; a sticky chip bar under the navbar
 // highlights the category in view and jumps to a category on tap.
 export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
   const [active, setActive] = useState(categories[0].slug);
+  const [picked, setPicked] = useState<MenuItem | null>(null);
   const bar = useRef<HTMLUListElement>(null);
   const tappedAt = useRef(0); // the spy pauses while a chip tap scrolls the page
 
@@ -101,10 +103,10 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
                     <Ornament className="-ml-1 w-36" />
                   </div>
                 </div>
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
                   {c.items.map((item) => (
                     <li key={item.id}>
-                      <MenuCard item={item} />
+                      <MenuCard item={item} onOpen={setPicked} />
                     </li>
                   ))}
                 </ul>
@@ -113,6 +115,7 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
           );
         })}
       </div>
+      <ItemSheet item={picked} onClose={() => setPicked(null)} />
     </>
   );
 }
