@@ -7,6 +7,13 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-08 | claude-session-018h
+- **What changed:** Committed all session 018 work (018b to 018g: D049 to D053) to `main` as b30b85a on owner request and pushed to GitHub (c3bd58d..b30b85a, which also pushed the unpushed 017b commit 0cbf508). The source photo `menu/malai-platter-v2.jpg` is committed with it.
+- **Files touched:** brain `11`.
+- **Why:** Owner: "push and commit changes to github".
+- **Verified:** no `.env` or secret-like strings in the diff; 14/14 Playwright pass before the commit; push accepted by GitHub.
+- **Unfinished:** Real-phone check of the motion (K043, D053); hero photo license (K044).
+
 ## 2026-12-08 | claude-session-018g
 - **What changed:** Mobile motion (D053): fly-to-cart from the item sheet into the cart bar (or navbar cart), cart bounce, count badge pop; press-in tap feedback on every button and link (global `:active` rule) with an iOS touchstart fix in Navbar.
 - **Files touched:** `components/site/menu/ItemSheet.tsx`, `components/site/cart/CartBar.tsx`, `components/site/Navbar.tsx`, `app/globals.css`; brain `10`, `11`.
