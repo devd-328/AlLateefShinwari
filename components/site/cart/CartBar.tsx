@@ -17,12 +17,16 @@ export function CartButton() {
         onCheckout ? document.getElementById("order")?.scrollIntoView() : cart.setOpen(true)
       }
       aria-label={`Open cart, ${n} ${n === 1 ? "item" : "items"}`}
+      data-cart-target="nav"
       className="relative inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md bg-red px-3 text-sm font-semibold text-on-red transition-colors duration-(--duration-fast) hover:bg-red-hover md:px-4"
     >
       <ShoppingBag aria-hidden className="size-5" />
       <span className="hidden sm:inline">Cart</span>
       {n > 0 && (
-        <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs text-on-gold tabular-nums">
+        <span
+          key={n} // remount on every change so the pop plays
+          className="cart-pop inline-flex min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs text-on-gold tabular-nums"
+        >
           {n}
         </span>
       )}
@@ -44,9 +48,13 @@ export function CartBar() {
           <button
             type="button"
             onClick={() => cart.setOpen(true)}
+            data-cart-target="bar"
             className="mx-auto flex min-h-14 w-full max-w-md items-center gap-3 rounded-lg bg-red px-4 text-on-red shadow-lg transition-colors duration-(--duration-fast) hover:bg-red-hover"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-full bg-gold text-sm font-bold text-on-gold tabular-nums">
+            <span
+              key={n}
+              className="cart-pop inline-flex size-8 items-center justify-center rounded-full bg-gold text-sm font-bold text-on-gold tabular-nums"
+            >
               {n}
             </span>
             <span className="font-semibold">View cart</span>

@@ -7,6 +7,56 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-08 | claude-session-018g
+- **What changed:** Mobile motion (D053): fly-to-cart from the item sheet into the cart bar (or navbar cart), cart bounce, count badge pop; press-in tap feedback on every button and link (global `:active` rule) with an iOS touchstart fix in Navbar.
+- **Files touched:** `components/site/menu/ItemSheet.tsx`, `components/site/cart/CartBar.tsx`, `components/site/Navbar.tsx`, `app/globals.css`; brain `10`, `11`.
+- **Why:** Owner wanted more animation on phones and picked these two options.
+- **Verified:** typecheck, lint clean; Playwright 14/14. Browser pane at 375 px: Add to cart took the count from 4 to 5 and the badge got the pop animation; the flying copy, stepped by hand because the pane was not rendering frames in real time, starts as a 164 px circle on the dish photo, is 53 px halfway and ends 36 px on the cart bar center (188, 768), is then removed, and the bar bounce runs. Not seen moving in real time; tap feedback not tried with a real finger.
+- **Unfinished:** Check both on a real phone (Android and iPhone). Not committed.
+
+## 2026-12-08 | claude-session-018f
+- **What changed:** Signature Dishes redesigned as round plates (D052): four round dish photos with a gold ring, 2x2 on phones, 4 across on desktop, no sideways scroll; each photo turns with scroll through a CSS scroll-driven animation (no JS). Gap between Signature Dishes and the menu cut from 160 px to 64 px (Signature has no bottom padding, the menu top padding is 64 px instead of 96 px). Plates use `overflow-clip` because `overflow-hidden` makes a scroll container that captures the `view()` timeline (the turn was stuck at 0 degrees).
+- **Files touched:** `components/site/journey/Journey.tsx`, `components/site/menu/MenuSection.tsx`, `app/globals.css`; brain `06`, `10`, `11`.
+- **Why:** Owner: the side scroll did not look good, and there was empty space between Signature Dishes and the menu.
+- **Verified:** typecheck, lint, prettier clean; browser pane at 375 px: two columns inside the width (16 to 359 px), plate turns -18 degrees below, 2 degrees mid, 20 degrees above; gap 64 px. At 1280 px: 4 columns, 224 px plates, gap 64 px. Playwright 14/14 pass.
+- **Unfinished:** Not committed.
+
+## 2026-12-08 | claude-session-018e
+- **What changed:** Hero malai platter is round and turns again (D051): cropped to the largest circle inside the photo (`public/images/hero-malai-platter-round.webp`, 434 px, transparent outside), slow 90 s turn, gold ring and shadow on the still wrapper, capped at 434 px wide. The 4:3 `hero-malai-platter.webp` from 018d is deleted (never committed).
+- **Files touched:** `components/site/hero/HeroStage.tsx`, `public/images/hero-malai-platter-round.webp` (new), `public/images/hero-malai-platter.webp` (deleted); brain `10`, `11`, `12`, `13`, `14`.
+- **Why:** Owner: "round it and make it moving".
+- **Verified:** typecheck, lint clean; browser pane: at 375 px the circle is 343 px and ends at 736 px of 812 with the spin animation running; at 1280 px it is 434 px and ends at 649 px of 800. Playwright 14/14 pass.
+- **Unfinished:** Photo license unknown; plate smaller on desktop than before because the source is small (K044). Not committed.
+
+## 2026-12-08 | claude-session-018d
+- **What changed:** Hero uses the owner's malai platter photo (`menu/malai-platter-v2.jpg`, converted to `public/images/hero-malai-platter.webp`) as a still photo in a 4:3 rounded frame with a gold border and soft shadow (D050). The slow turn is gone (the tray is cut off at the photo edges). The Pexels platter from 018c is deleted (never committed). Size caps follow the old viewport-height rule times 4/3, never above the 580 px source.
+- **Files touched:** `components/site/hero/HeroStage.tsx`, `public/images/hero-malai-platter.webp` (new), `public/images/hero-platter.webp` (deleted); brain `10`, `11`, `12`, `13`, `14`.
+- **Why:** Owner asked for this photo in the hero and chose a still rounded frame.
+- **Verified:** typecheck, lint, prettier clean on the hero; browser pane: at 375 px the whole photo shows on the first screen under the buttons; at 1280 px the frame is 536x402 and ends at 633 px of an 800 px window. Playwright 14/14 pass.
+- **Unfinished:** Photo license and source unknown; photo is small (580x435) and may look soft on sharp screens (K044). Not committed.
+
+## 2026-12-08 | claude-session-018c
+- **What changed:** Built D049. (1) Removed Lenis smooth scroll (`components/site/SmoothScroll.tsx` deleted, its CSS and `data-lenis-prevent` attributes removed) and the `Rise` heading reveal (deleted from `Depth.tsx`). (2) Menu cards: GSAP ScrollTrigger batch makes each card flip up from a 35 degree tilt and lift in, cards entering together 0.12 s apart, once; the dish photo turns from -5 to 5 degrees and zooms from 1.3 to 1.14 as the card crosses the screen (scrubbed). On phones too; off under reduced motion; hover tilt still works after the entrance. (3) Hero: biryani replaced by a Pexels mixed grill platter cropped to its round plate (`hero-platter.webp`, transparent outside the plate, keeps the slow turn, soft shadow on the still wrapper). `hero-biryani.webp` deleted.
+- **Files touched:** `app/(site)/layout.tsx`, `app/globals.css`, `components/site/Depth.tsx`, `components/site/SmoothScroll.tsx` (deleted), `components/site/cart/CartSheet.tsx`, `components/site/menu/{ItemSheet,MenuCard,MenuTabs}.tsx`, `components/site/hero/HeroStage.tsx`, `public/images/hero-platter.webp` (new), `public/images/hero-biryani.webp` (deleted), `tests/smoke.spec.ts`; brain `03`, `04`, `07`, `11`, `12`, `13`, `14`.
+- **Why:** Owner: no scroll animations except on the food items, and a platter instead of the biryani (D049).
+- **Verified:** typecheck and lint clean. Dev server on the local database, browser pane at 375 px: 71 cards start hidden and flip in when reached; photo transform changes with scroll; a chip jump to Beverages and a reload at `#cat-desserts` leave no hidden cards above or in view; no Lenis class on `<html>`; platter shows in the hero at 375 and 1280 px. Playwright 14/14 after one fix: hidden cards first used `visibility: hidden`, which removed them from Tab order and blocked clicks; they now use opacity only, and focusing a card scrolls it in and reveals it (checked in the browser).
+- **Unfinished:** Real low-end phone check (K043). Owner then sent their own platter photo (angled view, tray cut off at the edges) to replace the Pexels one; waiting for the file and its source. Not committed.
+
+## 2026-12-08 | claude-session-018b
+- **What changed:** Discussed roadmap 0c and 0d with the owner and logged the choices as D049 (remove smooth scroll and heading reveal; menu cards rise, flip and turn on scroll; stock platter in the hero). No code changed.
+- **Files touched:** brain `10`, `11`, `12`.
+- **Why:** Owner asked to discuss options before building.
+- **Verified:** n/a (planning only).
+- **Unfinished:** Building D049 waits for the owner's go-ahead.
+
+## 2026-12-08 | claude-session-018
+- **What changed:** Started local Supabase (`npx supabase@3.4.0 start`) on owner request; Docker Desktop was already running. No code changed.
+- **Files touched:** brain `11`.
+- **Why:** Owner: "start docker", so the site can run against the local database (017b could not).
+- **Verified:** `supabase status` and `docker ps`: db, auth, rest, storage, kong, studio healthy; data kept (71 menu items, 4 orders). The `vector` log container keeps restarting and imgproxy/pooler are stopped; none are needed by the site. Another project's Supabase (Mamasako_cafe) is also running in Docker.
+- **Unfinished:** None.
+- **Follow-up check (same session):** dev server (port 3000) on the local database, browser pane. 375 px: 2 columns, real menu photos, no broken images; Reshmi Paneer Handi sheet shows database prices (Half Rs 1,600, Full Rs 3,000); Full x 2 added 2 items and Rs 6,000 to the cart. 1280 px: Chicken Shinwari opens as a centered dialog; a real wheel scroll over the backdrop did not move the page. No console errors. No code changed.
+
 ## 2026-12-08 | claude-session-017b
 - **What changed:** Roadmap 0a and 0b (D048). Menu grid is 2 cards per row on phones (3 on large screens); cards are compact (photo, name, tags, "from" price, + badge) and the whole card opens a new item sheet: bottom sheet on phones with a slide-up entrance, centered dialog on desktop. The sheet has the photo, price, size choice (Half/Full), quantity stepper and "Add to cart" with the live total; it adds that quantity and closes. `cart.add` takes an optional quantity. Background scroll is locked (native dialog rule). Playwright tests now add through the sheet. `.claude/launch.json` gained a `test-build-mock` config (serves the Playwright build on port 3100) because port 3000 was held by another project and Docker (local Supabase) was off.
 - **Files touched:** `components/site/menu/ItemSheet.tsx` (new), `components/site/menu/MenuCard.tsx`, `components/site/menu/MenuTabs.tsx`, `lib/cart.ts`, `app/globals.css`, `tests/smoke.spec.ts`, `.claude/launch.json`; brain `06`, `10`, `11`, `12`.

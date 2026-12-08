@@ -21,7 +21,7 @@ status: DRAFT
       page.tsx          "/admin" placeholder
 /components/ui          shadcn/ui components: tabs.tsx (restyled to 07). Add more with `npx shadcn@4.23.0 add <name>`
 /components/site/hero   Hero.tsx (server), HeroBackdrop, HeroStage, hero-input.ts (pointer input for the mountain parallax)
-/components/site        SmoothScroll.tsx (Lenis + GSAP ticker), Footer.tsx
+/components/site        Footer.tsx (SmoothScroll.tsx deleted, D049; menu card scroll motion lives in menu/MenuTabs.tsx)
 /components/site/journey Journey.tsx (pinned photo cross-fade on desktop, stacked on mobile or reduced motion)
 /components/site/menu   MenuSection.tsx (server), MenuTabs.tsx, MenuCard.tsx
 /lib/journey.ts         journey stops (name, line, photo)

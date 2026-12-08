@@ -20,7 +20,7 @@ Navbar active link (session 016h): `text-gold` plus a 2px gold underline, set by
 - No em dashes in any copy or content.
 - The logo's metallic shine and flame are not echoed as glow effects on the site.
 - UI work is checked against the `ui-ux-pro-max` skill pre-delivery checklist: 44 px tap targets, pointer cursor on clickable controls, 4.5:1 text contrast, visible focus, reduced motion, no horizontal scroll at 375 / 768 / 1024 / 1440. Its palette and font suggestions are proposals only. [CONFIRMED] owner instruction 2026-11-29
-- Any open modal, sheet, drawer, menu or toggle panel locks the page behind it (no background scroll). Use a native `<dialog>` or add `data-scroll-lock` to the open panel; `app/globals.css` and Lenis `autoToggle` do the rest. [CONFIRMED] owner instruction 2026-11-29
+- Any open modal, sheet, drawer, menu or toggle panel locks the page behind it (no background scroll). Use a native `<dialog>` or add `data-scroll-lock` to the open panel; `app/globals.css` does the rest. [CONFIRMED] owner instruction 2026-11-29
 
 ## Light page colors (default `:root`, D038)
 | Token | Hex | Use |

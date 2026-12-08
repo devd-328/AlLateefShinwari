@@ -1,8 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const touch = () => window.matchMedia("(pointer: coarse)").matches;
 
 /** Pointer-driven 3D tilt (mouse only, off under reduced motion). max = degrees at the edge. */
 export function Tilt({
@@ -31,45 +30,6 @@ export function Tilt({
       className={`transition-transform duration-(--duration-base) ease-standard ${className}`}
     >
       {children}
-    </div>
-  );
-}
-
-/** Scroll reveal that swings content up from a tilted plane, like a card turning toward you. */
-export function Rise({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(true); // visible by default: no-JS and reduced motion keep it static
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reduced() || touch()) return; // phones: no reveal, so fast scrolling never shows blank space
-    if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen
-    setShown(false);
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div className="perspective-[1200px]">
-      <div
-        ref={ref}
-        className={`origin-bottom transition-[opacity,transform] duration-(--duration-scene) ease-emphasized ${shown ? "opacity-100" : "translate-y-10 rotate-x-[18deg] opacity-0"} ${className}`}
-      >
-        {children}
-      </div>
     </div>
   );
 }

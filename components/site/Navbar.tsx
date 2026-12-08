@@ -21,6 +21,12 @@ export const navLink =
 export function Navbar() {
   const path = usePathname();
   const [section, setSection] = useState("");
+  // iOS Safari applies :active (tap feedback, globals.css) only once the page has a touch listener.
+  useEffect(() => {
+    const noop = () => {};
+    addEventListener("touchstart", noop, { passive: true });
+    return () => removeEventListener("touchstart", noop);
+  }, []);
   // Scroll spy on the home page: the section crossing the middle of the screen is the active link.
   useEffect(() => {
     if (path !== "/") return;

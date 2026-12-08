@@ -33,7 +33,7 @@ export async function MenuSection() {
     <section
       id="menu"
       aria-labelledby="menu-heading"
-      className="mx-auto max-w-(--content-max) px-4 py-24 md:px-8 lg:px-12"
+      className="mx-auto max-w-(--content-max) px-4 pt-16 pb-24 md:px-8 lg:px-12"
     >
       <div className="mb-8 flex flex-col items-center gap-2 text-center">
         <p className="text-sm font-semibold tracking-widest text-muted-foreground uppercase">

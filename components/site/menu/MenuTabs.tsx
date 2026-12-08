@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { loadGsap } from "@/lib/gsap";
 import type { MenuCategory, MenuItem } from "@/lib/menu-types";
-import { Ornament, Rise, Tilt } from "../Depth";
+import { Ornament, Tilt } from "../Depth";
 import { ItemSheet } from "./ItemSheet";
 import { MenuCard } from "./MenuCard";
 
@@ -12,6 +13,7 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
   const [active, setActive] = useState(categories[0].slug);
   const [picked, setPicked] = useState<MenuItem | null>(null);
   const bar = useRef<HTMLUListElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const tappedAt = useRef(0); // the spy pauses while a chip tap scrolls the page
 
   // Scroll spy: the last category whose top has passed the sticky bars; at the page bottom, the last one
@@ -40,6 +42,59 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
+    };
+  }, [categories]);
+
+  // Card scroll motion (D049): each card flips up from a tilted plane and lifts in, cards entering
+  // together one after another; the dish photo turns and zooms slightly as the card crosses the screen.
+  useEffect(() => {
+    const root = list.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let ctx: { revert: () => void } | undefined;
+    let cancelled = false;
+    loadGsap().then(({ gsap, ScrollTrigger }) => {
+      if (cancelled) return;
+      ctx = gsap.context(() => {
+        const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
+        gsap.set(cards, {
+          opacity: 0, // not visibility: hidden cards stay in Tab order; focus scrolls them in, which reveals them
+          y: 48,
+          rotateX: 35,
+          transformPerspective: 900,
+          transformOrigin: "50% 100%",
+        });
+        ScrollTrigger.batch(cards, {
+          once: true,
+          start: "top 95%",
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              rotateX: 0,
+              duration: 0.7,
+              ease: "power3.out",
+              stagger: 0.12,
+              clearProps: "transform", // hand the card back to the hover tilt
+            }),
+        });
+        // Scale stays above 1.12 so a 5 degree turn never shows the card's corners.
+        gsap.utils.toArray<HTMLElement>("[data-card-photo]").forEach((img) =>
+          gsap.fromTo(
+            img,
+            { rotate: -5, scale: 1.3 },
+            {
+              rotate: 5,
+              scale: 1.14,
+              ease: "none",
+              scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true },
+            },
+          ),
+        );
+      }, root);
+    });
+    return () => {
+      cancelled = true;
+      ctx?.revert();
     };
   }, [categories]);
 
@@ -77,7 +132,7 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
         </ul>
       </div>
 
-      <div className="flex flex-col gap-16 pt-10">
+      <div ref={list} className="flex flex-col gap-16 pt-10">
         {categories.map((c) => {
           const photo = c.image_url ?? c.items.find((i) => i.image_url)?.image_url;
           return (
@@ -87,7 +142,7 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
               aria-labelledby={`cat-${c.slug}-h`}
               className="scroll-mt-36"
             >
-              <Rise>
+              <>
                 <div className="mb-6 flex items-center gap-5">
                   {photo && (
                     <Tilt max={14} className="shrink-0">
@@ -105,12 +160,12 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
                 </div>
                 <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
                   {c.items.map((item) => (
-                    <li key={item.id}>
+                    <li key={item.id} data-card>
                       <MenuCard item={item} onOpen={setPicked} />
                     </li>
                   ))}
                 </ul>
-              </Rise>
+              </>
             </section>
           );
         })}

@@ -30,7 +30,7 @@ test.describe("hero", () => {
     );
   });
 
-  test("hero shows the biryani photo and the signature row shows four dish photos", async ({
+  test("hero shows the platter photo and the signature row shows four dish photos", async ({
     page,
   }) => {
     await page.goto("/");

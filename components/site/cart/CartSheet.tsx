@@ -31,7 +31,6 @@ export function CartSheet({ suggestions }: { suggestions: Suggestion[] }) {
     <dialog
       ref={dialog}
       aria-labelledby="cart-title"
-      data-lenis-prevent
       onClose={close}
       onClick={(e) => e.target === dialog.current && close()} // backdrop tap
       className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-lg border border-border bg-surface p-0 text-cream shadow-lg backdrop:bg-scrim md:mt-0 md:ml-auto md:h-dvh md:max-h-none md:w-[440px] md:rounded-none md:border-y-0 md:border-r-0"

@@ -13,7 +13,7 @@ Status: PLANNED / IN_PROGRESS / DONE / BLOCKED
 |---|---|---|---|---|---|
 | F01 | Project brain | Docs | DONE | [CONFIRMED] | This folder |
 | F02 | Hero (biryani photo, mountains, buttons) | Site | DONE | [CONFIRMED] | Session 007 (D025): owner biryani photo replaced the 3D karahi. 3D code deleted session 010 (D033) |
-| F03 | Signature dishes row (karahi, tikka, naan, kunafa; cards link to menu categories, D042) | Site | DONE (CC0 photos, [ASSUMED] copy) | [CONFIRMED] | Session 006, 08 S2; photos session 007 (D025, D026) |
+| F03 | Signature dishes as round turning plates (karahi, tikka, naan, kunafa; plates link to menu categories, D042, D052) | Site | DONE (CC0 photos, [ASSUMED] copy) | [CONFIRMED] | Session 006, 08 S2; photos session 007 (D025, D026) |
 | F04 | Menu section (app-style sticky category chips, scroll spy, 2 cards per row on phones, tap a card to open the item sheet: size, quantity, Add to cart) | Site | DONE | [CONFIRMED] | Session 008 (D028, D029), cart buttons session 011 (D034), item sheet session 017 (D048). Shows the owner's printed menu until Supabase exists |
 | F18 | Navbar (fixed, solid on scroll, Signature / Menu / Contact, cart button with count) | Site | DONE | [CONFIRMED] | Session 008 (D029) |
 | F19 | CSS depth effects (tilt, scroll reveal, arch frames, ornaments) | Site | DONE | [ASSUMED] | Session 008 (D030) |

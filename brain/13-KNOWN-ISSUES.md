@@ -42,7 +42,7 @@ status: DRAFT
 | K031 | Limitation | (Resolved by session 015 once Supabase is connected, D045.) Orders are not stored. The customer must tap Send in WhatsApp; if they do not, the restaurant never sees the order. Fix: orders table + admin list once 05 is approved (F22). | OPEN |
 | K032 | Ambiguity | Delivery charges and minimum order are unknown; the cart says "Delivery charges, if any, are confirmed by the restaurant". | OPEN |
 | K033 | Tech debt | The checkout test lets the popup load wa.me (fake test data only, no message is sent). | OPEN |
-| K034 | Tech debt | Five installed packages are not imported anywhere: framer-motion, @tanstack/react-table, react-hook-form, @hookform/resolvers, zod. They do not reach the browser bundle; removal needs owner approval (rule 9). | OPEN |
+| K034 | Tech debt | Six installed packages are not imported anywhere: framer-motion, @tanstack/react-table, react-hook-form, @hookform/resolvers, zod, and lenis (since D049). They do not reach the browser bundle; removal needs owner approval (rule 9). | OPEN |
 | K036 | Untested | Tested end to end on a local Supabase (session 015b). Still not run on a hosted Supabase project or on a real phone; a "not an admin" login was not tried | PARTLY RESOLVED |
 | K037 | Limitation | No spam protection or rate limit on `place_order`; anyone can create fake orders. Admins can cancel them | OPEN |
 | K039 | Limitation | Order numbers can skip (e.g. 1001 then 1004): an order rejected by the database (bad phone, item out of stock) still uses up a number | OPEN |
@@ -50,4 +50,6 @@ status: DRAFT
 | K038 | Tech debt | Replaced or abandoned dish photos stay in the `images` bucket (`shortcut:` in MenuEditor). Finished orders list shows the latest 50 | OPEN |
 | K042 | Limitation | My orders only knows orders placed in this browser on this phone. Clearing browser data, another phone, or opening the site inside WhatsApp's own browser shows an empty list; the tracking link in the WhatsApp message still works | OPEN |
 | K041 | Limitation | Tracking page: a wrong link shows the not-found page but with HTTP status 200 (the layout streams first). No data leaks; only matters for search engines, and the page is noindex. Customer is not notified when the status changes; they must open the link | OPEN |
+| K043 | Performance | Menu card scroll motion (D049) runs on phones too, about 71 scroll-linked photo tweens. D036 had turned scroll effects off on phones after lag reports. Not yet tried on a real low-end phone; fallback is rise and flip only on touch screens | OPEN |
+| K044 | Ambiguity | Hero malai platter photo is stock from an unknown source: license, and whether a credit line is required, are unknown. Also only 580x435 px: the round crop is 434 px, so the hero plate is capped at 434 px wide and looks soft on high-density screens; a larger original would fix both | OPEN |
 | K035 | Limitation | No social share image (`opengraph-image`) or `metadataBase`; WhatsApp/Facebook link previews show title and description only. | OPEN |

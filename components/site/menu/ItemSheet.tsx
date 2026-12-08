@@ -8,6 +8,50 @@ import { formatPkr, type MenuItem } from "@/lib/menu-types";
 const step =
   "inline-flex size-11 items-center justify-center rounded-full border border-gold text-gold transition-colors duration-(--duration-fast) ease-standard hover:bg-surface-raised disabled:border-border disabled:text-muted-foreground";
 
+/** Fly a round copy of the dish photo into the cart (bottom bar, else navbar button), then bounce the cart. */
+function flyToCart(img: HTMLImageElement | null | undefined) {
+  if (!img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const a = img.getBoundingClientRect();
+  const size = a.height * 0.7;
+  const clone = img.cloneNode() as HTMLImageElement;
+  Object.assign(clone.style, {
+    position: "fixed",
+    inset: "auto",
+    left: `${a.left + (a.width - size) / 2}px`,
+    top: `${a.top + (a.height - size) / 2}px`,
+    width: `${size}px`,
+    height: `${size}px`,
+    borderRadius: "9999px",
+    zIndex: "60",
+    pointerEvents: "none",
+  });
+  document.body.append(clone);
+  // Two frames: on the first add the cart bar mounts only after the cart update renders.
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const target =
+        document.querySelector("[data-cart-target=bar]") ??
+        document.querySelector("[data-cart-target=nav]");
+      if (!target) return clone.remove();
+      const b = target.getBoundingClientRect();
+      const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+      const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+      clone
+        .animate(
+          [
+            { transform: "none", opacity: 1 },
+            { transform: `translate(${dx}px, ${dy}px) scale(${36 / size})`, opacity: 0.7 },
+          ],
+          { duration: 650, easing: "cubic-bezier(0.3, 0, 0, 1)" },
+        )
+        .finished.then(() => {
+          clone.remove();
+          target.animate([{ scale: 1 }, { scale: 1.08 }, { scale: 1 }], { duration: 300 });
+        });
+    }),
+  );
+}
+
 /** Item details (foodpanda style): bottom sheet on phones, centered dialog on desktop.
  *  Pick a size (Half/Full), a quantity, then add to cart. Add-ons are [TBD] (brain/12, 0b). */
 export function ItemSheet({ item, onClose }: { item: MenuItem | null; onClose: () => void }) {
@@ -24,7 +68,6 @@ export function ItemSheet({ item, onClose }: { item: MenuItem | null; onClose: (
     <dialog
       ref={dialog}
       aria-labelledby="item-title"
-      data-lenis-prevent
       onClose={onClose}
       onClick={(e) => e.target === dialog.current && onClose()} // backdrop tap
       className="sheet-in m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-lg border border-border bg-surface p-0 text-cream shadow-lg backdrop:bg-scrim md:m-auto md:w-[480px] md:rounded-lg"
@@ -39,9 +82,11 @@ function Details({ item, onClose }: { item: MenuItem; onClose: () => void }) {
   const [qty, setQty] = useState(1);
   const variant = item.variants.find((v) => v.id === variantId) ?? item.variants[0];
   const canAdd = item.is_available && !!variant;
+  const photo = useRef<HTMLDivElement>(null);
 
   const add = () => {
     if (!variant) return;
+    flyToCart(photo.current?.querySelector("img"));
     cart.add(
       { id: variant.id, name: item.name, label: variant.label, price: variant.price_pkr },
       qty,
@@ -52,7 +97,10 @@ function Details({ item, onClose }: { item: MenuItem; onClose: () => void }) {
   return (
     <div className="flex max-h-[92dvh] flex-col">
       <div className="flex-1 overflow-y-auto overscroll-contain">
-        <div className={`relative bg-surface-raised ${item.image_url ? "aspect-[16/10]" : "h-16"}`}>
+        <div
+          ref={photo}
+          className={`relative bg-surface-raised ${item.image_url ? "aspect-[16/10]" : "h-16"}`}
+        >
           {item.image_url && (
             <Image
               src={item.image_url}

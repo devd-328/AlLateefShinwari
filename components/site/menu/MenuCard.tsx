@@ -26,13 +26,14 @@ export const MenuCard = memo(function MenuCard({
           className="flex h-full w-full flex-col overflow-hidden rounded-lg border border-t-2 border-border border-t-gold bg-surface text-left shadow-sm transition-[background-color,box-shadow,transform] duration-(--duration-base) ease-standard hover:bg-surface-raised hover:shadow-lg focus-visible:bg-surface-raised focus-visible:shadow-lg active:scale-[0.98]"
         >
           {item.image_url && (
-            <div className="relative aspect-[4/3] w-full bg-surface-raised">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-raised">
               <Image
                 src={item.image_url}
                 alt=""
                 fill
                 sizes="(max-width: 1023px) 50vw, 33vw"
                 className="object-cover"
+                data-card-photo
               />
             </div>
           )}

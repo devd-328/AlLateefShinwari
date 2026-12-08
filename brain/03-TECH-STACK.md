@@ -22,7 +22,7 @@ Stack approved by the owner on 2026-11-20 by instructing the scaffold [CONFIRMED
 | UI runtime | react, react-dom | 19.3.0 | Version chosen by create-next-app 16.4.6 | [CONFIRMED] |
 | UI motion | framer-motion | 14.14.0 | DOM component motion only (D004) | [CONFIRMED] |
 | Scroll animation | gsap | 3.15.1 | Scroll and 3D timelines; ScrollTrigger ships inside `gsap` | [CONFIRMED] |
-| Smooth scroll | lenis | 1.3.27 | Smooth scroll synced with ScrollTrigger | [CONFIRMED] |
+| Smooth scroll | lenis | 1.3.27 | Not used since D049 (smooth scroll removed); package still installed, removal needs owner approval (K034) | [CONFIRMED] |
 | Backend client | @supabase/supabase-js | 2.119.2 | DB, auth, storage client | [CONFIRMED] |
 | Backend SSR | @supabase/ssr | 0.12.7 | Cookie auth for App Router (approved 2026-11-20) | [CONFIRMED] |
 | Validation | zod | 4.6.7 | Shared schemas | [CONFIRMED] |
