@@ -190,7 +190,10 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
                   </p>
                 </div>
               </div>
-              <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+              {/* Six dishes get one full row on big laptops, so no card sits alone below. */}
+              <ul
+                className={`grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 ${c.items.length === 6 ? "wide:grid-cols-6" : "wide:grid-cols-5"}`}
+              >
                 {c.items.map((item) => (
                   <li key={item.id} data-card>
                     <MenuCard item={item} />

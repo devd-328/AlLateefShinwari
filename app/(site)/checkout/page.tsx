@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Checkout", robots: { index: false } 
 
 export default function CheckoutPage() {
   return (
-    <div className="mx-auto max-w-(--content-max) px-4 pt-24 pb-12 md:px-8 lg:px-12">
+    <div className="mx-auto max-w-[1360px] px-4 pt-24 pb-12 md:px-8 lg:px-12">
       <Checkout />
     </div>
   );

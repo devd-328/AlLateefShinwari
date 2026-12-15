@@ -1,11 +1,18 @@
 ---
 file: 11-CHANGELOG.md
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 updated_by: claude-session-019
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-16 | claude-session-020
+- **What changed:** Wider layout on big laptop screens, content limit 1920px (D059).
+- **Files touched:** `app/globals.css`, `app/(site)/checkout/page.tsx`, `components/site/hero/{Hero,HeroStage}.tsx`, `components/site/menu/{MenuCard,MenuTabs}.tsx`; brain `07`, `10`, `11`, `13`.
+- **Why:** Owner: the sides look too big on big laptops.
+- **Verified:** typecheck, lint, Playwright 19/19. Home, checkout and orders at 375, 768, 1366, 1600, 1920 and 2560px: no sideways scroll, no console errors.
+- **Unfinished:** `supabase/add-descriptions.sql` (fills empty descriptions in a database that already has the menu) and its generator change in `scripts/menu-seed-sql.mjs` are untested, so they stay out of this commit.
 
 ## 2026-12-15 | claude-session-019d
 - **What changed:** Hero buttons (Order Now, Call) centered under the search bar. Sessions 019 to 019d committed and pushed together.

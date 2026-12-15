@@ -1,6 +1,6 @@
 ---
 file: 07-DESIGN-SYSTEM.md
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 updated_by: claude-session-019
 status: DRAFT
 ---
@@ -120,7 +120,7 @@ Type scale (rem, 1rem = 16px):
 | space-9 | 96px |
 | space-10 | 128px |
 
-Page gutter: space-4 on mobile, space-6 on tablet, space-7 on desktop. Max content width: 1360px (D054; was 1200px).
+Page gutter: space-4 on mobile, space-6 on tablet, space-7 on desktop. Max content width: 1920px (D059; was 1360px). Breakpoint `wide:` = 1600px for big laptops. Checkout stays at 1360px.
 
 ## Radius [ASSUMED]
 | Token | Value | Use |

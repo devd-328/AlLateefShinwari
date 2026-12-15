@@ -46,7 +46,7 @@
   --space-8: 64px; /* 16 */
   --space-9: 96px; /* 24 */
   --space-10: 128px; /* 32 */
-  --content-max: 1360px;
+  --content-max: 1920px;
 
   /* Radius */
   --radius-sm: 4px;
@@ -141,6 +141,7 @@
 /* Self-referencing names below (e.g. --color-gold: var(--color-gold)) are safe: Tailwind emits them in @layer theme and the unlayered :root above wins. */
 /* Remove Tailwind's default palette, radius and shadow scales so only tokens exist as utilities. */
 @theme {
+  --breakpoint-wide: 100rem; /* 1600px, big laptops and up (D059) */
   --color-*: initial;
   --radius-*: initial;
   --shadow-*: initial;

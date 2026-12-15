@@ -110,14 +110,14 @@ export function PopularCard({ item, big }: { item: MenuItem; big: boolean }) {
       className="theme-dark group flex h-full w-full flex-col overflow-hidden rounded-lg bg-bg text-left text-cream shadow-md transition-shadow duration-(--duration-base) ease-standard hover:shadow-lg"
     >
       <span
-        className={`relative block w-full flex-1 overflow-hidden ${big ? "min-h-56" : "min-h-36"}`}
+        className={`relative block w-full flex-1 overflow-hidden ${big ? "min-h-56" : "min-h-36 wide:min-h-48"}`}
       >
         {item.image_url && (
           <Image
             src={item.image_url}
             alt=""
             fill
-            sizes={big ? "(max-width: 1023px) 100vw, 640px" : "(max-width: 1023px) 60vw, 320px"}
+            sizes={big ? "(max-width: 1023px) 100vw, 910px" : "(max-width: 1023px) 60vw, 450px"}
             className="object-cover transition-transform duration-(--duration-slow) ease-standard motion-safe:group-hover:scale-105"
           />
         )}

@@ -25,8 +25,8 @@ export async function Hero() {
             <h1 className="text-hero font-bold">{SITE.displayName}</h1>
             <p className="text-lg">{SITE.tagline}</p>
           </div>
-          <SearchBar hints={searchHints(categories)} className="max-w-lg" />
-          <div className="flex max-w-lg flex-wrap justify-center gap-3">
+          <SearchBar hints={searchHints(categories)} className="max-w-lg wide:max-w-2xl" />
+          <div className="flex max-w-lg flex-wrap justify-center gap-3 wide:max-w-2xl">
             <Link
               href="#menu"
               className={`${button} bg-gold text-on-gold hover:bg-gold-hover active:bg-gold-pressed`}
