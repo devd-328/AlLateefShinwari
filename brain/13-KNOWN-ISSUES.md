@@ -1,7 +1,7 @@
 ---
 file: 13-KNOWN-ISSUES.md
-last_updated: 2026-11-29
-updated_by: claude-session-016
+last_updated: 2026-12-15
+updated_by: claude-session-019
 status: DRAFT
 ---
 
@@ -52,4 +52,7 @@ status: DRAFT
 | K041 | Limitation | Tracking page: a wrong link shows the not-found page but with HTTP status 200 (the layout streams first). No data leaks; only matters for search engines, and the page is noindex. Customer is not notified when the status changes; they must open the link | OPEN |
 | K043 | Performance | Menu card scroll motion (D049) runs on phones too, about 71 scroll-linked photo tweens. D036 had turned scroll effects off on phones after lag reports. Not yet tried on a real low-end phone; fallback is rise and flip only on touch screens | OPEN |
 | K044 | Ambiguity | Hero malai platter photo is stock from an unknown source: license, and whether a credit line is required, are unknown. Also only 580x435 px: the round crop is 434 px, so the hero plate is capped at 434 px wide and looks soft on high-density screens; a larger original would fix both | OPEN |
+| K047 | Needs owner | Dish descriptions are written from what each dish normally is, not from the kitchen. A wrong ingredient could mislead someone with an allergy. Confirm before launch | OPEN |
+| K046 | Limitation | Dish instructions share the order notes field (500 characters). Longer text is cut in the admin; WhatsApp has all of it (`shortcut:` in `lib/cart.ts`) | OPEN |
+| K045 | Limitation | Hero side plates are matched by exact dish name (`TABLE` in HeroStage). Renaming one of the three dishes in the admin removes its plate from the hero until the code is updated | OPEN |
 | K035 | Limitation | No social share image (`opengraph-image`) or `metadataBase`; WhatsApp/Facebook link previews show title and description only. | OPEN |

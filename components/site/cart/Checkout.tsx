@@ -10,6 +10,7 @@ import {
   lineName,
   normalizePhone,
   orderMessage,
+  orderNotes,
   useCart,
   type Customer,
 } from "@/lib/cart";
@@ -77,7 +78,9 @@ export function Checkout() {
     // Open the tab now, inside the tap, or the browser blocks it once we wait for the save.
     const popup = window.open("", "_blank");
     setSending(true);
-    const order = await placeOrder(lines, c).catch(() => null);
+    const order = await placeOrder(lines, { ...c, notes: orderNotes(lines, c.notes) }).catch(
+      () => null,
+    );
     if (order) saveMyOrder(order.token);
     const track = order ? `${location.origin}/order/${order.token}` : "";
     const url = whatsappUrl(orderMessage(lines, c, order?.id, track));
@@ -229,6 +232,7 @@ export function Checkout() {
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="font-semibold">{lineName(l)}</span>
                     <span className="text-sm text-muted-foreground">{formatPkr(l.price)} each</span>
+                    {l.note && <span className="text-sm break-words">Note: {l.note}</span>}
                   </div>
                   <AddToCart line={l} />
                 </li>

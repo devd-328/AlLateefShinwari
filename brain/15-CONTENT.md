@@ -1,7 +1,7 @@
 ---
 file: 15-CONTENT.md
-last_updated: 2026-11-29
-updated_by: claude-session-014
+last_updated: 2026-12-15
+updated_by: claude-session-019
 status: DRAFT
 ---
 
@@ -101,7 +101,7 @@ Currency: PKR [ASSUMED] (Karachi location). Display format [TBD].
 See 01-PROJECT-OVERVIEW.md open questions 1 to 13: hours, delivery, dine-in, photos, Instagram, Maps link, language, menu items and prices, currency format, story.
 
 ## Journey one-line copy [ASSUMED] (session 009, owner asked to remove "[TBD]")
-Built only from items on the owner's menu, no new claims. Owner to approve or reword (`lib/journey.ts`).
+Built only from items on the owner's menu, no new claims. Owner to approve or reword (`lib/journey.ts`). No longer shown since session 019b (D056).
 - Karahi: Chicken and mutton karahi, served half or full.
 - BBQ Tikka: Chest, leg and malai tikka, plus boti, off the grill.
 - Tandoor Naan: Plain, garlic and roghni naan, fresh from the tandoor.
@@ -117,6 +117,17 @@ Built only from items on the owner's menu, no new claims. Owner to approve or re
 | WhatsApp order message | `*New order: Al Lateef Shinwari website*`, one line per item (`2 x Name (Half) = Rs 2,400`), `*Total: Rs ...*`, `Payment: Cash on delivery`, Name, Phone, Alternate phone, Address, Landmark, Instructions; optional lines only when filled (`lib/cart.ts`) |
 | After sending | Your order is ready in WhatsApp. Tap Send in WhatsApp so the restaurant gets it. Pay cash when your food arrives. |
 | Journey heading (phones, reduced motion) | Signature Dishes |
+
+## Search and home page copy [ASSUMED] (session 019, needs owner approval)
+| Where | Copy |
+|---|---|
+| Search bar | Search for (a dish name, changing every 3 seconds) |
+| Search panel | Placeholder "Karahi, tikka, zinger..."; "Or pick a category"; no match: "Nothing on the menu matches "x". Try another spelling or pick a category." |
+| Hero facts | Gulshan e Iqbal Block 11, Karachi (map link); Cash on delivery |
+| Dish descriptions | [ASSUMED] One short line per dish, `DESCRIPTIONS` in `lib/menu-static.ts`. Owner to confirm; later edited in Admin > Menu |
+| Popular section | Popular Items; Tap a dish to order |
+| Dish popup | Choose a size; Add a drink; Goes well with; Show N more; Special instructions (placeholder: Less spicy, no onions, extra chutney) |
+| Category band | 6 items from Rs 1,100 |
 
 ## Order tracking side captions [ASSUMED] (session 016g, needs owner approval)
 | Status | Caption (photo) |

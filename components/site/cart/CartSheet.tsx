@@ -55,9 +55,9 @@ export function CartSheet({ suggestions }: { suggestions: Suggestion[] }) {
             <ShoppingBag aria-hidden className="size-12 text-muted-foreground" />
             <p className="text-lg font-semibold">Your cart is empty</p>
             <p className="text-muted-foreground">Add dishes from the menu to start an order.</p>
-            <button type="button" onClick={close} className={primary}>
+            <Link href="/#menu" onClick={close} className={primary}>
               Browse the menu
-            </button>
+            </Link>
           </div>
         ) : (
           <>
@@ -70,6 +70,7 @@ export function CartSheet({ suggestions }: { suggestions: Suggestion[] }) {
                       <span className="text-sm text-muted-foreground">
                         {formatPkr(l.price)} each
                       </span>
+                      {l.note && <span className="text-sm break-words">Note: {l.note}</span>}
                     </div>
                     <AddToCart line={l} />
                   </li>

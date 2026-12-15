@@ -12,7 +12,7 @@ export function MyOrdersLink({ active }: { active: boolean }) {
       className={`${navLink} min-w-11 justify-center gap-1 px-2`}
     >
       <Receipt aria-hidden className="size-5" />
-      <span aria-hidden className="hidden sm:inline">
+      <span aria-hidden className="hidden lg:inline">
         My orders
       </span>
     </Link>

@@ -10,7 +10,8 @@
  * Values come from brain/07-DESIGN-SYSTEM.md. Do not add hex/rgb values anywhere else.
  * Note: "cream" is the primary text token. On the light page it is dark brown; inside .theme-dark it is cream.
  */
-:root {
+:root,
+.theme-light {
   /* Colors */
   --color-bg: #faf6ef;
   --color-surface: #ffffff;
@@ -45,7 +46,7 @@
   --space-8: 64px; /* 16 */
   --space-9: 96px; /* 24 */
   --space-10: 128px; /* 32 */
-  --content-max: 1200px;
+  --content-max: 1360px;
 
   /* Radius */
   --radius-sm: 4px;
@@ -85,8 +86,27 @@
   color-scheme: dark;
 }
 
-/* Repeated on .theme-dark so the aliases resolve against that scope's tokens. */
+/* Red scope for the hero (D054). White controls inside it use .theme-light. */
+.theme-cloth {
+  --color-bg: #9e1b1b;
+  --color-surface-raised: #b32222;
+  --color-border: #b32222;
+  --color-gold: #e9bd55;
+  --color-gold-hover: #f1cd74;
+  --color-gold-pressed: #d4a537;
+  --color-cream: #fdf6ea;
+  --color-text-muted: #f3dcc9;
+  --color-on-gold: #2a211a;
+  --color-focus: #fdf6ea;
+  --color-mountain-far: #911818;
+  --color-mountain-mid: #841515;
+  --color-mountain-near: #761212;
+}
+
+/* Repeated on each scope so the aliases resolve against that scope's tokens. */
 :root,
+.theme-light,
+.theme-cloth,
 .theme-dark {
   /* shadcn/ui semantic aliases, mapped onto the tokens above */
   --background: var(--color-bg);
@@ -268,40 +288,14 @@ html:has(dialog[open], [data-scroll-lock]) {
   overflow: hidden;
 }
 
-/* Item sheet entrance: slides up on phones, rises slightly on desktop. Reduced motion zeroes it (above). */
+/* Item sheet pops out from the middle. Reduced motion zeroes it (above). */
 .sheet-in[open] {
-  animation: sheet-in var(--duration-base) var(--ease-standard);
+  animation: sheet-in var(--duration-base) var(--ease-emphasized);
 }
 @keyframes sheet-in {
   from {
-    transform: translateY(40%);
+    transform: scale(0.88);
     opacity: 0;
-  }
-}
-@media (min-width: 48rem) {
-  @keyframes sheet-in {
-    from {
-      transform: translateY(24px) scale(0.97);
-      opacity: 0;
-    }
-  }
-}
-
-/* Signature dish plates turn with scroll (D052). Browsers without scroll timelines keep them still. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .plate-turn {
-      animation: plate-turn linear both;
-      animation-timeline: view();
-    }
-  }
-}
-@keyframes plate-turn {
-  from {
-    rotate: -30deg;
-  }
-  to {
-    rotate: 30deg;
   }
 }
 

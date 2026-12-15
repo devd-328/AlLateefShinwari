@@ -1,7 +1,7 @@
 ---
 file: 04-ARCHITECTURE.md
-last_updated: 2026-11-29
-updated_by: claude-session-015
+last_updated: 2026-12-15
+updated_by: claude-session-019
 status: DRAFT
 ---
 
@@ -22,11 +22,10 @@ status: DRAFT
 /components/ui          shadcn/ui components: tabs.tsx (restyled to 07). Add more with `npx shadcn@4.23.0 add <name>`
 /components/site/hero   Hero.tsx (server), HeroBackdrop, HeroStage, hero-input.ts (pointer input for the mountain parallax)
 /components/site        Footer.tsx (SmoothScroll.tsx deleted, D049; menu card scroll motion lives in menu/MenuTabs.tsx)
-/components/site/journey Journey.tsx (pinned photo cross-fade on desktop, stacked on mobile or reduced motion)
-/components/site/menu   MenuSection.tsx (server), MenuTabs.tsx, MenuCard.tsx
-/lib/journey.ts         journey stops (name, line, photo)
+/components/site/menu   MenuSection.tsx (server), MenuTabs.tsx, MenuCard.tsx, Popular.tsx (server), MenuSearch.tsx (search bar, navbar button, panel), ItemSheet.tsx, MenuOverlays.tsx (server; cart, search and item sheet, mounted once in the (site) layout)
+/lib/menu-ui.ts          open/close state for search and the item sheet, plus searchMenu() (D055)
 /lib/gsap.ts            lazy, registered GSAP + ScrollTrigger
-/lib/menu.ts            getMenu(): server, "use cache", cookie-less Supabase read
+/lib/menu.ts            getMenu(): server, "use cache", cookie-less Supabase read; getCategories(): the same without empty categories, [] if the database is unreachable
 /lib/menu-types.ts      client-safe menu types + formatPkr()
 /lib/site.ts            display name, tagline, contact facts, WhatsApp order URL, Maps search URL
 /lib/use-media-query.ts SSR-safe matchMedia hook
@@ -80,7 +79,7 @@ proxy or middleware     Supabase session refresh + /admin guard (F07). Check Nex
 - Site is dark only; `dark:` variants never activate.
 
 ## Data flow [ASSUMED]
-- Public pages: server components read published content from Supabase, cached/revalidated. Menu as built: `getMenu()` with `"use cache"`, `cacheLife("minutes")`, `cacheTag("menu")`; returns the printed menu when env vars are missing; throws when the query fails (so the failure is not cached) and `MenuSection` catches it and shows its empty state.
+- Public pages: server components read published content from Supabase, cached/revalidated. Menu as built: `getMenu()` with `"use cache"`, `cacheLife("minutes")`, `cacheTag("menu")`; returns the printed menu when env vars are missing; throws when the query fails (so the failure is not cached) and `getCategories()` catches it, so the menu section shows its empty state.
 - Remote images: `next.config.ts` `images.remotePatterns` allows only the Supabase `images` bucket path derived from `NEXT_PUBLIC_SUPABASE_URL`.
 - Admin: authenticated users write via Server Actions, validated with Zod on the server, protected by RLS.
 - Images and GLB models: uploaded to Supabase Storage buckets `images` and `models` (public read, owner/staff write); public URLs stored in `image_url`, `model_url`, `gallery_images.url`.

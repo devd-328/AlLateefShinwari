@@ -1,7 +1,7 @@
 ---
 file: 07-DESIGN-SYSTEM.md
-last_updated: 2026-11-29
-updated_by: claude-session-014
+last_updated: 2026-12-15
+updated_by: claude-session-019
 status: DRAFT
 ---
 
@@ -39,6 +39,19 @@ Navbar active link (session 016h): `text-gold` plus a 2px gold underline, set by
 | color-mountain-far / mid / near | #EFE5D4 / #F4ECDF / #F8F2E8 | Hero silhouettes |
 
 Shadows on the light page: 0.06 / 0.08 / 0.14 black alpha (sm / md / lg).
+
+## Red scope colors (`.theme-cloth`: home hero) [ASSUMED, D054]
+| Token | Hex | Use |
+|---|---|---|
+| color-bg | #9E1B1B | Hero background (brand red) |
+| color-cream | #FDF6EA | Text (about 7.5:1 on the red) |
+| color-gold / on-gold | #E9BD55 / #2A211A | Main button, plate rings, icons |
+| color-surface-raised | #B32222 | Outline button hover |
+| color-mountain-far / mid / near | #911818 / #841515 / #761212 | Silhouettes |
+
+White controls inside the red or dark scopes use `.theme-light`, which restores the light page tokens.
+
+`Patti` (`components/site/Depth.tsx`): truck-art border strip, flat token colors, 24px high. Used only under the hero and above the footer; keep it to those two places.
 
 ## Dark scope colors (`.theme-dark`: navbar, footer) [ASSUMED values from the original dark theme]
 | Token | Hex | Use |
@@ -107,7 +120,7 @@ Type scale (rem, 1rem = 16px):
 | space-9 | 96px |
 | space-10 | 128px |
 
-Page gutter: space-4 on mobile, space-6 on tablet, space-7 on desktop. Max content width: 1200px.
+Page gutter: space-4 on mobile, space-6 on tablet, space-7 on desktop. Max content width: 1360px (D054; was 1200px).
 
 ## Radius [ASSUMED]
 | Token | Value | Use |
@@ -167,3 +180,7 @@ On the dark background, separation comes mainly from surface color steps and col
 | ease-drift | sine.inOut (GSAP) | Ambient loops, camera drift |
 
 Reduced motion [CONFIRMED]: under `prefers-reduced-motion: reduce`, all non-essential motion is off. Durations collapse to 0ms except color changes (duration-fast). No parallax, no drift, no ambient loops.
+
+## Mountain line (D058)
+
+The logo's mountains are our signature shape. `Ridge` (`components/site/Depth.tsx`) draws two flat ranges along the bottom of a photo or band: red behind, the card color in front. Use it where a photo meets text. Do not add other borders or patterns to the same card.

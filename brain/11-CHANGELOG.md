@@ -1,11 +1,39 @@
 ---
 file: 11-CHANGELOG.md
-last_updated: 2026-12-08
-updated_by: claude-session-017
+last_updated: 2026-12-15
+updated_by: claude-session-019
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-15 | claude-session-019d
+- **What changed:** Hero buttons (Order Now, Call) centered under the search bar. Sessions 019 to 019d committed and pushed together.
+- **Files touched:** `components/site/hero/Hero.tsx`; brain `11`.
+- **Why:** Owner request.
+- **Verified:** typecheck, lint and Playwright, plus screenshots at 375 and 1280px.
+- **Unfinished:** Nothing new.
+
+## 2026-12-15 | claude-session-019c
+- **What changed:** Own mountain design for menu cards, category bands, Popular Items and popup; a description for every printed dish (D058).
+- **Files touched:** `components/site/Depth.tsx` (`Ridge`), `components/site/menu/{MenuCard,MenuTabs,Popular,ItemSheet}.tsx`, `lib/menu-static.ts`, `scripts/menu-seed-sql.mjs`, `supabase/seed.sql` (regenerated), `app/globals.css`, `tests/smoke.spec.ts`; deleted `public/images/mandala.svg`; brain `06`, `07`, `10` to `13`, `15`.
+- **Why:** Owner: empty cards, describe the dishes, and make our own design instead of the alsyedbiryani.com.pk look.
+- **Verified:** typecheck, lint clean; Playwright 19/19 (new: every dish has a description). Screenshots at 375 and 1280px: no sideways scroll, no console errors.
+- **Unfinished:** Owner has not confirmed the descriptions. Not tried on a real phone. Not committed.
+
+## 2026-12-15 | claude-session-019b
+- **What changed:** Red plate tiles, red category banners, new menu cards, Popular Items in place of Signature Dishes (D056); dish popup with drinks, sides and special instructions (D057). Cart lines can carry a note. Checkout now cuts combined notes at 500 characters, because the database rejects the whole order above that.
+- **Files touched:** new `components/site/menu/Popular.tsx`, `public/images/mandala.svg`; deleted `components/site/journey/Journey.tsx`, `lib/journey.ts` (the `journey-*.jpg` photos stay, OrderAside uses them); changed `components/site/menu/{MenuCard,MenuTabs,ItemSheet,MenuOverlays}.tsx`, `components/site/cart/{CartSheet,Checkout}.tsx`, `components/site/Navbar.tsx`, `lib/cart.ts`, `app/(site)/page.tsx`, `app/globals.css`, `tests/smoke.spec.ts`; brain `04`, `06`, `10` to `13`, `15`.
+- **Why:** Owner sent alsyedbiryani.com.pk screenshots and asked for that menu style, popup and popular items, and to remove the arch band.
+- **Verified:** typecheck, lint clean; Playwright 18/18 (extras and note reach the WhatsApp message and the total; note limit; Popular Items). Screenshots at 375 and 1280px on the printed menu: no sideways scroll, no console errors; karahi Half + 345 ml drink + garlic naan = Rs 1,370.
+- **Unfinished:** Notes in the admin not seen on a real database (Docker was off). Not tried on a real phone. Not committed.
+
+## 2026-12-15 | claude-session-019
+- **What changed:** Home page redesign and menu search (D054, D055). Fixed on the way: (a) menu cards already on screen could stay hidden until the next scroll on short laptop screens, which left the page blank (card reveal now starts 140px earlier); (b) "View cart" on `/orders` did nothing, because the cart panel existed only on the home page; (c) "Browse the menu" in an empty cart now goes to the menu from any page. "My orders" in the navbar shows its text from 1024px instead of 640px to make room for search; "Signature" is hidden on phones.
+- **Files touched:** new `components/site/menu/{MenuSearch,MenuOverlays}.tsx`, `components/site/hero/HeroDish.tsx`, `lib/menu-ui.ts`; changed `app/(site)/layout.tsx`, `app/globals.css`, `components/site/{Depth,Footer,Navbar}.tsx`, `components/site/hero/{Hero,HeroStage}.tsx`, `components/site/journey/Journey.tsx`, `components/site/menu/{ItemSheet,MenuCard,MenuSection,MenuTabs}.tsx`, `components/site/cart/CartSheet.tsx`, `components/site/order/MyOrdersLink.tsx`, `lib/{menu,menu-types}.ts`, `tests/smoke.spec.ts`, `.claude/launch.json` (`dev-printed-menu`: runs the site without Docker); brain `04`, `06`, `07`, `10` to `13`, `15`.
+- **Why:** Owner: the site seemed empty and unstructured, had no search, and must stand out from other restaurants.
+- **Verified:** typecheck and lint clean; Playwright 17/17 (3 new: search matching, search from `/orders` into the cart with scroll lock, hero width at 320px). Screenshots on the printed menu at 320, 375, 768, 1024, 1280x590 and 1440px: no sideways scroll, no console errors. Hero plate: Chicken Makhni Handi, Full, added to the cart at Rs 3,000. Search category link from `/orders` lands on Desserts; chip arrows scroll.
+- **Unfinished:** Owner review. Not tried on a real phone or against the real database (Docker was off). Not committed.
 
 ## 2026-12-08 | claude-session-018h
 - **What changed:** Committed all session 018 work (018b to 018g: D049 to D053) to `main` as b30b85a on owner request and pushed to GitHub (c3bd58d..b30b85a, which also pushed the unpushed 017b commit 0cbf508). The source photo `menu/malai-platter-v2.jpg` is committed with it.

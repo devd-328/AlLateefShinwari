@@ -1,4 +1,32 @@
 import { expect, test } from "@playwright/test";
+import { STATIC_MENU } from "../lib/menu-static";
+import { orderNotes } from "../lib/cart";
+import { searchMenu } from "../lib/menu-ui";
+
+test("dish instructions reach the admin notes and never pass the database limit", () => {
+  const line = { id: "1", name: "Karahi", label: "Half", price: 1, qty: 1, note: "Less spicy" };
+  expect(orderNotes([line], "Ring the bell")).toBe("Ring the bell | Karahi (Half): Less spicy");
+  expect(orderNotes([{ ...line, note: undefined }], "")).toBe("");
+  expect(orderNotes([line], "x".repeat(600)).length).toBeLessThanOrEqual(500);
+});
+
+test("every dish on the printed menu has a description that fits the database", () => {
+  const items = STATIC_MENU.flatMap((c) => c.items);
+  expect(items.filter((i) => !i.description).map((i) => i.name)).toEqual([]);
+  expect(items.every((i) => i.description!.length <= 500 && !/\u2014/.test(i.description!))).toBe(
+    true,
+  );
+});
+
+test("search matches names and categories, and forgives missed letters", () => {
+  const names = (q: string) => searchMenu(STATIC_MENU, q).map((r) => r.item.name);
+  expect(names("  ")).toEqual([]);
+  expect(names("garlic NAAN")).toEqual(["Garlic Naan"]);
+  expect(names("mutton")).toContain("Brain Masala"); // by category
+  expect(names("karahi")[0]).toMatch(/Karahi/); // named dishes before dishes that only share the category
+  expect(names("tika")).toContain("Chest Tikka");
+  expect(names("pizza")).toEqual([]);
+});
 
 test("home renders the display name and tagline", async ({ page }) => {
   await page.goto("/");
@@ -30,46 +58,29 @@ test.describe("hero", () => {
     );
   });
 
-  test("hero shows the platter photo and the signature row shows four dish photos", async ({
-    page,
-  }) => {
+  test("hero shows the platter photo", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("[data-hero-mode=photo] img")).toBeVisible();
-    await expect(page.locator("[data-journey-card] img")).toHaveCount(4);
     await expect(page.locator("canvas")).toHaveCount(0); // 3D removed (D031)
   });
 
-  test("reduced motion shows the hero photo and the signature row", async ({ browser }) => {
+  test("reduced motion shows the hero photo", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto("/");
     await expect(page.locator("[data-hero-mode=photo] img")).toBeVisible();
-    await expect(page.locator("[data-journey-card]").first()).toBeVisible();
     await context.close();
   });
 });
 
-test.describe("journey", () => {
-  test("shows the four dishes with their one-line copy, menu links and no [TBD]", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    const journey = page.locator("#dishes");
-    const links = {
-      Karahi: "karahi",
-      "BBQ Tikka": "bbq",
-      "Tandoor Naan": "tandoor",
-      Kunafa: "desserts",
-    };
-    for (const [name, slug] of Object.entries(links)) {
-      const card = journey.locator("[data-journey-card]", {
-        has: page.locator("h3", { hasText: new RegExp(`^${name}$`) }),
-      });
-      await expect(card).toHaveAttribute("href", `#cat-${slug}`);
-    }
-    await expect(journey.getByText("[TBD]")).toHaveCount(0);
-    await expect(journey.getByText("fresh from the tandoor", { exact: false })).toHaveCount(1);
-  });
+test("Popular Items lists dishes in stock and opens the dish popup", async ({ page }) => {
+  await page.goto("/");
+  const popular = page.locator("#popular");
+  await expect(
+    popular.getByRole("button", { name: "Order Test Item Veg Unavailable" }),
+  ).toHaveCount(0);
+  await popular.getByRole("button", { name: "Order Test Item Two Prices" }).click();
+  await expect(page.getByRole("dialog", { name: "Test Item Two Prices" })).toBeVisible();
 });
 
 // Menu data comes from tests/mock-supabase.mjs (fake fixture rows).
@@ -103,15 +114,51 @@ test.describe("menu", () => {
       "aria-current",
       "true",
     );
-    await expect(menu.getByText("Rs 99")).toBeVisible();
+    await expect(menu.locator("article").getByText("Rs 99")).toBeVisible();
   });
+});
+
+test("search finds a dish from any page, adds it to the cart and locks the page", async ({
+  page,
+}) => {
+  await page.goto("/orders");
+  await page.getByRole("banner").getByRole("button", { name: "Search the menu" }).click();
+  const search = page.getByRole("dialog", { name: "Search the menu" });
+  await expect(search.getByLabel("Dish name")).toBeFocused();
+  // Rule (brain/07): an open modal locks the page behind it.
+  await expect(page.locator("html")).toHaveCSS("overflow-y", "hidden");
+  await search.getByLabel("Dish name").fill("zzz");
+  await expect(search.getByRole("status")).toContainText('Nothing on the menu matches "zzz"');
+  await search.getByLabel("Dish name").fill("two prices");
+  await search.getByRole("button", { name: /Test Item Two Prices/ }).click();
+
+  // Closing the dish goes back to the results; adding it closes both.
+  const item = page.getByRole("dialog", { name: "Test Item Two Prices" });
+  await page.keyboard.press("Escape");
+  await expect(item).toBeHidden();
+  await expect(search).toBeVisible();
+  await search.getByRole("button", { name: /Test Item Two Prices/ }).click();
+  await item.getByRole("button", { name: "Add to cart" }).click();
+  await expect(search).toBeHidden();
+
+  // The cart opens on this page too, not only on the home page.
+  await page.getByRole("button", { name: /View cart/ }).click();
+  await expect(page.getByRole("dialog", { name: "Your cart" })).toBeVisible();
+});
+
+test("phones: the hero fits the screen width", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  const bar = page.locator("#top").getByRole("button", { name: "Search the menu" });
+  const box = (await bar.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(320 - 16);
 });
 
 test("navbar links jump to sections", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const [name, id] of [
-    ["Signature", "dishes"],
+    ["Popular", "popular"],
     ["Menu", "menu"],
     ["Contact", "contact"],
   ]) {
@@ -167,6 +214,11 @@ test.describe("cart and COD checkout", () => {
     await page.locator("#menu").getByRole("button", { name: "View Test Item Two Prices" }).click();
     const item = page.getByRole("dialog", { name: "Test Item Two Prices" });
     await item.getByRole("radio", { name: /Full/ }).check();
+    // Extras are their own cart lines; a glass under Rs 50 is not offered as a drink.
+    await expect(item.getByRole("checkbox", { name: /Test Glass/ })).toHaveCount(0);
+    await item.getByRole("checkbox", { name: /Test Drink/ }).check();
+    await item.getByLabel("Special instructions").fill("No onions");
+    await expect(item.getByRole("button", { name: "Add to cart" })).toContainText("Rs 2,420");
     await item.getByRole("button", { name: "Add to cart" }).click();
     await page.getByRole("button", { name: /View cart/ }).click();
     await page.getByRole("link", { name: "Checkout" }).click();
@@ -203,7 +255,9 @@ test.describe("cart and COD checkout", () => {
     expect(text).toContain("New order #1001");
     expect(text).toContain("/order/00000000-0000-4000-8000-000000000001");
     expect(text).toContain("1 x Test Item Two Prices (Full) = Rs 2,300");
-    expect(text).toContain("Total: Rs 2,300");
+    expect(text).toContain("Note: No onions");
+    expect(text).toContain("1 x Test Drink = Rs 120");
+    expect(text).toContain("Total: Rs 2,420");
     expect(text).toContain("Payment: Cash on delivery");
     expect(text).toContain("Name: Test Customer");
     expect(text).toContain("Phone: 0300 1234567");

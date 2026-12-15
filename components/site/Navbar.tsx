@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 import { CartButton } from "./cart/CartBar";
+import { SearchButton } from "./menu/MenuSearch";
 import { MyOrdersLink } from "./order/MyOrdersLink";
 
 const LINKS = [
-  { href: "/#dishes", label: "Signature", narrow: "max-[359px]:hidden" }, // no room on 320px phones
+  { href: "/#popular", label: "Popular", narrow: "max-sm:hidden" }, // no room on phones
   { href: "/#menu", label: "Menu" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#contact", label: "Contact", narrow: "max-[359px]:hidden" },
 ];
 
 // Active link: gold text and a gold underline (aria-current set by the caller).
@@ -87,6 +88,7 @@ export function Navbar() {
             </li>
           ))}
         </ul>
+        <SearchButton />
         <MyOrdersLink active={path === "/orders" || path.startsWith("/order/")} />
         <CartButton />
       </nav>

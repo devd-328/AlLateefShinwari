@@ -13,7 +13,7 @@ STATIC_MENU.forEach((c, ci) => {
   );
   c.items.forEach((it, ii) => {
     out.push(
-      `insert into public.menu_items (category_id, name, image_url, sort_order) select id, ${q(it.name)}, ${q(it.image_url)}, ${ii} from public.categories where slug = ${q(c.slug)};`,
+      `insert into public.menu_items (category_id, name, description, image_url, sort_order) select id, ${q(it.name)}, ${q(it.description)}, ${q(it.image_url)}, ${ii} from public.categories where slug = ${q(c.slug)};`,
     );
     it.variants.forEach((v, vi) =>
       out.push(

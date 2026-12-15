@@ -1,26 +1,41 @@
 import Image from "next/image";
+import type { MenuCategory } from "@/lib/menu-types";
 import { Tilt } from "../Depth";
+import { HeroDish } from "./HeroDish";
+
+// Side plates on the hero table, by menu name. Picked because their photos are round and shot from above.
+// A dish that is renamed, removed or out of stock simply leaves the table.
+const TABLE = [
+  { name: "Creamy Kunafa", className: "top-0 right-0" },
+  { name: "Chicken Shinwari Karahi", className: "bottom-[3%] left-0" },
+  { name: "Chicken Makhni Handi", className: "right-0 bottom-[3%]" },
+];
 
 // Malai platter photo (owner-supplied stock, D051), cropped to a circle inside the tray so it can turn slowly.
 // The gold ring and shadow sit on the still wrapper; only the photo turns. Slow turn is off under reduced motion.
-export function HeroStage() {
+// The table is 5:4 and the platter fills its height: 542px wide keeps the platter at its 434px source size.
+export function HeroStage({ categories }: { categories: MenuCategory[] }) {
+  const items = categories.flatMap((c) => c.items);
   return (
-    <Tilt max={12}>
-      {/* Capped by viewport height so the whole plate shows on the first screen.
-          Desktop: minus navbar and padding (7rem). Phones (stacked): also minus the heading, tagline and buttons (23rem; 27rem under 360px wide, where the buttons wrap).
-          Never wider than the 434 px source, so it is not upscaled. */}
-      <div
-        className="relative mx-auto aspect-square w-full max-w-[min(434px,calc(100dvh-23rem))] overflow-hidden rounded-full border-2 border-gold shadow-lg max-[359px]:max-w-[min(434px,calc(100dvh-27rem))] md:max-w-[min(434px,calc(100dvh-7rem))]"
-        data-hero-mode="photo"
-      >
-        <Image
-          src="/images/hero-malai-platter-round.webp"
-          alt="A malai platter with seekh kebabs, grilled chicken and malai boti on rice, with fresh salad"
-          fill
-          priority
-          sizes="(max-width: 767px) 100vw, 434px"
-          className="object-cover motion-safe:animate-[spin_90s_linear_infinite]"
-        />
+    <Tilt max={6}>
+      <div className="relative mx-auto mb-2 aspect-[5/4] w-full max-w-[542px] md:max-w-[min(542px,calc((100dvh-10rem)*1.25))]">
+        <div
+          className="absolute inset-y-0 left-1/2 aspect-square -translate-x-1/2 overflow-hidden rounded-full border-2 border-gold shadow-lg"
+          data-hero-mode="photo"
+        >
+          <Image
+            src="/images/hero-malai-platter-round.webp"
+            alt="A malai platter with seekh kebabs, grilled chicken and malai boti on rice, with fresh salad"
+            fill
+            priority
+            sizes="(max-width: 767px) 80vw, 434px"
+            className="object-cover motion-safe:animate-[spin_90s_linear_infinite]"
+          />
+        </div>
+        {TABLE.map(({ name, className }) => {
+          const item = items.find((i) => i.name === name && i.is_available);
+          return item && <HeroDish key={name} item={item} className={className} />;
+        })}
       </div>
     </Tilt>
   );

@@ -1,17 +1,16 @@
 "use client";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { loadGsap } from "@/lib/gsap";
-import type { MenuCategory, MenuItem } from "@/lib/menu-types";
-import { Ornament, Tilt } from "../Depth";
-import { ItemSheet } from "./ItemSheet";
+import { Ridge } from "../Depth";
+import { categoryPhoto, formatPkr, fromPrice, type MenuCategory } from "@/lib/menu-types";
 import { MenuCard } from "./MenuCard";
 
 // App-style menu (KFC-like): every category is on one long page; a sticky chip bar under the navbar
 // highlights the category in view and jumps to a category on tap.
 export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
   const [active, setActive] = useState(categories[0].slug);
-  const [picked, setPicked] = useState<MenuItem | null>(null);
   const bar = useRef<HTMLUListElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const tappedAt = useRef(0); // the spy pauses while a chip tap scrolls the page
@@ -65,7 +64,9 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
         });
         ScrollTrigger.batch(cards, {
           once: true,
-          start: "top 95%",
+          // The tilted start pose sits about 140px below the card's real place; without this a card
+          // already on screen would stay hidden, leaving the page blank.
+          start: "top bottom+=140",
           onEnter: (batch) =>
             gsap.to(batch, {
               opacity: 1,
@@ -73,7 +74,7 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
               rotateX: 0,
               duration: 0.7,
               ease: "power3.out",
-              stagger: 0.12,
+              stagger: 0.06,
               clearProps: "transform", // hand the card back to the hover tilt
             }),
         });
@@ -108,33 +109,62 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
 
   return (
     <>
-      <div className="sticky top-16 z-20 -mx-4 border-b border-border bg-bg md:-mx-8 lg:-mx-12">
+      <div className="sticky top-16 z-20 -mx-4 flex items-center border-b border-border bg-bg md:-mx-8 lg:-mx-12">
         <ul
           ref={bar}
           aria-label="Menu categories"
-          className="flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-3 md:px-8 lg:px-12"
+          className="flex min-w-0 flex-1 [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-3 md:pl-8 lg:pl-12"
         >
-          {categories.map((c) => (
-            <li key={c.id} data-slug={c.slug} className="shrink-0">
-              <a
-                href={`#cat-${c.slug}`}
-                onClick={() => {
-                  tappedAt.current = performance.now();
-                  setActive(c.slug);
-                }}
-                aria-current={active === c.slug ? "true" : undefined}
-                className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-(--duration-fast) ease-standard ${active === c.slug ? "border-gold bg-gold text-on-gold" : "border-border bg-surface text-cream hover:border-gold hover:text-gold"}`}
-              >
-                {c.name}
-              </a>
-            </li>
-          ))}
+          {categories.map((c) => {
+            const photo = categoryPhoto(c);
+            return (
+              <li key={c.id} data-slug={c.slug} className="shrink-0">
+                <a
+                  href={`#cat-${c.slug}`}
+                  onClick={() => {
+                    tappedAt.current = performance.now();
+                    setActive(c.slug);
+                  }}
+                  aria-current={active === c.slug ? "true" : undefined}
+                  className={`inline-flex min-h-12 items-center gap-2 rounded-full border pr-4 ${photo ? "pl-1" : "pl-4"} text-sm font-semibold whitespace-nowrap transition-colors duration-(--duration-fast) ease-standard ${active === c.slug ? "border-red bg-red text-on-red" : "border-border bg-surface text-cream hover:border-gold hover:text-gold"}`}
+                >
+                  {photo && (
+                    <Image
+                      src={photo}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="size-10 rounded-full object-cover"
+                    />
+                  )}
+                  {c.name}
+                </a>
+              </li>
+            );
+          })}
         </ul>
+        {/* A mouse cannot swipe the chips: arrows move them. */}
+        <div className="flex gap-2 pr-8 max-md:hidden lg:pr-12 pointer-coarse:hidden">
+          {[
+            { label: "Previous categories", by: -400, Icon: ChevronLeft },
+            { label: "More categories", by: 400, Icon: ChevronRight },
+          ].map(({ label, by, Icon }) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              onClick={() => bar.current?.scrollBy({ left: by, behavior: "smooth" })}
+              className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-surface text-cream transition-colors duration-(--duration-fast) hover:border-gold hover:text-gold"
+            >
+              <Icon aria-hidden className="size-5" />
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div ref={list} className="flex flex-col gap-16 pt-10">
+      <div ref={list} className="flex flex-col gap-12 pt-6">
         {categories.map((c) => {
-          const photo = c.image_url ?? c.items.find((i) => i.image_url)?.image_url;
+          const sun = c.items.find((i) => i.image_url)?.image_url ?? c.image_url; // dish photos are larger
           return (
             <section
               key={c.id}
@@ -142,35 +172,35 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
               aria-labelledby={`cat-${c.slug}-h`}
               className="scroll-mt-36"
             >
-              <>
-                <div className="mb-6 flex items-center gap-5">
-                  {photo && (
-                    <Tilt max={14} className="shrink-0">
-                      <div className="relative size-24 overflow-hidden rounded-t-full rounded-b-lg border-2 border-gold shadow-lg md:size-28">
-                        <Image src={photo} alt="" fill sizes="112px" className="object-cover" />
-                      </div>
-                    </Tilt>
-                  )}
-                  <div className="flex flex-col gap-1">
-                    <h3 id={`cat-${c.slug}-h`} className="text-2xl font-bold text-gold">
-                      {c.name}
-                    </h3>
-                    <Ornament className="-ml-1 w-36" />
+              {/* Category band (D058): a dish rises like the sun behind the mountains of the logo. */}
+              <div className="theme-cloth relative mb-4 h-32 overflow-hidden rounded-lg bg-bg text-cream sm:h-40">
+                {sun && (
+                  <div className="absolute right-4 bottom-1 size-28 overflow-hidden rounded-full border-2 border-gold sm:right-16 sm:bottom-2 sm:size-36">
+                    <Image src={sun} alt="" fill sizes="200px" className="object-cover" />
                   </div>
+                )}
+                <Ridge back="fill-mountain-mid" front="fill-mountain-near" className="h-1/2" />
+                <div className="relative flex h-full flex-col justify-center px-4 pr-34 sm:px-8 sm:pr-60">
+                  <h3 id={`cat-${c.slug}-h`} className="text-2xl font-bold sm:text-3xl">
+                    {c.name}
+                  </h3>
+                  <p className="text-sm sm:text-base">
+                    {c.items.length} {c.items.length === 1 ? "item" : "items"} from{" "}
+                    {formatPkr(Math.min(...c.items.map(fromPrice)))}
+                  </p>
                 </div>
-                <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-                  {c.items.map((item) => (
-                    <li key={item.id} data-card>
-                      <MenuCard item={item} onOpen={setPicked} />
-                    </li>
-                  ))}
-                </ul>
-              </>
+              </div>
+              <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+                {c.items.map((item) => (
+                  <li key={item.id} data-card>
+                    <MenuCard item={item} />
+                  </li>
+                ))}
+              </ul>
             </section>
           );
         })}
       </div>
-      <ItemSheet item={picked} onClose={() => setPicked(null)} />
     </>
   );
 }

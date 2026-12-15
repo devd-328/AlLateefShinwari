@@ -39,3 +39,16 @@ export async function getMenu(): Promise<MenuCategory[]> {
     items: c.menu_items ?? [],
   }));
 }
+
+/** Categories that have dishes. Empty when the database is unreachable, so pages still render and retry next visit. */
+export async function getCategories(): Promise<MenuCategory[]> {
+  const menu = await getMenu().catch((e: Error) => {
+    console.error(e.message);
+    return [];
+  });
+  return menu.filter((c) => c.items.length > 0);
+}
+
+/** Dish names the search bar suggests in turn: the first dish of the first six categories. */
+export const searchHints = (categories: MenuCategory[]) =>
+  categories.slice(0, 6).map((c) => c.items[0].name);

@@ -1,7 +1,7 @@
 ---
 file: 12-ROADMAP.md
-last_updated: 2026-12-08
-updated_by: claude-session-017
+last_updated: 2026-12-15
+updated_by: claude-session-019
 status: DRAFT
 ---
 
@@ -14,6 +14,11 @@ status: DRAFT
 | 0b | ~~Tapping a menu item opens an item sheet~~ DONE 2026-12-08 (D048) except add-ons. Item sheet (bottom sheet on phone, dialog on desktop): photo, name, price, Half/Full choice (from existing variants), quantity stepper, optional add-ons, "Add to cart" with live total. Background must not scroll (lock-scroll rule). Add-ons list is [TBD] | Add-ons content [TBD] |
 | 0c | Replace the home hero biryani photo (`public/images/hero-biryani.webp`, `components/site/hero/HeroStage.tsx`) with a platter photo DONE 2026-12-08: owner malai platter photo, round and turning (D051). Open: photo source and license, larger original (K044) |
 | 0d | 3D animations and motion. Note: all WebGL 3D was removed on owner instruction (D033). Default plan is CSS/GSAP 3D-feel motion (tilt, depth, card flip/lift, sheet spring) with no new dependency; real WebGL needs owner approval and must follow rule 13 DONE 2026-12-08 (D049). Next: try on a real low-end phone (K043) |
+| 0e | **Next:** owner review of the new home page (D054 to D058) on a real phone | Owner |
+| 0e2 | Owner to name the real best sellers for Popular Items (`PICKS` in `components/site/menu/Popular.tsx`), or let it read the monthly report once real orders exist | Owner |
+| 0e3 | Owner to check the 71 dish descriptions (brain/15), above all ingredients such as egg, cheese and mayo | Owner |
+| 0f | Real dish photos. Several dishes share one stock photo (three karahis look identical next to each other), which is now the weakest part of the page (K029) | Owner photos |
+| 0g | Deals or offers section, like the reference sites. Needs real deals: what is included and the price | Owner deals [TBD] |
 | 1 | Approve proposed design system in 07 (palette, fonts, tokens) | Owner approval |
 | 2 | ~~Scaffold Next.js app and pin versions~~ DONE 2026-11-20 | |
 | 3 | Collect remaining content: menu items and prices, hours, delivery, photos, Instagram, Maps link, language (15) | Owner answers |

@@ -1,46 +1,66 @@
-import Image from "next/image";
 import Link from "next/link";
-import { CONTACT, SITE } from "@/lib/site";
+import { Banknote, MapPin } from "lucide-react";
+import { getCategories, searchHints } from "@/lib/menu";
+import { CONTACT, SITE, mapsSearchUrl } from "@/lib/site";
+import { Patti } from "../Depth";
+import { SearchBar } from "../menu/MenuSearch";
 import { HeroBackdrop } from "./HeroBackdrop";
 import { HeroStage } from "./HeroStage";
 
 const button =
-  "inline-flex min-h-11 items-center justify-center rounded-md px-6 py-3 text-base font-semibold transition-colors duration-(--duration-fast) ease-standard";
+  "inline-flex min-h-12 items-center justify-center rounded-md px-6 text-base font-semibold transition-colors duration-(--duration-fast) ease-standard";
 
-// Brain/08 S1. Text and buttons are server-rendered so they paint first.
-export function Hero() {
+// Red scene (D054): name, search and order buttons on the left, the table of dishes on the right.
+export async function Hero() {
+  const categories = await getCategories();
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-dvh items-center overflow-hidden pt-16"
+      className="theme-cloth relative isolate overflow-hidden bg-bg pt-16 text-cream"
     >
       <HeroBackdrop />
-      <div className="relative mx-auto grid w-full max-w-(--content-max) items-center gap-8 px-4 py-6 md:grid-cols-2 md:px-8 lg:px-12">
-        <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
-          <Image
-            src="/images/allateefshinwari.jpg"
-            alt={`${SITE.displayName} logo`}
-            width={112}
-            height={112}
-            priority
-            className="rounded-full max-md:hidden" // phones: navbar already shows the logo; room goes to the plate (D041)
-          />
-          <h1 className="text-hero font-bold text-gold">{SITE.displayName}</h1>
-          <p className="text-lg text-muted-foreground">{SITE.tagline}</p>
-          <div className="flex flex-wrap justify-center gap-4 md:justify-start">
-            <Link href="#menu" className={`${button} bg-red text-on-red hover:bg-red-hover`}>
+      <div className="relative mx-auto grid w-full max-w-(--content-max) grid-cols-1 items-center gap-8 px-4 py-8 md:grid-cols-2 md:px-8 lg:px-12">
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-hero font-bold">{SITE.displayName}</h1>
+            <p className="text-lg">{SITE.tagline}</p>
+          </div>
+          <SearchBar hints={searchHints(categories)} className="max-w-lg" />
+          <div className="flex max-w-lg flex-wrap justify-center gap-3">
+            <Link
+              href="#menu"
+              className={`${button} bg-gold text-on-gold hover:bg-gold-hover active:bg-gold-pressed`}
+            >
               Order Now
             </Link>
             <a
               href={`tel:${CONTACT.phoneE164}`}
-              className={`${button} border border-gold text-gold hover:bg-surface`}
+              className={`${button} border border-cream hover:bg-surface-raised`}
             >
               Call {CONTACT.phoneLocal}
             </a>
           </div>
+          <ul className="flex flex-wrap gap-x-6 text-sm max-md:hidden">
+            <li>
+              <a
+                href={mapsSearchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"
+              >
+                <MapPin aria-hidden className="size-4 text-gold" />
+                Gulshan e Iqbal Block 11, Karachi
+              </a>
+            </li>
+            <li className="inline-flex min-h-11 items-center gap-2">
+              <Banknote aria-hidden className="size-4 text-gold" />
+              Cash on delivery
+            </li>
+          </ul>
         </div>
-        <HeroStage />
+        <HeroStage categories={categories} />
       </div>
+      <Patti />
     </section>
   );
 }

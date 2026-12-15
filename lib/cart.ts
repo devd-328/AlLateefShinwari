@@ -4,7 +4,14 @@ import { formatPkr } from "./menu-types";
 import { SITE } from "./site";
 
 // Cart lines are keyed by variant id (Half and Full of one dish are separate lines).
-export type CartLine = { id: string; name: string; label: string; price: number; qty: number };
+export type CartLine = {
+  id: string;
+  name: string;
+  label: string;
+  price: number;
+  qty: number;
+  note?: string; // special instructions for this dish
+};
 type State = { lines: CartLine[]; open: boolean };
 
 const KEY = "als-cart-v1";
@@ -35,10 +42,13 @@ function load() {
 export const cart = {
   add(line: Omit<CartLine, "qty">, n = 1) {
     const found = state.lines.find((l) => l.id === line.id);
+    // Same dish added twice with different instructions: keep both.
+    const notes = [...new Set([found?.note, line.note].filter(Boolean))].join("; ");
+    const note = notes || undefined;
     set({
       lines: found
-        ? state.lines.map((l) => (l.id === line.id ? { ...l, qty: l.qty + n } : l))
-        : [...state.lines, { ...line, qty: n }],
+        ? state.lines.map((l) => (l.id === line.id ? { ...l, qty: l.qty + n, note } : l))
+        : [...state.lines, { ...line, qty: n, note }],
     });
   },
   setQty(id: string, qty: number) {
@@ -94,6 +104,16 @@ export type Customer = {
   notes: string;
 };
 
+/** Delivery instructions plus each dish's instructions, for the one notes field the admin shows.
+ *  shortcut: the database allows 500 characters and rejects the order above that, so longer text is cut
+ *  (WhatsApp always has all of it); give order_items its own note column when this is hit. */
+export function orderNotes(lines: CartLine[], notes: string) {
+  const all = [notes, ...lines.filter((l) => l.note).map((l) => `${lineName(l)}: ${l.note}`)]
+    .filter(Boolean)
+    .join(" | ");
+  return all.length <= 500 ? all : `${all.slice(0, 460)}... (see WhatsApp for the rest)`;
+}
+
 /** The order text the restaurant receives on WhatsApp. Delivery charges are not known yet ([TBD] in brain/15). */
 export function orderMessage(
   lines: CartLine[],
@@ -104,7 +124,10 @@ export function orderMessage(
   return [
     `*New order${orderNo ? ` #${orderNo}` : ""}: ${SITE.displayName} website*`,
     "",
-    ...lines.map((l) => `${l.qty} x ${lineName(l)} = ${formatPkr(l.qty * l.price)}`),
+    ...lines.flatMap((l) => [
+      `${l.qty} x ${lineName(l)} = ${formatPkr(l.qty * l.price)}`,
+      ...(l.note ? [`   Note: ${l.note}`] : []),
+    ]),
     "",
     `*Total: ${formatPkr(cartTotal(lines))}*`,
     "Payment: Cash on delivery",
