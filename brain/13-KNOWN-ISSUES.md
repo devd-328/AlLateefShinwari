@@ -1,7 +1,7 @@
 ---
 file: 13-KNOWN-ISSUES.md
 last_updated: 2026-12-17
-updated_by: claude-session-022
+updated_by: claude-session-024
 status: DRAFT
 ---
 
@@ -14,7 +14,7 @@ status: DRAFT
 | K003 | Ambiguity | Logo wordmark reads "AlLateefShinwari"; identifier is "ALLateefShinwari". Display name confirmed as "Al Lateef Shinwari" (D007). | RESOLVED |
 | K004 | Ambiguity | Karahi and handi have two price columns; assumed half and full, unconfirmed. Schema handles it with free-text variant labels (05), so the answer no longer blocks the database. | OPEN |
 | K005 | Limitation | GLB compression toolchain is not yet an approved dependency. Fonts are installed but the design system is still [ASSUMED]. | OPEN |
-| K006 | Security | `npm audit`: 4 moderate vulns via shadcn CLI -> ts-morph -> minimatch. CLI tooling only, not shipped to the browser. `npm audit fix --force` would change shadcn major; not applied. | OPEN |
+| K006 | Security | `npm audit`: 4 moderate vulns via shadcn CLI -> ts-morph -> minimatch. CLI tooling only, not shipped to the browser. `npm audit fix --force` would change shadcn major; not applied. | RESOLVED (session 024: shadcn removed, D062) |
 | K007 | Limitation | `/admin` had no auth guard (F07). | RESOLVED (session 015: `requireStaff`, D045) |
 | K008 | Ambiguity | `<html lang="en">` until site language is decided. | OPEN |
 | K009 | Tech debt | `LayoutProps` type is generated; run `npm run typecheck` (does `next typegen`) not bare `tsc`. | OPEN |
@@ -42,7 +42,7 @@ status: DRAFT
 | K031 | Limitation | (Resolved by session 015 once Supabase is connected, D045.) Orders are not stored. The customer must tap Send in WhatsApp; if they do not, the restaurant never sees the order. Fix: orders table + admin list once 05 is approved (F22). | RESOLVED (session 022: orders are stored) |
 | K032 | Ambiguity | Delivery charges and minimum order are unknown; the cart says "Delivery charges, if any, are confirmed by the restaurant". | OPEN |
 | K033 | Tech debt | The checkout test lets the popup load wa.me (fake test data only, no message is sent). | OPEN |
-| K034 | Tech debt | Six installed packages are not imported anywhere: framer-motion, @tanstack/react-table, react-hook-form, @hookform/resolvers, zod, and lenis (since D049). They do not reach the browser bundle; removal needs owner approval (rule 9). | OPEN |
+| K034 | Tech debt | Seven installed packages are not imported anywhere: framer-motion, @tanstack/react-table, react-hook-form, @hookform/resolvers, zod, class-variance-authority, and lenis (since D049). `components/ui/tabs.tsx` is also unused; it is the only user of @base-ui/react, and nothing else uses the `shadcn` styles imported in `app/globals.css`. They do not reach the browser bundle; removal needs owner approval (rule 9). | RESOLVED (session 024: removed, D062) |
 | K036 | Untested | Tested end to end on a local Supabase (session 015b). Customer side and access rules pass on the hosted project (session 022). Still open: admin screens there with the owner login, a real phone, and a "not an admin" login | PARTLY RESOLVED |
 | K037 | Limitation | No spam protection or rate limit on `place_order`; anyone can create fake orders. Admins can cancel them | OPEN |
 | K039 | Limitation | Order numbers can skip (e.g. 1001 then 1004): an order rejected by the database (bad phone, item out of stock) still uses up a number | OPEN |
@@ -60,4 +60,6 @@ status: DRAFT
 | K047 | Needs owner | Dish descriptions are written from what each dish normally is, not from the kitchen. A wrong ingredient could mislead someone with an allergy. Confirm before launch | OPEN |
 | K046 | Limitation | Dish instructions share the order notes field (500 characters). Longer text is cut in the admin; WhatsApp has all of it (`shortcut:` in `lib/cart.ts`) | OPEN |
 | K045 | Limitation | Hero side plates are matched by exact dish name (`TABLE` in HeroStage). Renaming one of the three dishes in the admin removes its plate from the hero until the code is updated | OPEN |
+| K053 | Bug | `scripts/screenshot-site.mjs` stops with an error after the hero shot: it looks for `[data-journey-mode]`, removed with the journey section. `scripts/measure-site.mjs` has a leftover journey step that never runs | OPEN |
+| K054 | Security | `npm audit` (2026-12-17): critical cross-spawn command injection on Windows, in command-line tooling only. | RESOLVED (session 024: `npm audit fix`, 0 warnings left) |
 | K035 | Limitation | No social share image (`opengraph-image`) or `metadataBase`; WhatsApp/Facebook link previews show title and description only. | OPEN |

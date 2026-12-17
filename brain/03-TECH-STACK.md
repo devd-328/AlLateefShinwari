@@ -1,7 +1,7 @@
 ---
 file: 03-TECH-STACK.md
-last_updated: 2026-11-29
-updated_by: claude-session-010
+last_updated: 2026-12-17
+updated_by: claude-session-024
 status: DRAFT
 ---
 
@@ -20,19 +20,10 @@ Stack approved by the owner on 2026-11-20 by instructing the scaffold [CONFIRMED
 |---|---|---|---|---|
 | Framework | next | 16.4.6 | App Router, SSR/SSG, Vercel native | [CONFIRMED] |
 | UI runtime | react, react-dom | 19.3.0 | Version chosen by create-next-app 16.4.6 | [CONFIRMED] |
-| UI motion | framer-motion | 14.14.0 | DOM component motion only (D004) | [CONFIRMED] |
 | Scroll animation | gsap | 3.15.1 | Scroll and 3D timelines; ScrollTrigger ships inside `gsap` | [CONFIRMED] |
-| Smooth scroll | lenis | 1.3.27 | Not used since D049 (smooth scroll removed); package still installed, removal needs owner approval (K034) | [CONFIRMED] |
 | Backend client | @supabase/supabase-js | 2.119.2 | DB, auth, storage client | [CONFIRMED] |
 | Backend SSR | @supabase/ssr | 0.12.7 | Cookie auth for App Router (approved 2026-11-20) | [CONFIRMED] |
-| Validation | zod | 4.6.7 | Shared schemas | [CONFIRMED] |
-| Forms | react-hook-form | 7.92.0 | Forms | [CONFIRMED] |
-| Forms + Zod | @hookform/resolvers | 7.0.7 | Zod resolver for RHF (approved 2026-11-20) | [CONFIRMED] |
-| Tables | @tanstack/react-table | 9.3.1 | Admin lists | [CONFIRMED] |
-| Admin UI | shadcn (CLI + `shadcn/tailwind.css`) | 4.23.0 | shadcn/ui; runtime dep because globals.css imports its CSS (approved 2026-11-20) | [CONFIRMED] |
-| UI primitives | @base-ui/react | 1.9.0 | Primitives behind shadcn style `base-nova` (approved 2026-11-20) | [CONFIRMED] |
 | Class merge | cn | 0.5.2 | shadcn's replacement for clsx + tailwind-merge (approved 2026-11-20) | [CONFIRMED] |
-| Variants | class-variance-authority | 0.7.1 | shadcn component variants | [CONFIRMED] |
 | Icons | lucide-react | 1.76.0 | shadcn icon library | [CONFIRMED] |
 
 ## Dev dependencies

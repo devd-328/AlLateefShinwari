@@ -24,7 +24,7 @@ Feature status: [brain/06-FEATURES.md](brain/06-FEATURES.md).
 
 ## Tech
 
-Next.js 16, React 19, Tailwind CSS, Supabase (database and staff sign in), GSAP and Lenis for motion. Versions and reasons: [brain/03-TECH-STACK.md](brain/03-TECH-STACK.md).
+Next.js 16, React 19, Tailwind CSS, Supabase (database and staff sign in), GSAP for motion. Versions and reasons: [brain/03-TECH-STACK.md](brain/03-TECH-STACK.md).
 
 ## Setup
 

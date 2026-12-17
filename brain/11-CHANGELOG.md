@@ -1,11 +1,25 @@
 ---
 file: 11-CHANGELOG.md
 last_updated: 2026-12-17
-updated_by: claude-session-022
+updated_by: claude-session-024
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-17 | claude-session-024b
+- **What changed:** Removed the unused `components/ui/tabs.tsx` and nine unused packages (D062), and ran `npm audit fix` (cross-spawn 7.0.6 to 7.1.2, minimatch 11.0.9 to 11.0.13).
+- **Files touched:** deleted `components/ui/tabs.tsx`; `app/globals.css` (shadcn import), `package.json`, `package-lock.json`, `README.md`; brain `03`, `04`, `10`, `11`, `13`.
+- **Why:** Owner approved the cleanup (K034, K006, K054).
+- **Verified:** typecheck, lint, Playwright 21/21, production build with the real settings, `npm audit` 0 warnings.
+- **Unfinished:** Admin screens not opened with the owner's login. `scripts/screenshot-site.mjs` is still broken (K053).
+
+## 2026-12-17 | claude-session-024
+- **What changed:** Unused code check, report only; no code changed. Findings in K034, K053 and K054.
+- **Files touched:** brain `11`, `13`.
+- **Why:** Owner request. knip cannot run on the owner's PC (Windows Smart App Control blocks its unsigned parser), so a one-time TypeScript reference scan was used.
+- **Verified:** Every import, export, package and public image was checked for references; candidates confirmed by text search.
+- **Unfinished:** Nothing removed; waiting for owner approval.
 
 ## 2026-12-17 | claude-session-023b
 - **What changed:** A failed click in the admin shows a message instead of crashing the page, for dishes, categories and orders. The Available switch and order buttons used to ignore database errors; they now report them.

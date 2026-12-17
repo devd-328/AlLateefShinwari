@@ -1,7 +1,7 @@
 ---
 file: 04-ARCHITECTURE.md
-last_updated: 2026-12-16
-updated_by: claude-session-021
+last_updated: 2026-12-17
+updated_by: claude-session-024
 status: DRAFT
 ---
 
@@ -19,7 +19,6 @@ status: DRAFT
     /admin
       layout.tsx        admin wrapper, robots noindex
       page.tsx          "/admin" placeholder
-/components/ui          shadcn/ui components: tabs.tsx (restyled to 07). Add more with `npx shadcn@4.23.0 add <name>`
 /components/site/hero   Hero.tsx (server), HeroBackdrop, HeroStage, hero-input.ts (pointer input for the mountain parallax)
 /components/site        Footer.tsx (SmoothScroll.tsx deleted, D049; menu card scroll motion lives in menu/MenuTabs.tsx)
 /components/site/menu   MenuSection.tsx (server), MenuTabs.tsx, MenuCard.tsx, Popular.tsx (server), MenuSearch.tsx (search bar, navbar button, panel), ItemSheet.tsx, MenuOverlays.tsx (server; cart, search and item sheet, mounted once in the (site) layout)

@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 /* Site is light with a dark navbar and footer (.theme-dark). dark: variants never apply (no .dark class is set), so OS theme cannot change styling. */
 @custom-variant dark (&:is(.dark *));
