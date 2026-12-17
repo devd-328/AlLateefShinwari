@@ -27,8 +27,8 @@ const pkr = new Intl.NumberFormat("en-PK", {
 });
 /** Cheapest size of a dish. */
 export const fromPrice = (item: MenuItem) => Math.min(...item.variants.map((v) => v.price_pkr));
-/** The category's own photo, else its first dish photo. */
+/** The category's first dish photo, else its own (the small pictures cut from the printed menu). */
 export const categoryPhoto = (c: MenuCategory) =>
-  c.image_url ?? c.items.find((i) => i.image_url)?.image_url;
+  c.items.find((i) => i.image_url)?.image_url ?? c.image_url;
 /** e.g. 1200 -> "Rs 1,200" (en-PK locale format; display format is [ASSUMED] in brain/15). */
 export const formatPkr = (n: number) => pkr.format(n);

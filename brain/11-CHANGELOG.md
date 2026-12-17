@@ -7,6 +7,19 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-17 | claude-session-025g
+- **What changed:** The category buttons and the category list in search show the category's first dish photo, the same as the category band, instead of the small pictures cut from the printed menu (now only a fallback).
+- **Files touched:** `lib/menu-types.ts` (`categoryPhoto`), `components/site/menu/MenuTabs.tsx`; brain `11`, `14`.
+- **Why:** Owner asked for the new photos on the buttons too.
+- **Verified:** typecheck, lint, Playwright 23/23; all 14 buttons viewed at 1366px and 390px.
+- **Unfinished:** Al Lateef Special and Handi show the same photo, because both start with Reshmi Paneer Handi.
+
+## 2026-12-17 | claude-session-025f
+- **What changed:** Owner ran `supabase/update-photos.sql`; the new photos are on the live site. No code.
+- **Files touched:** brain `06`, `11`, `12`, `14`.
+- **Verified:** Live database: 69 of 71 dishes use the new photos, as expected. Live site at 1366px and 390px: 71 cards, no broken photos, no console errors.
+- **Unfinished:** Disposable Glass photo; Shapater Platter contents [TBD]; the unused stock photos in `public/images/menu/items` (all but bbq-platter) can be deleted; category chips still use the small menu sheet pictures.
+
 ## 2026-12-17 | claude-session-025e
 - **What changed:** Tapping a far menu category shows its dishes in about 1 second instead of 3 to 5 (K058). Committed and pushed with sessions 025 to 025d on owner request.
 - **Files touched:** `components/site/menu/MenuTabs.tsx`; brain `11`, `12`, `13`.

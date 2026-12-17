@@ -30,7 +30,7 @@ status: DRAFT
 | 6c | ~~Store orders, admin auth, menu editor, monthly report~~ BUILT 2026-11-29 (D045), untested on a real database (K036) | |
 | 6d | Owner review of the order tracking page and My orders (D046, D047) | Owner |
 | 7 | ~~Create the Supabase project and run the setup~~ DONE 2026-12-17 (owner). Admin screens viewed on the live site (session 024). **Next:** owner tries a menu edit with a photo (K036). Public sign-ups turned off 2026-12-17 | Owner |
-| 7b | AI dish photos are in the code (D063). **Next:** deploy, then run `supabase/update-photos.sql` in the Supabase SQL editor, check the live menu, then delete the unused stock photos in `public/images/menu/items`. Shapater Platter contents [TBD]; photo for Disposable Glass | Deploy, owner |
+| 7b | AI dish photos are live (D063, 2026-12-17). **Next:** Disposable Glass photo, Shapater Platter contents [TBD] and photo, delete the unused stock photos in `public/images/menu/items` (keep bbq-platter) | Owner for the platter |
 | 8 | Remaining site sections and admin screens | above |
 | 9 | Performance and device testing per 16 | build |
 | 10 | ~~Deploy to Vercel~~ DONE 2026-12-17: https://allateefshinwari.vercel.app | |

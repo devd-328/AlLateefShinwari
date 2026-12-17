@@ -167,7 +167,7 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
 
       <div ref={list} className="flex flex-col gap-12 pt-6">
         {categories.map((c) => {
-          const sun = c.items.find((i) => i.image_url)?.image_url ?? c.image_url; // dish photos are larger
+          const sun = categoryPhoto(c);
           return (
             <section
               key={c.id}
