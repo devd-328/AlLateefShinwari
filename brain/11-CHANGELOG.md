@@ -7,6 +7,13 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-17 | claude-session-024i
+- **What changed:** Committed the dish description files left over from session 020: `menu-seed-sql.mjs` also writes `supabase/add-descriptions.sql`, which fills only empty descriptions in a database that already has the menu.
+- **Files touched:** `scripts/menu-seed-sql.mjs`, new `supabase/add-descriptions.sql`; brain `11`.
+- **Why:** Owner request.
+- **Verified:** The script runs and gives the same `seed.sql` and `add-descriptions.sql`. The live site already shows all 71 descriptions, so the SQL is not needed there.
+- **Unfinished:** `add-descriptions.sql` was read but never run on a database.
+
 ## 2026-12-17 | claude-session-024h
 - **What changed:** The "My orders" link moved into the Navbar file, which removes the only circular import (K057). No visible change.
 - **Files touched:** `components/site/Navbar.tsx`, deleted `components/site/order/MyOrdersLink.tsx`; brain `11`, `13`.
