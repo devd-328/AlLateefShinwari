@@ -7,6 +7,13 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-17 | claude-session-023b
+- **What changed:** A failed click in the admin shows a message instead of crashing the page, for dishes, categories and orders. The Available switch and order buttons used to ignore database errors; they now report them.
+- **Files touched:** new `components/admin/try-action.ts`; `components/admin/{MenuEditor,OrderBoard}.tsx`, `app/(admin)/admin/actions.ts`; brain `11`, `13`.
+- **Why:** Owner got "An unexpected response was received from the server" in Admin > Menu on localhost (K052).
+- **Verified:** typecheck, lint, Playwright 21/21. Production build against a fake database: normal save, refused request, database error, expired login (still goes to the login page).
+- **Unfinished:** What refused the owner's request is not confirmed (K052).
+
 ## 2026-12-17 | claude-session-023
 - **What changed:** Admin navigation moved from the top to a left sidebar on laptops; phones and tablets keep the top bar (D061).
 - **Files touched:** `components/admin/AdminNav.tsx`, `app/(admin)/admin/layout.tsx`; brain `10`, `11`.

@@ -12,6 +12,7 @@ import {
 import { formatPkr } from "@/lib/menu-types";
 import { shrinkPhoto } from "@/lib/shrink-photo";
 import { createClient } from "@/lib/supabase/client";
+import { tryAction } from "./try-action";
 import { card, dangerBtn, field, goldBtn, plainBtn, primaryBtn } from "./ui";
 
 type Dish = {
@@ -122,7 +123,12 @@ function DishRow({ dish: d, onEdit }: { dish: Dish; onEdit: () => void }) {
           aria-checked={d.is_available}
           aria-label={`${d.name} available`}
           disabled={pending}
-          onClick={() => start(() => setAvailable(d.id, !d.is_available))}
+          onClick={() =>
+            start(async () => {
+              const err = await tryAction(() => setAvailable(d.id, !d.is_available));
+              if (err) alert(err);
+            })
+          }
           className={`inline-flex min-h-12 min-w-36 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold ${d.is_available ? "bg-success text-on-red" : "bg-danger text-on-red"}`}
         >
           <span
@@ -143,7 +149,7 @@ function DishRow({ dish: d, onEdit }: { dish: Dish; onEdit: () => void }) {
               `Delete "${d.name}" from the menu for good?\nTip: use Out of stock if it is only for today.`,
             ) &&
             start(async () => {
-              const err = await deleteDish(d.id);
+              const err = await tryAction(() => deleteDish(d.id));
               if (err) alert(err);
             })
           }
@@ -235,7 +241,7 @@ function DishForm({
         .map((s) => ({ label: s.label, price_pkr: Number(s.price) })),
     };
     start(async () => {
-      const err = await saveDish(input);
+      const err = await tryAction(() => saveDish(input));
       if (err) setError(err);
       else onDone();
     });
@@ -373,7 +379,7 @@ function AddCategory() {
         const form = e.currentTarget;
         const name = String(new FormData(form).get("name"));
         start(async () => {
-          const err = await addCategory(name);
+          const err = await tryAction(() => addCategory(name));
           setError(err ?? "");
           if (!err) form.reset();
         });

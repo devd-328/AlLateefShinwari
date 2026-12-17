@@ -7,6 +7,7 @@ import type { OrderStatus } from "@/lib/orders";
 import { STATUS } from "@/lib/orders";
 
 const NOT_CONNECTED = "The database is not connected yet.";
+const NOT_SAVED = "Could not save. Please try again.";
 
 /** Returns the error and the typed email (so the form keeps it after a wrong password). */
 export async function signIn(
@@ -34,11 +35,14 @@ export async function signOut() {
   redirect("/admin/login");
 }
 
-export async function setOrderStatus(id: number, status: OrderStatus) {
+export async function setOrderStatus(id: number, status: OrderStatus): Promise<string | null> {
   const supabase = await requireStaff();
-  if (!supabase || !Object.hasOwn(STATUS, status)) return;
-  await supabase.from("orders").update({ status }).eq("id", id);
+  if (!supabase) return NOT_CONNECTED;
+  if (!Object.hasOwn(STATUS, status)) return NOT_SAVED;
+  const { error } = await supabase.from("orders").update({ status }).eq("id", id);
+  if (error) return NOT_SAVED;
   refresh();
+  return null;
 }
 
 /** Menu changes show on the website straight away (getMenu is tagged "menu"). */
@@ -47,11 +51,16 @@ function menuChanged() {
   refresh();
 }
 
-export async function setAvailable(id: string, available: boolean) {
+export async function setAvailable(id: string, available: boolean): Promise<string | null> {
   const supabase = await requireStaff();
-  if (!supabase) return;
-  await supabase.from("menu_items").update({ is_available: available }).eq("id", id);
+  if (!supabase) return NOT_CONNECTED;
+  const { error } = await supabase
+    .from("menu_items")
+    .update({ is_available: available })
+    .eq("id", id);
+  if (error) return NOT_SAVED;
   menuChanged();
+  return null;
 }
 
 export type DishInput = {
@@ -84,7 +93,7 @@ export async function saveDish(dish: DishInput): Promise<string | null> {
   if (error) {
     if (error.code === "23505") return "A dish with this name is already in that category.";
     console.error("save_menu_item failed:", error.message);
-    return "Could not save. Please try again.";
+    return NOT_SAVED;
   }
   menuChanged();
   return null;

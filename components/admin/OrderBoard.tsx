@@ -7,6 +7,7 @@ import { useEffect, useTransition } from "react";
 import { setOrderStatus } from "@/app/(admin)/admin/actions";
 import { formatPkr } from "@/lib/menu-types";
 import { STATUS, type OrderStatus } from "@/lib/orders";
+import { tryAction } from "./try-action";
 import { card, dangerBtn, goldBtn, plainBtn, primaryBtn } from "./ui";
 
 export type Order = {
@@ -105,7 +106,11 @@ export function OrderBoard({
 function OrderCard({ order: o }: { order: Order }) {
   const [pending, start] = useTransition();
   const step = STATUS[o.status];
-  const move = (status: OrderStatus) => start(() => setOrderStatus(o.id, status));
+  const move = (status: OrderStatus) =>
+    start(async () => {
+      const err = await tryAction(() => setOrderStatus(o.id, status));
+      if (err) alert(err);
+    });
 
   return (
     <li className={`${card} flex flex-col gap-3`} aria-busy={pending}>

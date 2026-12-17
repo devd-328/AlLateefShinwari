@@ -55,6 +55,7 @@ status: DRAFT
 | K048 | Limitation | The hero platter photo is only 434px wide and is enlarged to 528px on big laptops, so it is slightly soft. Needs a real photo of 1100px or more | OPEN |
 | K049 | Needs owner | JazzCash number for online payments is 0303 2866112 (owner, 2026-12-16). The account title (the name customers see in JazzCash) is [TBD], so checkout shows the number only | PARTLY RESOLVED |
 | K050 | Limitation | Receipts: anyone can upload pictures to the private `receipts` bucket (no rate limit, like K037), and files are never deleted. Clean up by hand if space runs low | OPEN |
+| K052 | Unconfirmed | On the owner's computer, menu clicks on localhost were refused before Next.js logged them, twice. Not reproduced. Suspects: `localhost` cookies over the 16 KB header limit (gives the same unlogged refusal, status 431) or a browser extension. Check in an Incognito window | OPEN |
 | K051 | Limitation | A wrong receipt cannot be replaced by the customer: staff call or WhatsApp, then cancel. Refunds are by hand. A screenshot can be faked, so staff must check the money in the account | OPEN |
 | K047 | Needs owner | Dish descriptions are written from what each dish normally is, not from the kitchen. A wrong ingredient could mislead someone with an allergy. Confirm before launch | OPEN |
 | K046 | Limitation | Dish instructions share the order notes field (500 characters). Longer text is cut in the admin; WhatsApp has all of it (`shortcut:` in `lib/cart.ts`) | OPEN |
