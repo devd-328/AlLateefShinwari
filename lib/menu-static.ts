@@ -174,55 +174,27 @@ const CATEGORIES: { name: string; slug: string; photo?: string; rows: Row[] }[] 
   },
 ];
 
-// Per-item photos (D044): Pexels stock, close matches, not the restaurant's own dishes.
-// First matching rule wins; null means no photo (the category photo still shows in its header).
-const PHOTO_RULES: [RegExp, string | null][] = [
-  [/glass/, null],
-  [/brain/, "brain-masala"],
-  [/cold drink/, "cold-drink"],
-  [/ml drink/, "drink-can"],
-  [/paneer/, "paneer-handi"],
-  [/makhni/, "makhni-handi"],
-  [/shahi/, "chicken-handi"],
-  [/white karahi/, "white-karahi"],
-  [/karahi|^chicken shinwari$/, "chicken-karahi"],
-  [/balochi|chest tikka|leg tikka/, "chicken-tikka"],
-  [/platter/, "bbq-platter"],
-  [/lebanese|labnani/, "shish-tawook"],
-  [/kunafa/, "kunafa"],
-  [/beef .*roll/, "beef-roll"],
-  [/roll/, "chicken-roll"],
-  [/malai/, "malai-tikka"],
-  [/chicken boti/, "chicken-boti"],
-  [/beef boti/, "beef-boti"],
-  [/plain naan/, "naan"],
-  [/garlic naan/, "garlic-naan"],
-  [/roghni/, "roghni-naan"],
-  [/chapati/, "chapati"],
-  [/paratha/, "paratha"],
-  [/zinger/, "zinger-burger"],
-  [/cheese burger/, "cheese-burger"],
-  [/chicken burger/, "chicken-burger"],
-  [/beef burger/, "beef-burger"],
-  [/broast/, "broast"],
-  [/club/, "club-sandwich"],
-  [/sandwich/, "chicken-sandwich"],
-  [/cheese fries/, "cheese-fries"],
-  [/masala fries/, "masala-fries"],
-  [/fries/, "fries"],
-  [/raita/, "raita"],
-  [/salad/, "salad"],
-  [/water/, "water"],
-];
+// Dish photos (D063): AI pictures in public/images/menu/dishes, named after the dish ("Garlic Naan" -> garlic-naan).
+// Only the exceptions are listed: dishes that share a photo, mutton names that do not say mutton, and Shapater
+// Platter (a stock photo until the owner says what is on it). null means no photo.
+const PHOTOS: Record<string, string | null> = {
+  "Desi Shahi Handi Boneless": "dishes/desi-shahi-handi",
+  "Chicken Desi Shahi Handi": "dishes/desi-shahi-handi",
+  "Chicken Reshmi Paneer Handi": "dishes/reshmi-paneer-handi",
+  "Chicken Makhni Handi": "dishes/makhni-handi",
+  "Chicken Balochi Tikka": "dishes/balochi-tikka",
+  "Chicken Shinwari": "dishes/chicken-shinwari-karahi",
+  "Labnani Boti": "dishes/lebanese-boti",
+  "Shinwari Karahi": "dishes/mutton-shinwari-karahi",
+  "Regular Karahi": "dishes/mutton-regular-karahi",
+  "White Karahi": "dishes/mutton-white-karahi",
+  "Shapater Platter": "items/bbq-platter",
+  "Disposable Glass": null,
+};
 
-export function itemPhoto(slug: string, name: string): string | null {
-  const n = name.toLowerCase();
-  // Mutton names ("Regular Karahi") say nothing about the meat, so the category decides.
-  const photo =
-    slug === "mutton" && /karahi/.test(n) && !/white/.test(n)
-      ? "mutton-karahi"
-      : PHOTO_RULES.find(([re]) => re.test(n))?.[1];
-  return photo ? `/images/menu/items/${photo}.webp` : null;
+function itemPhoto(name: string): string | null {
+  const photo = name in PHOTOS ? PHOTOS[name] : `dishes/${name.toLowerCase().replaceAll(" ", "-")}`;
+  return photo && `/images/menu/${photo}.webp`;
 }
 
 // Short descriptions [ASSUMED] (brain/15): they say what each dish normally is. The owner must confirm them;
@@ -309,7 +281,7 @@ export const STATIC_MENU: MenuCategory[] = CATEGORIES.map((c) => ({
     id: `${c.slug}-${i}`,
     name,
     description: DESCRIPTIONS[name] ?? null,
-    image_url: itemPhoto(c.slug, name),
+    image_url: itemPhoto(name),
     model_url: null,
     spice_level: 0,
     is_veg: false,

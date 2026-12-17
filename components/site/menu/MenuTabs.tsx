@@ -67,16 +67,19 @@ export function MenuTabs({ categories }: { categories: MenuCategory[] }) {
           // The tilted start pose sits about 140px below the card's real place; without this a card
           // already on screen would stay hidden, leaving the page blank.
           start: "top bottom+=140",
-          onEnter: (batch) =>
+          onEnter: (batch) => {
+            // A jump to a far category enters every card on the way: those above the screen must not delay the ones in view.
+            const above = batch.filter((card) => card.getBoundingClientRect().bottom < 0).length;
             gsap.to(batch, {
               opacity: 1,
               y: 0,
               rotateX: 0,
               duration: 0.7,
               ease: "power3.out",
-              stagger: 0.06,
+              stagger: (i: number) => Math.max(0, i - above) * 0.06,
               clearProps: "transform", // hand the card back to the hover tilt
-            }),
+            });
+          },
         });
         // Scale stays above 1.12 so a 5 degree turn never shows the card's corners.
         gsap.utils.toArray<HTMLElement>("[data-card-photo]").forEach((img) =>

@@ -22,7 +22,12 @@ export async function MenuSection() {
         )}
       </div>
       {categories.length > 0 ? (
-        <MenuTabs categories={categories} />
+        <>
+          <MenuTabs categories={categories} />
+          <p className="mt-8 text-center text-sm text-muted-foreground">
+            Photos are for illustration. Your dish may look different.
+          </p>
+        </>
       ) : (
         <p className="text-lg text-muted-foreground" data-menu-empty>
           Menu coming soon.

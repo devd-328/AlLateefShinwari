@@ -7,6 +7,48 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-17 | claude-session-025e
+- **What changed:** Tapping a far menu category shows its dishes in about 1 second instead of 3 to 5 (K058). Committed and pushed with sessions 025 to 025d on owner request.
+- **Files touched:** `components/site/menu/MenuTabs.tsx`; brain `11`, `12`, `13`.
+- **Why:** Cards that were jumped over played their entrance first and delayed the ones in view.
+- **Verified:** typecheck, lint, Playwright 23/23; jump to Broast and Beverages timed at 1366px and 390px, by chip and by direct link. No automatic test: the test menu is too short to show the delay.
+- **Unfinished:** Owner runs `supabase/update-photos.sql`; until then the live menu keeps the old photos. Disposable Glass photo; Shapater Platter contents [TBD].
+
+## 2026-12-17 | claude-session-025d
+- **What changed:** Five new drink photos in the same style (Small Water, Large Water, 1 Liter, 1.5 Liter and 345 ml), plain bottles without a brand. `update-photos.sql` now switches 69 dishes.
+- **Files touched:** `public/images/menu/dishes/` (5 new files), `lib/menu-static.ts`, `supabase/seed.sql`, `supabase/update-photos.sql`, `menu/photo-prompts.md`; brain `06`, `10`, `11`, `12`, `13`, `14`.
+- **Why:** Owner asked for good drink pictures before going live.
+- **Verified:** typecheck, lint, Playwright 23/23; Beverages viewed at 1366px and 390px; the 69 dishes match the live database (read only).
+- **Unfinished:** Disposable Glass has no photo yet (Gemini limit until 9:52 PM). Found a delay when jumping to a far category (K058), not fixed. Not committed or deployed.
+
+## 2026-12-17 | claude-session-025c
+- **What changed:** The 58 AI dish photos are on the site (D063). Each dish finds its photo by its own name; only exceptions are listed. New `update-photos.sql` switches the 64 matching dishes in the live database. Line under the menu: "Photos are for illustration. Your dish may look different."
+- **Files touched:** new `public/images/menu/dishes/*.webp` (58, moved from `menu/ai-samples`), `menu/ai-photos.jpg` (overview, moved and renamed), `supabase/update-photos.sql`; `lib/menu-static.ts`, `components/site/menu/MenuSection.tsx`, `scripts/menu-seed-sql.mjs`, `supabase/seed.sql` (regenerated), `tests/smoke.spec.ts`; brain `06`, `10`, `11`, `12`, `13`, `14`, `15`.
+- **Why:** Owner approved the photos.
+- **Verified:** typecheck, lint, Playwright 23/23. Production build of the printed menu at 1366px and 390px: all 70 photos load, no console errors, no sideways scroll. Live database read (not changed): all 64 dishes match the SQL.
+- **Unfinished:** Not committed or deployed. After the deploy, run `supabase/update-photos.sql`; until then the live site keeps the old photos. Then the unused files in `public/images/menu/items` can go. Category chips still use the small pictures cut from the menu sheets.
+
+## 2026-12-17 | claude-session-025b
+- **What changed:** Owner approved the sample look; the other 54 AI dish photos were made in Gemini, so every food dish except Shapater Platter has its own matching photo (58 files; dishes with two names share one). No site change.
+- **Files touched:** `menu/ai-samples/` (54 new WebP files and `all-photos.jpg`, a labelled overview), `menu/photo-prompts.md`; brain `11`, `12`, `14`.
+- **Why:** 71 dishes share 36 stock photos that do not match each other (K029).
+- **Verified:** All 58 viewed with their file names; Chest Tikka and Chest Broast were redone because the first ones showed the wrong cut. No visible AI mark in the corners.
+- **Unfinished:** Owner check against the real food; what is on the Shapater Platter [TBD]; putting the photos on the site and in the live database. Drinks and water keep their stock photos.
+
+## 2026-12-17 | claude-session-025
+- **What changed:** Owner approved 4 sample AI dish photos (Gemini app, Google AI Plus plan) to judge the look before replacing the stock photos. Prompts written for Chicken Shinwari Karahi, Malai Boti, Zinger Burger and Creamy Kunafa. No site change.
+- **Files touched:** new `menu/photo-prompts.md`, new `menu/ai-samples/*.webp` (4 files); brain `11`, `14`.
+- **Why:** 71 dishes share 36 stock photos that do not match each other (K029).
+- **Verified:** The 4 photos were generated in one Gemini chat (2304x1728, no visible mark), share the same table and light, and were converted to 1200x900 WebP (119 to 145 KB).
+- **Unfinished:** Owner review of the look; then the other food dishes (up to 61). Not shown on the site yet.
+
+## 2026-12-17 | claude-session-024j
+- **What changed:** Owner turned off public sign-ups in the hosted Supabase project. No code.
+- **Files touched:** brain `11`, `12`.
+- **Why:** Only people the owner adds should have an account.
+- **Verified:** The project's public auth settings report sign-ups disabled and email login still on.
+- **Unfinished:** None. The owner says the admin password was changed the same day (not checked).
+
 ## 2026-12-17 | claude-session-024i
 - **What changed:** Committed the dish description files left over from session 020: `menu-seed-sql.mjs` also writes `supabase/add-descriptions.sql`, which fills only empty descriptions in a database that already has the menu.
 - **Files touched:** `scripts/menu-seed-sql.mjs`, new `supabase/add-descriptions.sql`; brain `11`.

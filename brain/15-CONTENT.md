@@ -77,6 +77,7 @@ Currency: PKR [ASSUMED] (Karachi location). Display format [TBD].
 | Hero headline | Al Lateef Shinwari (display name, in use) | [CONFIRMED] name; headline choice [ASSUMED] |
 | Hero subline | Traditional, Tasty, Always Fresh (in use) | [ASSUMED] placement |
 | Hero buttons | "Order Now" (to the `#menu` section), "Call 0303 2866112" (session 011, D034; replaced "View Menu" / "Order on WhatsApp") | [ASSUMED] wording |
+| Line under the menu | "Photos are for illustration. Your dish may look different." (session 025) | [ASSUMED] wording |
 | WhatsApp prefilled message | No longer used (session 011): orders send the cart message below; the footer link opens a plain chat | n/a |
 | Hero loader text | Preparing the karahi | [ASSUMED] |
 | Hero poster alt text | A Shinwari karahi with rising steam | [ASSUMED] |

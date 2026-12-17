@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { STATIC_MENU } from "../lib/menu-static";
 import { orderNotes } from "../lib/cart";
@@ -21,6 +22,12 @@ test("every dish on the printed menu has a description that fits the database", 
   expect(items.every((i) => i.description!.length <= 500 && !/\u2014/.test(i.description!))).toBe(
     true,
   );
+});
+
+test("every dish photo on the printed menu exists", () => {
+  const photos = STATIC_MENU.flatMap((c) => c.items).flatMap((i) => i.image_url ?? []);
+  expect(photos.length).toBe(70); // all 71 dishes except the disposable glass
+  expect(photos.filter((p) => !existsSync(`public${p}`))).toEqual([]);
 });
 
 test("search matches names and categories, and forgives missed letters", () => {
