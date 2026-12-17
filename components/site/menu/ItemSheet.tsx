@@ -201,7 +201,7 @@ function Details({ item, categories }: { item: MenuItem; categories: MenuCategor
           {(item.is_veg || item.spice_level > 0) && (
             <div className="flex flex-wrap gap-2">
               {item.is_veg && (
-                <span className="rounded-sm bg-success px-2 py-1 text-xs text-cream uppercase">
+                <span className="rounded-sm bg-success px-2 py-1 text-xs text-on-red uppercase">
                   Veg
                 </span>
               )}

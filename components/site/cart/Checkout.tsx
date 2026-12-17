@@ -7,7 +7,6 @@ import {
   cart,
   cartCount,
   cartTotal,
-  lineName,
   normalizePhone,
   orderMessage,
   orderNotes,
@@ -20,7 +19,7 @@ import { PAYMENT_ACCOUNTS, whatsappUrl } from "@/lib/site";
 import { createClient } from "@/lib/supabase/client";
 import { placeOrder } from "@/app/(site)/checkout/actions";
 import { saveMyOrder } from "@/lib/my-orders";
-import { AddToCart } from "./AddToCart";
+import { CartLineRow } from "./CartLineRow";
 
 type Errors = Partial<Record<keyof Customer, string>>;
 
@@ -338,14 +337,7 @@ export function Checkout() {
           <>
             <ul aria-label="Items in your order" className="divide-y divide-border">
               {lines.map((l) => (
-                <li key={l.id} className="flex items-center gap-3 py-3">
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="font-semibold">{lineName(l)}</span>
-                    <span className="text-sm text-muted-foreground">{formatPkr(l.price)} each</span>
-                    {l.note && <span className="text-sm break-words">Note: {l.note}</span>}
-                  </div>
-                  <AddToCart line={l} />
-                </li>
+                <CartLineRow key={l.id} line={l} />
               ))}
             </ul>
             <div className="flex justify-between border-t border-border pt-3 text-lg font-semibold">

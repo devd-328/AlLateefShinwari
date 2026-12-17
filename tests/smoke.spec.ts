@@ -212,6 +212,24 @@ test.describe("cart and COD checkout", () => {
     await expect(sheet.getByText("Total (3 items)")).toBeVisible();
   });
 
+  test("dishes saved before the database went live are dropped, newer ones stay", async ({
+    page,
+  }) => {
+    const old = STATIC_MENU.flatMap((c) => c.items.flatMap((i) => i.variants.map((v) => v.id)));
+    const lines = [...old, "v1", "db004b18-0cc3-4e59-bc84-03169f48d000"].map((id) => ({
+      id,
+      name: `Dish ${id}`,
+      label: "",
+      price: 100,
+      qty: 1,
+    }));
+    await page.addInitScript((c) => localStorage.setItem("als-cart-v1", c), JSON.stringify(lines));
+    await page.goto("/checkout");
+    const rows = page.getByRole("list", { name: "Items in your order" }).locator("li");
+    await expect(rows).toHaveCount(2);
+    await expect(rows.first()).toContainText("Dish v1");
+  });
+
   test("checkout validates details and sends the full order to the restaurant WhatsApp", async ({
     page,
   }) => {

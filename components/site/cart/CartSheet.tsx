@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { cart, cartCount, cartTotal, lineName, useCart, type CartLine } from "@/lib/cart";
 import { formatPkr } from "@/lib/menu-types";
 import { AddToCart } from "./AddToCart";
+import { CartLineRow } from "./CartLineRow";
 
 type Suggestion = Omit<CartLine, "qty">;
 
@@ -64,16 +65,7 @@ export function CartSheet({ suggestions }: { suggestions: Suggestion[] }) {
             <div className="flex-1 overflow-y-auto overscroll-contain">
               <ul aria-label="Items in your cart" className="divide-y divide-border px-4">
                 {lines.map((l) => (
-                  <li key={l.id} className="flex items-center gap-3 py-3">
-                    <div className="flex min-w-0 flex-1 flex-col">
-                      <span className="font-semibold">{lineName(l)}</span>
-                      <span className="text-sm text-muted-foreground">
-                        {formatPkr(l.price)} each
-                      </span>
-                      {l.note && <span className="text-sm break-words">Note: {l.note}</span>}
-                    </div>
-                    <AddToCart line={l} />
-                  </li>
+                  <CartLineRow key={l.id} line={l} />
                 ))}
               </ul>
 
@@ -103,7 +95,7 @@ export function CartSheet({ suggestions }: { suggestions: Suggestion[] }) {
                 <span className="text-gold">{formatPkr(total)}</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                Cash on delivery. Delivery charges, if any, are confirmed by the restaurant.
+                Delivery charges, if any, are confirmed by the restaurant.
               </p>
               <Link href="/checkout" onClick={close} className={primary}>
                 Checkout

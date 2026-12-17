@@ -29,7 +29,7 @@ status: DRAFT
 | 6b | Owner review of the cart and checkout (D034, D035), delivery charges (K032), checkout copy (15) | Owner |
 | 6c | ~~Store orders, admin auth, menu editor, monthly report~~ BUILT 2026-11-29 (D045), untested on a real database (K036) | |
 | 6d | Owner review of the order tracking page and My orders (D046, D047) | Owner |
-| 7 | ~~Create the Supabase project and run the setup~~ DONE 2026-12-17 (owner). **Next:** owner signs in at `/admin`, handles the test order, tries a menu edit with a photo and the report (K036); turn off public sign-ups | Owner |
+| 7 | ~~Create the Supabase project and run the setup~~ DONE 2026-12-17 (owner). Admin screens viewed on the live site (session 024). **Next:** owner tries a menu edit with a photo (K036); turn off public sign-ups | Owner |
 | 8 | Remaining site sections and admin screens | above |
 | 9 | Performance and device testing per 16 | build |
 | 10 | ~~Deploy to Vercel~~ DONE 2026-12-17: https://allateefshinwari.vercel.app | |

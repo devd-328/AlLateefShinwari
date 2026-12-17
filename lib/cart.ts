@@ -18,6 +18,9 @@ const KEY = "als-cart-v1";
 const EMPTY: State = { lines: [], open: false };
 let state: State = EMPTY;
 let loaded = false;
+// Printed-menu ids such as "karahi-0-0" (lib/menu-static.ts): the database cannot save an order that contains one.
+const isOld = (id: string) =>
+  !!process.env.NEXT_PUBLIC_SUPABASE_URL && /^[a-z-]+-\d+-\d+$/.test(id);
 const listeners = new Set<() => void>();
 
 function set(next: Partial<State>) {
@@ -35,7 +38,8 @@ function load() {
   loaded = true;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    if (Array.isArray(saved)) state = { ...state, lines: saved.filter((l) => l?.id && l.qty > 0) };
+    if (Array.isArray(saved))
+      state = { ...state, lines: saved.filter((l) => l?.id && l.qty > 0 && !isOld(l.id)) };
   } catch {}
 }
 

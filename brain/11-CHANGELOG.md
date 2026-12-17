@@ -7,6 +7,34 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-17 | claude-session-024f
+- **What changed:** The cart drops dishes saved with printed-menu ids once Supabase is connected, so every order can be saved. The customer adds them again.
+- **Files touched:** `lib/cart.ts`, `tests/smoke.spec.ts` (new test); brain `11`, `13`.
+- **Why:** Owner approved the fix for K056.
+- **Verified:** typecheck, lint, Playwright 22/22, production build, and a real old cart on localhost.
+- **Unfinished:** No message tells the customer that old dishes were dropped.
+
+## 2026-12-17 | claude-session-024e
+- **What changed:** Cart popup no longer says "Cash on delivery." (online payment is also offered). The Veg tag in the dish popup uses the same text color as on the menu card. Cart popup and checkout share one cart line component.
+- **Files touched:** new `components/site/cart/CartLineRow.tsx`; `components/site/cart/{CartSheet,Checkout}.tsx`, `components/site/menu/ItemSheet.tsx`; brain `11`, `13`.
+- **Why:** Owner approved the fixes for K055.
+- **Verified:** typecheck, lint, Playwright 21/21, production build. Cart popup and checkout viewed on localhost.
+- **Unfinished:** None.
+
+## 2026-12-17 | claude-session-024d
+- **What changed:** Duplicate code check with jscpd 4.3.0 (through npx, not installed), report only. Version 5 is blocked by Windows Smart App Control on the owner's PC.
+- **Files touched:** brain `11`, `13`.
+- **Why:** Owner request.
+- **Verified:** 6 small duplicates, 0.5% of lines, each read by hand. Findings in K055.
+- **Unfinished:** Nothing fixed yet.
+
+## 2026-12-17 | claude-session-024c
+- **What changed:** No code. Checked the live admin after the cleanup; the owner signed in, nothing was changed.
+- **Files touched:** brain `11` to `13`.
+- **Why:** Owner request (K036).
+- **Verified:** Orders (with receipt photo), Menu (71 dishes, all photos load, edit form opens) and Report on the live site; Orders and Menu also at 1366px. No console errors.
+- **Unfinished:** Saving a dish and confirming a payment were not tried. The owner then cancelled test order #1001; the report shows 1 cancelled and Rs 0 sales.
+
 ## 2026-12-17 | claude-session-024b
 - **What changed:** Removed the unused `components/ui/tabs.tsx` and nine unused packages (D062), and ran `npm audit fix` (cross-spawn 7.0.6 to 7.1.2, minimatch 11.0.9 to 11.0.13).
 - **Files touched:** deleted `components/ui/tabs.tsx`; `app/globals.css` (shadcn import), `package.json`, `package-lock.json`, `README.md`; brain `03`, `04`, `10`, `11`, `13`.
