@@ -372,6 +372,20 @@ test("tracking link shows the order step and nothing personal; a wrong link find
   }
 });
 
+test("footer links open the four policy pages", async ({ page }) => {
+  for (const name of [
+    "Privacy Policy",
+    "Terms & Conditions",
+    "Refund & Cancellation Policy",
+    "Cookie Policy",
+  ]) {
+    await page.goto("/");
+    await page.locator("footer").getByRole("link", { name }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+    await expect(page).toHaveTitle(`${name} | Al Lateef Shinwari`);
+  }
+});
+
 test("footer shows confirmed contact facts, a maps link, and no hours", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("footer");

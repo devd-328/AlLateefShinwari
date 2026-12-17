@@ -1,10 +1,18 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CONTACT, SITE, mapsSearchUrl, whatsappUrl } from "@/lib/site";
 
 import { Patti } from "./Depth";
 
 const link =
   "inline-flex min-h-11 items-center text-cream underline-offset-4 transition-colors duration-(--duration-fast) ease-standard hover:text-gold hover:underline";
+
+const POLICIES = [
+  ["/privacy", "Privacy Policy"],
+  ["/terms", "Terms & Conditions"],
+  ["/refunds", "Refund & Cancellation Policy"],
+  ["/cookies", "Cookie Policy"],
+];
 
 // Only owner-confirmed facts (brain/15). Opening hours are not confirmed, so they are not shown.
 export function Footer() {
@@ -56,6 +64,17 @@ export function Footer() {
             <li className="text-muted-foreground">Facebook: {CONTACT.facebookHandle}</li>
           </ul>
         </div>
+        <nav aria-label="Policies" className="border-t border-border pt-4 md:col-span-3">
+          <ul className="flex flex-wrap gap-x-6 text-sm">
+            {POLICIES.map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className={link}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );

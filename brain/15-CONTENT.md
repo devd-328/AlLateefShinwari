@@ -140,3 +140,14 @@ Built only from items on the owner's menu, no new claims. Owner to approve or re
 | delivered | Enjoy your meal. Thank you for ordering. (kunafa) |
 | cancelled | We hope to cook for you soon. (kunafa) |
 | no orders yet (/orders) | Hot from our kitchen to your door. (karahi) |
+
+## Policy pages [ASSUMED] (session 026, needs owner approval)
+Text lives in `app/(site)/(legal)/`. What is collected and stored matches the code. Rules, guesses unless tagged:
+- [CONFIRMED] owner 2026-12-17: refunds for online payments only, when the order is cancelled within 10 minutes or has not arrived after 3 hours.
+- Full refund of an online payment if the restaurant cancels.
+- Missing, wrong or unfit dish: replaced, not refunded. Customer must contact on arrival with a photo.
+- No refund for a wrong address or number, or nobody there to take the food.
+- Refunds sent by hand to the account the customer paid from; no number of days promised.
+- Delivery charges, if any, are told before the order is sent.
+- Customers can ask to see, correct or delete their details.
+- Laws of Pakistan apply.

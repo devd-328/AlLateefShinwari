@@ -37,4 +37,5 @@ Status: PLANNED / IN_PROGRESS / DONE / BLOCKED
 | F24 | Customer order tracking page `/order/<secret>` (step, items, total, auto reload) | Site | DONE (local test) | [CONFIRMED] | Session 016 (D046). Link in the WhatsApp message and on "Order sent" |
 | F26 | Menu search on every page (navbar, hero, menu heading) | Site | DONE | [CONFIRMED] | Session 019 (D055) |
 | F27 | Online payment with receipt: checkout choice, private receipt upload, admin "Check payment" step, customer "Verifying payment" step | Site + Admin | DONE (local test) | [CONFIRMED] | Session 021 (D060). Pays to JazzCash 0303 2866112; account title [TBD] (K049) |
+| F28 | Policy pages (privacy, terms, refunds, cookies), linked from the footer and checkout | Site | DONE (text [ASSUMED]) | [CONFIRMED] | Session 026. Owner must approve the rules (K059) |
 | F17 | Project scaffold (Next.js, tokens, route groups, lint, format, smoke tests) | Infra | DONE | [CONFIRMED] | Session 003 |

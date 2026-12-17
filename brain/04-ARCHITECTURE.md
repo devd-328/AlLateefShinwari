@@ -52,6 +52,7 @@ Route groups [CONFIRMED]: `(site)` and `(admin)` share the single root layout, s
 ## Planned additions [ASSUMED]
 ```
 /app/(site)             menu/, gallery/, reservations/, contact/
+/app/(site)/(legal)     privacy/, terms/, refunds/, cookies/ (shared layout with contact details and the "Last updated" date)
 /app/(admin)/admin      login/, dashboard/, menu/, specials/, content/, gallery/, reservations/
 /components/site        public UI sections
 /components/admin       admin UI

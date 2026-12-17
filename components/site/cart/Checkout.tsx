@@ -313,6 +313,22 @@ export function Checkout() {
           <p className="text-sm text-muted-foreground">
             Your order opens in WhatsApp, addressed to the restaurant. Tap Send there to place it.
           </p>
+          {/* New tab, so the details typed above are not lost. */}
+          <p className="text-sm text-muted-foreground">
+            By ordering you agree to our{" "}
+            <a href="/terms" target="_blank" className="text-gold underline">
+              Terms
+            </a>{" "}
+            and{" "}
+            <a href="/refunds" target="_blank" className="text-gold underline">
+              Refund Policy
+            </a>
+            . Our{" "}
+            <a href="/privacy" target="_blank" className="text-gold underline">
+              Privacy Policy
+            </a>{" "}
+            explains how we use your details.
+          </p>
         </div>
       </div>
 

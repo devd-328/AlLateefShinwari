@@ -7,12 +7,26 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-17 | claude-session-026b
+- **What changed:** Refund page rewritten to the owner's rules: online payments only, cancelled within 10 minutes or not arrived after 3 hours.
+- **Files touched:** `app/(site)/(legal)/refunds/page.tsx`; brain `11`, `13`, `15`.
+- **Why:** Owner instruction.
+- **Verified:** typecheck, lint, formatting, Playwright 24/24.
+- **Unfinished:** None. Owner confirmed 3 hours and approved going live 2026-12-17.
+
+## 2026-12-17 | claude-session-026
+- **What changed:** Four policy pages: `/privacy`, `/terms`, `/refunds`, `/cookies`. Linked in the footer of every page. Checkout has one line linking to the terms, refund and privacy pages (opens a new tab so typed details are kept).
+- **Files touched:** new `app/(site)/(legal)/` (layout and four pages); `components/site/Footer.tsx`, `components/site/cart/Checkout.tsx`, `tests/smoke.spec.ts`; brain `04`, `06`, `11`, `12`, `13`, `15`.
+- **Why:** Owner request.
+- **Verified:** typecheck, lint, Playwright 24/24; no sideways scroll at 1366, 390 and 320px; home, checkout and policy pages set no cookies and load nothing from other sites.
+- **Unfinished:** The refund rules and other promises are [ASSUMED] (15); see 026b for the owner's changes and approval (K059). `.next` holds a test build (K021).
+
 ## 2026-12-17 | claude-session-025h
 - **What changed:** Disposable Glass has a photo, so every dish now has one: the owner's picture of the cup, background removed, placed on the same wooden table as the other drinks. `update-photos.sql` now also fills dishes that have no photo.
 - **Files touched:** new `menu/disposable-glass-source.png`, `public/images/menu/dishes/disposable-glass.webp`; `lib/menu-static.ts`, `scripts/menu-seed-sql.mjs`, `supabase/seed.sql`, `supabase/update-photos.sql`, `tests/smoke.spec.ts`, `menu/photo-prompts.md`; brain `06`, `11`, `12`, `13`, `14`.
 - **Why:** Owner request.
 - **Verified:** typecheck, lint, Playwright 23/23 (the test now checks that every dish has a photo file); card viewed at 1366px and 390px. Live database read: only this dish differs.
-- **Unfinished:** The owner still has to set the photo in the live database. Source and license of the cup picture [TBD].
+- **Unfinished:** None for this photo: the owner set it in the live database and it shows on the live site (checked 2026-12-17). Source and license of the cup picture [TBD].
 
 ## 2026-12-17 | claude-session-025g
 - **What changed:** The category buttons and the category list in search show the category's first dish photo, the same as the category band, instead of the small pictures cut from the printed menu (now only a fallback).
