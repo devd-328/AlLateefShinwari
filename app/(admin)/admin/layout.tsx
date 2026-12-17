@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 // Login is checked on every page and action by requireStaff() (lib/supabase/admin.ts).
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-dvh bg-bg text-cream">
+    <div className="min-h-dvh bg-bg text-cream lg:flex">
       <AdminNav />
-      <main id="main" className="mx-auto max-w-(--content-max) px-4 py-6 md:px-8">
+      <main id="main" className="mx-auto w-full max-w-(--content-max) min-w-0 px-4 py-6 md:px-8">
         {children}
       </main>
     </div>

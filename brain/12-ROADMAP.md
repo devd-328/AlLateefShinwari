@@ -32,7 +32,7 @@ status: DRAFT
 | 7 | ~~Create the Supabase project and run the setup~~ DONE 2026-12-17 (owner). **Next:** owner signs in at `/admin`, handles the test order, tries a menu edit with a photo and the report (K036); turn off public sign-ups | Owner |
 | 8 | Remaining site sections and admin screens | above |
 | 9 | Performance and device testing per 16 | build |
-| 10 | Deploy to Vercel | accounts [TBD] |
+| 10 | ~~Deploy to Vercel~~ DONE 2026-12-17: https://allateefshinwari.vercel.app | |
 
 ## Vercel deploy checklist (session 012)
 1. ~~Create a git repo~~ DONE 2026-11-29 (`main`, first commit f21ccfa). Pushed to https://github.com/devd-328/AlLateefShinwari (`main`). `.env*` files are ignored; none exist.

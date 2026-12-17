@@ -7,12 +7,19 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-17 | claude-session-023
+- **What changed:** Admin navigation moved from the top to a left sidebar on laptops; phones and tablets keep the top bar (D061).
+- **Files touched:** `components/admin/AdminNav.tsx`, `app/(admin)/admin/layout.tsx`; brain `10`, `11`.
+- **Why:** Owner request.
+- **Verified:** typecheck, lint, Playwright. Orders and Menu screens with made-up data on a temporary page (removed) at 375, 768, 1024, 1280 and 1900px: no sideways scroll, sidebar stays while scrolling; all three links open and highlight.
+- **Unfinished:** Not seen with the owner's real login.
+
 ## 2026-12-17 | claude-session-022
 - **What changed:** The hosted Supabase project is live: both migrations, the menu (14 categories, 71 dishes, 89 prices) and the owner's admin login. `.env.local` now points at it instead of the local database.
 - **Files touched:** brain `11` to `13`. A one-time `supabase/setup-once.sql` (both migrations + seed + admin row in one transaction) was made, run by the owner, then deleted; `supabase/README.md` still lists the same steps file by file.
 - **Why:** Owner connected Supabase.
 - **Verified:** On the hosted project: menu counts, visitors cannot read orders, order items, admins or the report, cannot edit the menu or open a receipt; one online test order (#1001, "TEST ORDER please cancel") reached "Verifying payment"; every admin page sends a visitor to the login.
-- **Unfinished:** Admin screens need the owner's own login. Vercel environment variables not set yet.
+- **Unfinished:** Admin screens need the owner's own login. Live at https://allateefshinwari.vercel.app with the database connected; menu, online payment option and admin login checked there (no order placed on the live site).
 
 ## 2026-12-16 | claude-session-021b
 - **What changed:** Online payments go to the restaurant's number 0303 2866112 as JazzCash (default in `lib/site.ts`); account title is optional.
