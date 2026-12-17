@@ -3,7 +3,7 @@ import { OrderBoard, type Order } from "@/components/admin/OrderBoard";
 import { Loading, NotConnected } from "@/components/admin/ui";
 import { requireStaff } from "@/lib/supabase/admin";
 
-const OPEN = ["new", "cooking", "on_the_way"];
+const OPEN = ["verifying", "new", "cooking", "on_the_way"];
 
 export default function OrdersPage({ searchParams }: PageProps<"/admin">) {
   return (

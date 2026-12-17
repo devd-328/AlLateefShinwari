@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ArrowLeft, Bike, CheckCircle2, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Bike, Camera, CheckCircle2, ShoppingBag } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import {
   PK_MOBILE,
@@ -15,12 +15,27 @@ import {
   type Customer,
 } from "@/lib/cart";
 import { formatPkr } from "@/lib/menu-types";
-import { whatsappUrl } from "@/lib/site";
+import { shrinkPhoto } from "@/lib/shrink-photo";
+import { PAYMENT_ACCOUNTS, whatsappUrl } from "@/lib/site";
+import { createClient } from "@/lib/supabase/client";
 import { placeOrder } from "@/app/(site)/checkout/actions";
 import { saveMyOrder } from "@/lib/my-orders";
 import { AddToCart } from "./AddToCart";
 
 type Errors = Partial<Record<keyof Customer, string>>;
+
+// Receipts need the database, so without it only cash is offered.
+const ONLINE = PAYMENT_ACCOUNTS.length > 0 && !!process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+/** Puts the receipt in the private bucket and returns its file name. */
+async function uploadReceipt(receipt: Blob) {
+  const path = crypto.randomUUID();
+  const { error } = await createClient()
+    .storage.from("receipts")
+    .upload(path, receipt, { contentType: receipt.type });
+  if (error) throw error;
+  return path;
+}
 
 const primary =
   "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-red px-4 text-base font-semibold text-on-red transition-colors duration-(--duration-fast) ease-standard hover:bg-red-hover";
@@ -55,6 +70,24 @@ export function Checkout() {
   const [sentUrl, setSentUrl] = useState("");
   const [trackUrl, setTrackUrl] = useState("");
   const [sending, setSending] = useState(false);
+  const [online, setOnline] = useState(false);
+  const [receipt, setReceipt] = useState<{ name: string; blob: Blob } | null>(null);
+  const [receiptError, setReceiptError] = useState("");
+
+  async function chooseReceipt(e: React.ChangeEvent<HTMLInputElement>) {
+    const input = e.target;
+    const file = input.files?.[0];
+    if (!file) return;
+    setReceiptError("");
+    try {
+      // Bigger than dish photos so the small print on the receipt stays readable.
+      setReceipt({ name: file.name, blob: await shrinkPhoto(file, 1600) });
+    } catch {
+      setReceipt(null);
+      setReceiptError("This file could not be read. Please add a screenshot or photo.");
+    }
+    input.value = "";
+  }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -70,7 +103,9 @@ export function Checkout() {
     };
     const errs = validate(c);
     setErrors(errs);
-    const first = Object.keys(errs)[0];
+    const noReceipt = online && !receipt;
+    if (noReceipt) setReceiptError("Please add a screenshot or photo of your payment receipt.");
+    const first = Object.keys(errs)[0] ?? (noReceipt && "receipt");
     if (first) {
       e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
@@ -78,12 +113,22 @@ export function Checkout() {
     // Open the tab now, inside the tap, or the browser blocks it once we wait for the save.
     const popup = window.open("", "_blank");
     setSending(true);
-    const order = await placeOrder(lines, { ...c, notes: orderNotes(lines, c.notes) }).catch(
-      () => null,
-    );
+    const save = async () =>
+      placeOrder(
+        lines,
+        { ...c, notes: orderNotes(lines, c.notes) },
+        online ? await uploadReceipt(receipt!.blob) : undefined,
+      );
+    const order = await save().catch(() => null);
     if (order) saveMyOrder(order.token);
     const track = order ? `${location.origin}/order/${order.token}` : "";
-    const url = whatsappUrl(orderMessage(lines, c, order?.id, track));
+    // The customer has already paid, so an order that could not be saved still goes out, with the receipt by hand.
+    const payment = !online
+      ? undefined
+      : order
+        ? "Online, receipt added on the website, please verify"
+        : "Online, receipt will be attached in this chat";
+    const url = whatsappUrl(orderMessage(lines, c, order?.id, track, payment));
     if (popup) {
       popup.opener = null;
       popup.location.href = url;
@@ -105,7 +150,11 @@ export function Checkout() {
         <p className="text-lg font-semibold">Your order is ready in WhatsApp.</p>
         <p className="text-muted-foreground">
           Tap <strong className="text-cream">Send</strong> in WhatsApp so the restaurant gets it.
-          Pay cash when your food arrives.
+          {!online
+            ? "Pay cash when your food arrives."
+            : trackUrl
+              ? "We will check your payment, then start cooking."
+              : "Your receipt could not be saved here, so please attach it in the same WhatsApp chat."}
         </p>
         <a href={sentUrl} target="_blank" rel="noopener noreferrer" className={primary}>
           WhatsApp did not open? Tap here
@@ -196,13 +245,74 @@ export function Checkout() {
           )}
         </Field>
 
-        <div className="flex flex-col gap-1 border-t border-border pt-5">
-          <h2 className="font-body text-sm font-semibold text-cream">Payment</h2>
-          <p className="rounded-md border border-gold bg-surface-raised p-3 text-sm">
-            <span className="font-semibold text-cream">Cash on delivery.</span>{" "}
-            <span className="text-muted-foreground">
-              Your order opens in WhatsApp, addressed to the restaurant. Tap Send there to place it.
-            </span>
+        <div className="flex flex-col gap-2 border-t border-border pt-5">
+          {ONLINE ? (
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-2 text-sm font-semibold text-cream">Payment</legend>
+              {["Cash on delivery", "Online payment"].map((label, i) => (
+                <label
+                  key={label}
+                  className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-border px-3 has-[:checked]:border-red has-[:checked]:bg-surface-raised"
+                >
+                  <input
+                    type="radio"
+                    name="payment"
+                    checked={online === (i === 1)}
+                    onChange={() => setOnline(i === 1)}
+                    className="size-5 accent-red"
+                  />
+                  {label}
+                </label>
+              ))}
+            </fieldset>
+          ) : (
+            <>
+              <h2 className="font-body text-sm font-semibold text-cream">Payment</h2>
+              <p className="text-sm font-semibold text-cream">Cash on delivery</p>
+            </>
+          )}
+          {online && (
+            <div className="flex flex-col gap-3 rounded-md border border-gold bg-surface-raised p-3">
+              <p>
+                Send <strong className="text-gold">{formatPkr(total)}</strong> to{" "}
+                {PAYMENT_ACCOUNTS.length > 1 ? "one of these accounts" : "this account"}, then add
+                your receipt.
+              </p>
+              <ul className="flex flex-col gap-2">
+                {PAYMENT_ACCOUNTS.map((a) => (
+                  <li key={a.number} className="flex flex-col">
+                    <span className="text-sm text-muted-foreground">
+                      {[a.bank, a.title].filter(Boolean).join(", ")}
+                    </span>
+                    <span className="text-lg font-bold break-all select-all">{a.number}</span>
+                  </li>
+                ))}
+              </ul>
+              <label className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 text-center font-semibold has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+                <Camera aria-hidden className="size-5 shrink-0" />
+                {receipt ? "Change receipt" : "Add payment receipt"}
+                <input
+                  type="file"
+                  name="receipt"
+                  accept="image/*"
+                  onChange={chooseReceipt}
+                  aria-invalid={!!receiptError}
+                  aria-describedby="co-receipt-msg"
+                  className="sr-only"
+                />
+              </label>
+              <p
+                id="co-receipt-msg"
+                role="status"
+                className={`text-sm break-words ${receiptError ? "text-danger" : "text-muted-foreground"}`}
+              >
+                {receiptError ||
+                  (receipt ? `Receipt added: ${receipt.name}` : "A screenshot or photo is fine.")}
+              </p>
+            </div>
+          )}
+          <p className="text-sm text-muted-foreground">
+            Your order opens in WhatsApp, addressed to the restaurant. Tap Send there to place it.
           </p>
         </div>
       </div>

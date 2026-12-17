@@ -1,7 +1,7 @@
 ---
 file: 15-CONTENT.md
-last_updated: 2026-12-15
-updated_by: claude-session-019
+last_updated: 2026-12-16
+updated_by: claude-session-021
 status: DRAFT
 ---
 
@@ -115,6 +115,7 @@ Built only from items on the owner's menu, no new claims. Owner to approve or re
 | Suggestions heading | Complete your meal |
 | Checkout page | Heading "Checkout"; banner "This is a Delivery order. Just one last step: enter your details."; fields Full name, Mobile number, Alternate mobile number (optional), Delivery address, Nearest landmark (optional), Delivery instructions (optional); Payment "Cash on delivery"; summary "Your order", empty state "No items added yet"; "Continue adding items" |
 | WhatsApp order message | `*New order: Al Lateef Shinwari website*`, one line per item (`2 x Name (Half) = Rs 2,400`), `*Total: Rs ...*`, `Payment: Cash on delivery`, Name, Phone, Alternate phone, Address, Landmark, Instructions; optional lines only when filled (`lib/cart.ts`) |
+| Online payment (session 021) | Choices "Cash on delivery", "Online payment"; "Send Rs ... to this account, then add your receipt."; "Add payment receipt"; sent screen "We will check your payment, then start cooking."; tracking step "Verifying payment", caption "We have your receipt and are checking your payment."; WhatsApp "Payment: Online, receipt added on the website, please verify" |
 | After sending | Your order is ready in WhatsApp. Tap Send in WhatsApp so the restaurant gets it. Pay cash when your food arrives. |
 | Journey heading (phones, reduced motion) | Signature Dishes |
 

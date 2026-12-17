@@ -10,6 +10,7 @@ import {
   type DishInput,
 } from "@/app/(admin)/admin/actions";
 import { formatPkr } from "@/lib/menu-types";
+import { shrinkPhoto } from "@/lib/shrink-photo";
 import { createClient } from "@/lib/supabase/client";
 import { card, dangerBtn, field, goldBtn, plainBtn, primaryBtn } from "./ui";
 
@@ -175,19 +176,6 @@ function Thumb({ src, size = 64 }: { src: string | null; size?: number }) {
   );
 }
 
-/** Phone photos are 3 to 10 MB; shrink to 1200 px WebP (about 150 KB) before uploading. */
-async function shrink(file: File): Promise<Blob> {
-  const bmp = await createImageBitmap(file);
-  const scale = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bmp.width * scale);
-  canvas.height = Math.round(bmp.height * scale);
-  canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob failed"))), "image/webp", 0.85),
-  );
-}
-
 type Size = { label: string; price: string };
 
 function DishForm({
@@ -222,7 +210,7 @@ function DishForm({
       const path = `menu/${crypto.randomUUID()}.webp`;
       const { error } = await supabase.storage
         .from("images")
-        .upload(path, await shrink(file), { contentType: "image/webp" });
+        .upload(path, await shrinkPhoto(file), { contentType: "image/webp" });
       if (error) throw error;
       setPhoto(supabase.storage.from("images").getPublicUrl(path).data.publicUrl);
     } catch {

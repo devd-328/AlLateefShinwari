@@ -1,4 +1,4 @@
-import { Bike, CheckCircle2, ChefHat, ClipboardCheck, XCircle } from "lucide-react";
+import { Bike, CheckCircle2, ChefHat, ClipboardCheck, Clock, XCircle } from "lucide-react";
 import { formatPkr } from "@/lib/menu-types";
 import type { OrderStatus } from "@/lib/orders";
 import type { Tracked } from "@/app/(site)/order/actions";
@@ -9,12 +9,15 @@ const STEPS = [
   { status: "on_the_way", label: "On the way", Icon: Bike },
   { status: "delivered", label: "Delivered", Icon: CheckCircle2 },
 ] as const;
+// Online payments only, and only until the restaurant confirms the money arrived.
+const VERIFYING = { status: "verifying", label: "Verifying payment", Icon: Clock } as const;
 
 export const isFinished = (s: OrderStatus) => s === "delivered" || s === "cancelled";
 
 /** Customer view of one order: progress steps, items, total. Used by /order/<token> and /orders. */
 export function OrderSteps({ order: o }: { order: Tracked }) {
-  const at = STEPS.findIndex((s) => s.status === o.status);
+  const steps = o.status === "verifying" ? [VERIFYING, ...STEPS] : STEPS;
+  const at = steps.findIndex((s) => s.status === o.status);
   return (
     <>
       {o.status === "cancelled" ? (
@@ -24,7 +27,7 @@ export function OrderSteps({ order: o }: { order: Tracked }) {
         </p>
       ) : (
         <ol aria-label={`Order #${o.id} progress`} className="flex flex-col gap-3">
-          {STEPS.map(({ status, label, Icon }, i) => (
+          {steps.map(({ status, label, Icon }, i) => (
             <li
               key={status}
               aria-current={i === at ? "step" : undefined}
@@ -49,7 +52,7 @@ export function OrderSteps({ order: o }: { order: Tracked }) {
           </li>
         ))}
         <li className="flex justify-between pt-2 text-lg font-bold">
-          <span>Total (cash)</span>
+          <span>Total ({o.online ? "online" : "cash"})</span>
           <span className="text-gold">{formatPkr(o.total_pkr)}</span>
         </li>
       </ul>

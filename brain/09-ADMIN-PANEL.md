@@ -1,7 +1,7 @@
 ---
 file: 09-ADMIN-PANEL.md
-last_updated: 2026-11-19
-updated_by: claude-session-001
+last_updated: 2026-12-16
+updated_by: claude-session-021
 status: DRAFT
 ---
 
@@ -25,6 +25,11 @@ Actual roles and people [TBD].
 | Gallery | Upload, caption, reorder, hide | [CONFIRMED] |
 | Reservations | List, confirm, cancel | [CONFIRMED] |
 | Users | Manage admins | [ASSUMED] |
+
+### Orders: online payment check (session 021, D060) [CONFIRMED]
+- Online orders arrive as "Check payment" with the receipt picture and the amount. "Payment received" moves the order to New, then the normal steps. "Cancel order" if the money did not arrive.
+- "Undo cancel" on an online order goes back to "Check payment", never straight to New.
+- Receipts open through `/admin/receipt/<file>` (staff only, link expires in a minute).
 
 ## Forms and validation [ASSUMED]
 All validated with Zod on client and server.

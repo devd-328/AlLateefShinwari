@@ -14,6 +14,16 @@ export const CONTACT = {
   facebookHandle: "ALLateefShinwari", // full page URL is [TBD], so it is not linked
 } as const;
 
+/** Where customers send online payments: "JazzCash|Account title|0300 1234567", more accounts after ";" (.env.example).
+ *  Title may be blank. Not set = the owner's JazzCash; set but empty = cash on delivery only. */
+export const PAYMENT_ACCOUNTS = (
+  process.env.NEXT_PUBLIC_PAYMENT_ACCOUNTS ?? `JazzCash||${CONTACT.phoneLocal}`
+)
+  .split(";")
+  .map((a) => a.split("|").map((s) => s.trim()))
+  .filter((a) => a.length === 3 && a[0] && a[2])
+  .map(([bank, title, number]) => ({ bank, title, number }));
+
 /** WhatsApp chat with the restaurant, optionally prefilled. Orders go through the cart (lib/cart.ts). */
 export const whatsappUrl = (text?: string) =>
   `https://wa.me/${SITE.whatsappE164}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

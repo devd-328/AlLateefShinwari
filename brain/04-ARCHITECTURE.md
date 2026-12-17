@@ -1,7 +1,7 @@
 ---
 file: 04-ARCHITECTURE.md
-last_updated: 2026-12-15
-updated_by: claude-session-019
+last_updated: 2026-12-16
+updated_by: claude-session-021
 status: DRAFT
 ---
 
@@ -109,3 +109,4 @@ proxy or middleware     Supabase session refresh + /admin guard (F07). Check Nex
 | NEXT_PUBLIC_SUPABASE_ANON_KEY | client + server |
 | SUPABASE_SERVICE_ROLE_KEY | server only |
 | NEXT_PUBLIC_SITE_URL | client + server |
+| NEXT_PUBLIC_PAYMENT_ACCOUNTS | client + server, optional. `Bank or wallet\|Account title\|Number`, more after `;`. Public on purpose (shown at checkout). Not set = JazzCash on the restaurant number (`lib/site.ts`); empty = cash only (D060) |

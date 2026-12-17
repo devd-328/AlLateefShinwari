@@ -120,6 +120,7 @@ export function orderMessage(
   c: Customer,
   orderNo?: number | null,
   trackUrl?: string,
+  payment = "Cash on delivery",
 ) {
   return [
     `*New order${orderNo ? ` #${orderNo}` : ""}: ${SITE.displayName} website*`,
@@ -130,7 +131,7 @@ export function orderMessage(
     ]),
     "",
     `*Total: ${formatPkr(cartTotal(lines))}*`,
-    "Payment: Cash on delivery",
+    `Payment: ${payment}`,
     "",
     `Name: ${c.name}`,
     `Phone: ${c.phone}`,

@@ -7,6 +7,10 @@ import { Ornament } from "../Depth";
 // Side photo per status, reusing the Journey photos. Copy is [ASSUMED] (brain/15).
 const SCENE: Record<OrderStatus | "none", { photo: string; line: string }> = {
   none: { photo: "/images/journey-karahi.jpg", line: "Hot from our kitchen to your door." },
+  verifying: {
+    photo: "/images/journey-naan.jpg",
+    line: "We have your receipt and are checking your payment.",
+  },
   new: {
     photo: "/images/journey-naan.jpg",
     line: "We have your order. The kitchen is getting ready.",

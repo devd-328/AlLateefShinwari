@@ -26,6 +26,7 @@ export default defineConfig({
       env: {
         NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${MOCK_PORT}`,
         NEXT_PUBLIC_SUPABASE_ANON_KEY: "test-anon-key",
+        NEXT_PUBLIC_PAYMENT_ACCOUNTS: "Test Wallet|Test Title|0300 0000000",
       },
     },
   ],

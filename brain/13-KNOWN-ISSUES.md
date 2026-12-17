@@ -1,7 +1,7 @@
 ---
 file: 13-KNOWN-ISSUES.md
-last_updated: 2026-12-16
-updated_by: claude-session-019
+last_updated: 2026-12-17
+updated_by: claude-session-022
 status: DRAFT
 ---
 
@@ -15,7 +15,7 @@ status: DRAFT
 | K004 | Ambiguity | Karahi and handi have two price columns; assumed half and full, unconfirmed. Schema handles it with free-text variant labels (05), so the answer no longer blocks the database. | OPEN |
 | K005 | Limitation | GLB compression toolchain is not yet an approved dependency. Fonts are installed but the design system is still [ASSUMED]. | OPEN |
 | K006 | Security | `npm audit`: 4 moderate vulns via shadcn CLI -> ts-morph -> minimatch. CLI tooling only, not shipped to the browser. `npm audit fix --force` would change shadcn major; not applied. | OPEN |
-| K007 | Limitation | `/admin` has no auth guard yet (F07). Do not put real data behind it. | OPEN |
+| K007 | Limitation | `/admin` had no auth guard (F07). | RESOLVED (session 015: `requireStaff`, D045) |
 | K008 | Ambiguity | `<html lang="en">` until site language is decided. | OPEN |
 | K009 | Tech debt | `LayoutProps` type is generated; run `npm run typecheck` (does `next typegen`) not bare `tsc`. | OPEN |
 | K010 | Performance | On throttled mobile (slow 4G + 4x CPU) the 3D karahi appears after about 15.5 s (260 KB gzip of three/R3F/drei plus a 220 KB GLB). Text and buttons paint by 2 s and the loader shows meanwhile. Options: smaller drei imports, Draco/Meshopt GLB, or showing the poster under the loader. | RESOLVED (session 010: 3D removed, D033) |
@@ -26,7 +26,7 @@ status: DRAFT
 | K015 | Tech debt | R3F 9.8.2 triggers a three.js console warning "THREE.Clock: This module has been deprecated" from inside the library. Harmless. | RESOLVED (session 010: R3F removed) |
 | K016 | Ambiguity | WhatsApp prefilled message wording is [ASSUMED] (15-CONTENT). | OPEN |
 | K017 | Performance | Emulated mobile (slow 4G + 4x CPU) LCP is 3.3 to 4.1 s, over the 2.5 s budget. The LCP is the hero h1; first paint waits on a ~2.9 s first layout spent on text shaping (trace in 16). Not JS, not web fonts. Verify on a real phone / Lighthouse before optimizing. | OPEN |
-| K018 | Blocked | The menu reads Supabase, but no database exists (05 awaiting approval, Q1 to Q10). | RESOLVED for display (D028: static owner menu); admin editing still blocked |
+| K018 | Blocked | The menu reads Supabase, but no database exists (05 awaiting approval, Q1 to Q10). | RESOLVED (session 022: hosted database live) |
 | K019 | Placeholder | Journey one-line copy is [TBD] and shows as "[TBD]" on the live site (15-CONTENT). | RESOLVED (session 009: [ASSUMED] copy from menu items, 15-CONTENT) |
 | K020 | Limitation | Menu photos from Supabase Storage are untested: `next.config.ts` allows only `<NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/images/**`, and the test mock has no photos. | OPEN |
 | K021 | Tech debt | `npm run test:e2e` leaves `.next` built against the mock Supabase. Run `npm run build` with real env vars before deploying (Vercel builds fresh, so production is unaffected). | OPEN |
@@ -39,11 +39,11 @@ status: DRAFT
 | K028 | Tech debt | `next start` keeps old optimized images in `.next/cache/images` after a file under `public/` is replaced with the same name. Delete that folder (done once in session 008) or rename files when swapping photos. | OPEN |
 | K029 | Limitation | Menu items now have Pexels stock photos (D044), which are look-alikes, not the restaurant's own dishes. Only the disposable glass has none. Items still have no descriptions. | OPEN |
 | K030 | Limitation | Mobile app references from Mobbin could not be used: the Mobbin connector needs a paid plan. Cart UI follows common food delivery patterns instead. | OPEN |
-| K031 | Limitation | (Resolved by session 015 once Supabase is connected, D045.) Orders are not stored. The customer must tap Send in WhatsApp; if they do not, the restaurant never sees the order. Fix: orders table + admin list once 05 is approved (F22). | OPEN |
+| K031 | Limitation | (Resolved by session 015 once Supabase is connected, D045.) Orders are not stored. The customer must tap Send in WhatsApp; if they do not, the restaurant never sees the order. Fix: orders table + admin list once 05 is approved (F22). | RESOLVED (session 022: orders are stored) |
 | K032 | Ambiguity | Delivery charges and minimum order are unknown; the cart says "Delivery charges, if any, are confirmed by the restaurant". | OPEN |
 | K033 | Tech debt | The checkout test lets the popup load wa.me (fake test data only, no message is sent). | OPEN |
 | K034 | Tech debt | Six installed packages are not imported anywhere: framer-motion, @tanstack/react-table, react-hook-form, @hookform/resolvers, zod, and lenis (since D049). They do not reach the browser bundle; removal needs owner approval (rule 9). | OPEN |
-| K036 | Untested | Tested end to end on a local Supabase (session 015b). Still not run on a hosted Supabase project or on a real phone; a "not an admin" login was not tried | PARTLY RESOLVED |
+| K036 | Untested | Tested end to end on a local Supabase (session 015b). Customer side and access rules pass on the hosted project (session 022). Still open: admin screens there with the owner login, a real phone, and a "not an admin" login | PARTLY RESOLVED |
 | K037 | Limitation | No spam protection or rate limit on `place_order`; anyone can create fake orders. Admins can cancel them | OPEN |
 | K039 | Limitation | Order numbers can skip (e.g. 1001 then 1004): an order rejected by the database (bad phone, item out of stock) still uses up a number | OPEN |
 | K040 | Limitation | Categories can be added but not renamed, reordered or deleted in the admin (SQL editor only). Empty categories are hidden on the website | OPEN |
@@ -53,6 +53,9 @@ status: DRAFT
 | K043 | Performance | Menu card scroll motion (D049) runs on phones too, about 71 scroll-linked photo tweens. D036 had turned scroll effects off on phones after lag reports. Not yet tried on a real low-end phone; fallback is rise and flip only on touch screens | OPEN |
 | K044 | Ambiguity | Hero malai platter photo is stock from an unknown source: license, and whether a credit line is required, are unknown. Also only 580x435 px: the round crop is 434 px, so the hero plate is capped at 434 px wide and looks soft on high-density screens; a larger original would fix both | OPEN |
 | K048 | Limitation | The hero platter photo is only 434px wide and is enlarged to 528px on big laptops, so it is slightly soft. Needs a real photo of 1100px or more | OPEN |
+| K049 | Needs owner | JazzCash number for online payments is 0303 2866112 (owner, 2026-12-16). The account title (the name customers see in JazzCash) is [TBD], so checkout shows the number only | PARTLY RESOLVED |
+| K050 | Limitation | Receipts: anyone can upload pictures to the private `receipts` bucket (no rate limit, like K037), and files are never deleted. Clean up by hand if space runs low | OPEN |
+| K051 | Limitation | A wrong receipt cannot be replaced by the customer: staff call or WhatsApp, then cancel. Refunds are by hand. A screenshot can be faked, so staff must check the money in the account | OPEN |
 | K047 | Needs owner | Dish descriptions are written from what each dish normally is, not from the kitchen. A wrong ingredient could mislead someone with an allergy. Confirm before launch | OPEN |
 | K046 | Limitation | Dish instructions share the order notes field (500 characters). Longer text is cut in the admin; WhatsApp has all of it (`shortcut:` in `lib/cart.ts`) | OPEN |
 | K045 | Limitation | Hero side plates are matched by exact dish name (`TABLE` in HeroStage). Renaming one of the three dishes in the admin removes its plate from the hero until the code is updated | OPEN |

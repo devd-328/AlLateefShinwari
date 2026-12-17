@@ -2,6 +2,11 @@ import { expect, test } from "@playwright/test";
 import { STATIC_MENU } from "../lib/menu-static";
 import { orderNotes } from "../lib/cart";
 import { searchMenu } from "../lib/menu-ui";
+import { PAYMENT_ACCOUNTS } from "../lib/site";
+
+test("online payments go to the restaurant's JazzCash number unless the setting says otherwise", () => {
+  expect(PAYMENT_ACCOUNTS).toEqual([{ bank: "JazzCash", title: "", number: "0303 2866112" }]);
+});
 
 test("dish instructions reach the admin notes and never pass the database limit", () => {
   const line = { id: "1", name: "Karahi", label: "Half", price: 1, qty: 1, note: "Less spicy" };
@@ -276,6 +281,50 @@ test.describe("cart and COD checkout", () => {
     await expect(page.locator('[aria-current="step"]')).toContainText("Cooking");
   });
 
+  test("online payment needs a receipt and then waits for verification", async ({ page }) => {
+    await page.goto("/#menu");
+    await page.locator("#menu").getByRole("button", { name: "View Test Item Two Prices" }).click();
+    const item = page.getByRole("dialog", { name: "Test Item Two Prices" });
+    await item.getByRole("button", { name: "Add to cart" }).click();
+    await page.getByRole("button", { name: /View cart/ }).click();
+    await page.getByRole("link", { name: "Checkout" }).click();
+    const form = page.locator("main");
+    await form.getByLabel("Full name").fill("Test Customer");
+    await form.getByLabel("Mobile number", { exact: true }).fill("0300 1234567");
+    await form.getByLabel("Delivery address").fill("House 1, Street 2, Test Block");
+
+    await expect(form.getByRole("radio", { name: "Cash on delivery" })).toBeChecked();
+    await expect(form.getByText("0300 0000000")).toHaveCount(0);
+    await form.getByRole("radio", { name: "Online payment" }).check();
+    await expect(form.getByText("0300 0000000")).toBeVisible();
+
+    const place = form.getByRole("button", { name: "Place order on WhatsApp" });
+    await place.click();
+    await expect(form.getByText(/Please add a screenshot or photo of your payment/)).toBeVisible();
+    const upload = form.getByLabel("Add payment receipt");
+    await upload.setInputFiles({
+      name: "notes.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("not a picture"),
+    });
+    await expect(form.getByText("This file could not be read.")).toBeVisible();
+    await upload.setInputFiles("public/images/hero-malai-platter-round.webp");
+    await expect(form.getByText("Receipt added: hero-malai-platter-round.webp")).toBeVisible();
+
+    const popup = page.waitForEvent("popup");
+    await place.click();
+    const tab = await popup;
+    await tab.waitForURL(/whatsapp|wa\.me/, { waitUntil: "commit" });
+    const text = new URL(tab.url()).searchParams.get("text")!;
+    expect(text).toContain("New order #1003");
+    expect(text).toContain("Payment: Online, receipt added on the website, please verify");
+
+    await expect(page.getByText(/We will check your payment/)).toBeVisible();
+    await page.getByRole("link", { name: "Track your order" }).click();
+    await expect(page.locator('[aria-current="step"]')).toContainText("Verifying payment");
+    await expect(page.getByText("Total (online)")).toBeVisible();
+  });
+
   test("My orders is linked from the navbar and empty before any order", async ({ page }) => {
     await page.goto("/orders");
     await expect(page.getByText("No orders on this phone yet")).toBeVisible();
@@ -289,6 +338,7 @@ test("tracking link shows the order step and nothing personal; a wrong link find
   await page.goto("/order/00000000-0000-4000-8000-000000000001");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Order #1001");
   await expect(page.locator('[aria-current="step"]')).toContainText("Cooking");
+  await expect(page.getByText("Verifying payment")).toHaveCount(0); // online payments only
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   // A guessed link or a plain order number shows "not found", never an order.
   for (const bad of ["00000000-0000-4000-8000-000000000002", "1001"]) {

@@ -1,5 +1,6 @@
 "use client";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Receipt } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useTransition } from "react";
@@ -18,11 +19,13 @@ export type Order = {
   landmark: string | null;
   notes: string | null;
   total_pkr: number;
+  receipt: string | null; // file in the private bucket; set = paid online
   created_at: string;
   items: { name: string; label: string; qty: number; price_pkr: number }[];
 };
 
 const BADGE: Record<OrderStatus, string> = {
+  verifying: "bg-warning text-cream",
   new: "bg-red text-on-red",
   cooking: "bg-warning text-cream",
   on_the_way: "bg-gold text-on-gold",
@@ -106,9 +109,11 @@ function OrderCard({ order: o }: { order: Order }) {
 
   return (
     <li className={`${card} flex flex-col gap-3`} aria-busy={pending}>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <h2 className="text-xl font-bold">Order #{o.id}</h2>
-        <span className={`rounded-full px-3 py-1 text-sm font-semibold ${BADGE[o.status]}`}>
+        <span
+          className={`rounded-full px-3 py-1 text-sm font-semibold whitespace-nowrap ${BADGE[o.status]}`}
+        >
           {step.label}
         </span>
         <span className="ml-auto text-sm text-muted-foreground">
@@ -127,10 +132,40 @@ function OrderCard({ order: o }: { order: Order }) {
           </li>
         ))}
         <li className="flex justify-between pt-1 text-lg font-bold">
-          <span>Total (cash)</span>
+          <span>Total ({o.receipt ? "online" : "cash"})</span>
           <span className="text-gold">{formatPkr(o.total_pkr)}</span>
         </li>
       </ul>
+
+      {o.receipt && (
+        <a
+          href={`/admin/receipt/${o.receipt}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={o.status === "verifying" ? "flex flex-col gap-2" : plainBtn}
+        >
+          {o.status === "verifying" ? (
+            <>
+              <span className="rounded-md bg-surface-raised p-2">
+                Check that <strong>{formatPkr(o.total_pkr)}</strong> reached your account before you
+                confirm. Tap the receipt to enlarge it.
+              </span>
+              <Image
+                src={`/admin/receipt/${o.receipt}`}
+                alt={`Payment receipt for order #${o.id}`}
+                width={400}
+                height={400}
+                unoptimized // private file: the image optimizer has no admin login
+                className="h-64 w-full rounded-md border border-border object-contain"
+              />
+            </>
+          ) : (
+            <>
+              <Receipt aria-hidden className="size-4" /> View receipt
+            </>
+          )}
+        </a>
+      )}
 
       <div className="flex flex-col gap-1">
         <p className="text-lg font-semibold">{o.customer_name}</p>
@@ -186,7 +221,12 @@ function OrderCard({ order: o }: { order: Order }) {
         </div>
       )}
       {o.status === "cancelled" && (
-        <button type="button" disabled={pending} onClick={() => move("new")} className={plainBtn}>
+        <button
+          type="button"
+          disabled={pending}
+          onClick={() => move(o.receipt ? "verifying" : "new")} // an online payment is checked again
+          className={plainBtn}
+        >
           Undo cancel
         </button>
       )}

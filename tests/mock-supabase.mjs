@@ -98,8 +98,13 @@ const trackedOrder = {
   status: "cooking",
   total_pkr: 2300,
   created_at: "2026-01-01T12:00:00Z",
+  online: false,
   items: [{ name: "Test Item Two Prices", label: "Full", qty: 1 }],
 };
+const ONLINE_TOKEN = "00000000-0000-4000-8000-000000000003";
+const onlineOrder = { ...trackedOrder, id: 1003, status: "verifying", online: true };
+const orders = { [TOKEN]: trackedOrder, [ONLINE_TOKEN]: onlineOrder };
+let receipt = ""; // file name of the last uploaded receipt
 
 createServer((req, res) => {
   if (req.url === "/health") return res.end("ok");
@@ -109,15 +114,35 @@ createServer((req, res) => {
   }
   if (req.url?.startsWith("/rest/v1/rpc/place_order")) {
     res.setHeader("content-type", "application/json");
-    return res.end(JSON.stringify({ id: 1001, token: TOKEN })); // fake order
+    let body = "";
+    req.on("data", (c) => (body += c));
+    return req.on("end", () => {
+      const sent = JSON.parse(body).customer.receipt;
+      if (sent && sent !== receipt) {
+        res.statusCode = 400;
+        return res.end(JSON.stringify({ message: "Receipt not found" }));
+      }
+      const token = sent ? ONLINE_TOKEN : TOKEN;
+      res.end(JSON.stringify({ id: orders[token].id, token })); // fake order
+    });
+  }
+  // The browser uploads receipts straight to storage, so this one needs CORS.
+  if (req.url?.startsWith("/storage/v1/object/receipts/")) {
+    res.setHeader("access-control-allow-origin", "*");
+    res.setHeader("access-control-allow-headers", "*, authorization");
+    if (req.method === "OPTIONS") return res.end();
+    receipt = req.url.split("/").pop();
+    req.resume();
+    res.setHeader("content-type", "application/json");
+    return req.on("end", () => res.end(JSON.stringify({ Key: `receipts/${receipt}`, Id: "r1" })));
   }
   if (req.url?.startsWith("/rest/v1/rpc/order_status")) {
     res.setHeader("content-type", "application/json");
     let body = "";
     req.on("data", (c) => (body += c));
     return req.on("end", () => {
-      const found = JSON.parse(body || "{}").token === TOKEN;
-      res.end(found ? JSON.stringify(trackedOrder) : "null");
+      const found = orders[JSON.parse(body || "{}").token];
+      res.end(found ? JSON.stringify(found) : "null");
     });
   }
   res.statusCode = 404;

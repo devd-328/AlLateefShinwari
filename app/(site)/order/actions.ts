@@ -6,6 +6,7 @@ export type Tracked = {
   id: number;
   status: OrderStatus;
   total_pkr: number;
+  online: boolean;
   created_at: string;
   items: { name: string; label: string; qty: number }[];
   token: string;

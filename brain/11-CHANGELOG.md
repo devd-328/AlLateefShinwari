@@ -1,11 +1,32 @@
 ---
 file: 11-CHANGELOG.md
-last_updated: 2026-12-16
-updated_by: claude-session-019
+last_updated: 2026-12-17
+updated_by: claude-session-022
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-17 | claude-session-022
+- **What changed:** The hosted Supabase project is live: both migrations, the menu (14 categories, 71 dishes, 89 prices) and the owner's admin login. `.env.local` now points at it instead of the local database.
+- **Files touched:** brain `11` to `13`. A one-time `supabase/setup-once.sql` (both migrations + seed + admin row in one transaction) was made, run by the owner, then deleted; `supabase/README.md` still lists the same steps file by file.
+- **Why:** Owner connected Supabase.
+- **Verified:** On the hosted project: menu counts, visitors cannot read orders, order items, admins or the report, cannot edit the menu or open a receipt; one online test order (#1001, "TEST ORDER please cancel") reached "Verifying payment"; every admin page sends a visitor to the login.
+- **Unfinished:** Admin screens need the owner's own login. Vercel environment variables not set yet.
+
+## 2026-12-16 | claude-session-021b
+- **What changed:** Online payments go to the restaurant's number 0303 2866112 as JazzCash (default in `lib/site.ts`); account title is optional.
+- **Files touched:** `lib/site.ts`, `components/site/cart/Checkout.tsx`, `.env.example`, `supabase/README.md`, `tests/smoke.spec.ts`; brain `04`, `06`, `11` to `13`.
+- **Why:** Owner instruction.
+- **Verified:** typecheck, lint, Playwright.
+- **Unfinished:** Account title [TBD] (K049).
+
+## 2026-12-16 | claude-session-021
+- **What changed:** Online payment with a receipt that staff verify (D060). Checkout offers cash or online; the customer sees "Verifying payment" until staff tap "Payment received".
+- **Files touched:** new `supabase/migrations/20261216000000_online_payment.sql`, `app/(admin)/admin/receipt/[file]/route.ts`, `lib/shrink-photo.ts` (moved out of MenuEditor); `app/(admin)/admin/page.tsx`, `app/(site)/checkout/actions.ts`, `app/(site)/order/actions.ts`, `components/admin/{MenuEditor,OrderBoard}.tsx`, `components/site/cart/Checkout.tsx`, `components/site/order/{OrderAside,OrderSteps}.tsx`, `lib/{cart,orders,site}.ts`, `.env.example`, `playwright.config.ts`, `tests/`, `supabase/README.md`; brain `04` to `06`, `09` to `13`, `15`.
+- **Why:** Owner request, plan approved.
+- **Verified:** typecheck, lint, Playwright 20/20. Full flow on the local Supabase: pay, verify, cancel, undo, report. Visitors cannot open, list or replace receipts; a reused or made-up receipt is refused.
+- **Unfinished:** Account details [TBD] (K049). Not run on a hosted project or a real phone. Dish photo upload in the admin was not retried after its shrink helper moved.
 
 ## 2026-12-16 | claude-session-020
 - **What changed:** Wider layout on big laptop screens, content limit 1920px (D059).

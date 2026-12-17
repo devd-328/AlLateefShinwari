@@ -1,7 +1,7 @@
 ---
 file: 12-ROADMAP.md
-last_updated: 2026-12-15
-updated_by: claude-session-019
+last_updated: 2026-12-17
+updated_by: claude-session-022
 status: DRAFT
 ---
 
@@ -17,6 +17,7 @@ status: DRAFT
 | 0e | **Next:** owner review of the new home page (D054 to D058) on a real phone | Owner |
 | 0e2 | Owner to name the real best sellers for Popular Items (`PICKS` in `components/site/menu/Popular.tsx`), or let it read the monthly report once real orders exist | Owner |
 | 0e3 | Owner to check the 71 dish descriptions (brain/15), above all ingredients such as egg, cheese and mayo | Owner |
+| 0e4 | Owner to give the JazzCash account title (K049) | Owner |
 | 0f | Real dish photos. Several dishes share one stock photo (three karahis look identical next to each other), which is now the weakest part of the page (K029) | Owner photos |
 | 0g | Deals or offers section, like the reference sites. Needs real deals: what is included and the price | Owner deals [TBD] |
 | 1 | Approve proposed design system in 07 (palette, fonts, tokens) | Owner approval |
@@ -28,7 +29,7 @@ status: DRAFT
 | 6b | Owner review of the cart and checkout (D034, D035), delivery charges (K032), checkout copy (15) | Owner |
 | 6c | ~~Store orders, admin auth, menu editor, monthly report~~ BUILT 2026-11-29 (D045), untested on a real database (K036) | |
 | 6d | Owner review of the order tracking page and My orders (D046, D047) | Owner |
-| 7 | **Next:** create the Supabase project and follow `supabase/README.md`; test login, a real order, menu edit with photo, report (K036) | Owner account |
+| 7 | ~~Create the Supabase project and run the setup~~ DONE 2026-12-17 (owner). **Next:** owner signs in at `/admin`, handles the test order, tries a menu edit with a photo and the report (K036); turn off public sign-ups | Owner |
 | 8 | Remaining site sections and admin screens | above |
 | 9 | Performance and device testing per 16 | build |
 | 10 | Deploy to Vercel | accounts [TBD] |
