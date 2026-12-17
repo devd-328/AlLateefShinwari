@@ -176,8 +176,8 @@ const CATEGORIES: { name: string; slug: string; photo?: string; rows: Row[] }[] 
 
 // Dish photos (D063): AI pictures in public/images/menu/dishes, named after the dish ("Garlic Naan" -> garlic-naan).
 // Only the exceptions are listed: dishes that share a photo, mutton names that do not say mutton, and Shapater
-// Platter (a stock photo until the owner says what is on it). null means no photo.
-const PHOTOS: Record<string, string | null> = {
+// Platter (a stock photo until the owner says what is on it).
+const PHOTOS: Record<string, string> = {
   "Desi Shahi Handi Boneless": "dishes/desi-shahi-handi",
   "Chicken Desi Shahi Handi": "dishes/desi-shahi-handi",
   "Chicken Reshmi Paneer Handi": "dishes/reshmi-paneer-handi",
@@ -189,13 +189,10 @@ const PHOTOS: Record<string, string | null> = {
   "Regular Karahi": "dishes/mutton-regular-karahi",
   "White Karahi": "dishes/mutton-white-karahi",
   "Shapater Platter": "items/bbq-platter",
-  "Disposable Glass": null,
 };
 
-function itemPhoto(name: string): string | null {
-  const photo = name in PHOTOS ? PHOTOS[name] : `dishes/${name.toLowerCase().replaceAll(" ", "-")}`;
-  return photo && `/images/menu/${photo}.webp`;
-}
+const itemPhoto = (name: string) =>
+  `/images/menu/${PHOTOS[name] ?? `dishes/${name.toLowerCase().replaceAll(" ", "-")}`}.webp`;
 
 // Short descriptions [ASSUMED] (brain/15): they say what each dish normally is. The owner must confirm them;
 // once the database is connected they are edited in Admin > Menu.

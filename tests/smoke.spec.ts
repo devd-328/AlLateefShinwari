@@ -25,9 +25,8 @@ test("every dish on the printed menu has a description that fits the database", 
 });
 
 test("every dish photo on the printed menu exists", () => {
-  const photos = STATIC_MENU.flatMap((c) => c.items).flatMap((i) => i.image_url ?? []);
-  expect(photos.length).toBe(70); // all 71 dishes except the disposable glass
-  expect(photos.filter((p) => !existsSync(`public${p}`))).toEqual([]);
+  const items = STATIC_MENU.flatMap((c) => c.items);
+  expect(items.filter((i) => !existsSync(`public${i.image_url}`)).map((i) => i.name)).toEqual([]);
 });
 
 test("search matches names and categories, and forgives missed letters", () => {

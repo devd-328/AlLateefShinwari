@@ -89,11 +89,10 @@ Dishes with two names on the menu share one photo. No photo was made for Shapate
 
 Same scene as the zinger burger photo (dark table, dark strip at the top, seen from slightly above), bottle about 55% of the frame height, plain solid labels without letters, numbers or logos.
 
-| File                            | Text                                                                                                |
-| ------------------------------- | --------------------------------------------------------------------------------------------------- |
-| small-water                     | one small 500 ml water bottle, blue cap, plain light blue label                                     |
-| large-water                     | one large 1.5 liter water bottle, blue cap, plain light blue label, two glasses of water            |
-| 1-liter-cold-drink              | one 1 liter dark cola bottle, red cap, plain red label, one glass of cola with ice                  |
-| 1.5-liter-cold-drink            | one tall 1.5 liter dark cola bottle, red cap, plain red label, three glasses of cola with ice       |
-| 345-ml-drink                    | one small short bottle of dark cola, red cap, plain red label, water drops, alone                   |
-| disposable-glass (not made yet) | one empty transparent disposable plastic cup, fine ribs, rolled rim, no lid, no straw, bright edges |
+| File                 | Text                                                                                          |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| small-water          | one small 500 ml water bottle, blue cap, plain light blue label                               |
+| large-water          | one large 1.5 liter water bottle, blue cap, plain light blue label, two glasses of water      |
+| 1-liter-cold-drink   | one 1 liter dark cola bottle, red cap, plain red label, one glass of cola with ice            |
+| 1.5-liter-cold-drink | one tall 1.5 liter dark cola bottle, red cap, plain red label, three glasses of cola with ice |
+| 345-ml-drink         | one small short bottle of dark cola, red cap, plain red label, water drops, alone             |
