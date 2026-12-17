@@ -14,7 +14,7 @@ status: CONFIRMED
 - **Verified:** typecheck, lint, Playwright 25/25; no sideways scroll at 1366, 390 and 320px. Map is a link, not embedded, because an embedded Google map sets cookies (Cookie Policy).
 - **Then:** Added the "Website developer" section: Dev Das, devdas.tech, devdas.tech10@gmail.com, and the developer's own photo cropped to head and shoulders (`public/images/dev-das.webp`).
 - **Then:** Owner asked to drop the arch food photo, then rejected a truck-art petal ring around the developer photo and asked for something that suits a developer. Now a small code editor window: round photo, details written as code, Portfolio and Email buttons. New `font-mono` token in `app/globals.css`.
-- **Unfinished:** Not committed or deployed.
+- **Unfinished:** None. Live since 2026-12-17 (checked on the live site).
 
 ## 2026-12-17 | claude-session-026b
 - **What changed:** Refund page rewritten to the owner's rules: online payments only, cancelled within 10 minutes or not arrived after 3 hours.
