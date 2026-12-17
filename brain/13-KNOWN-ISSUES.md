@@ -64,4 +64,5 @@ status: DRAFT
 | K054 | Security | `npm audit` (2026-12-17): critical cross-spawn command injection on Windows, in command-line tooling only. | RESOLVED (session 024: `npm audit fix`, 0 warnings left) |
 | K055 | Bug | Cart popup still says "Cash on delivery." although checkout also offers online payment (D060). The cart line list is copied in `CartSheet` and `Checkout`. The Veg tag text color differs between `MenuCard` and `ItemSheet` | RESOLVED (session 024e) |
 | K056 | Bug | Carts filled before the database went live (2026-12-17) hold old dish ids such as `karahi-0-0`. `place_order` expects a uuid, so such an order fails to save: it reaches WhatsApp but not the admin or tracking. | RESOLVED (session 024f: old dishes are dropped when the cart loads) |
+| K057 | Tech debt | `Navbar.tsx` and `order/MyOrdersLink.tsx` import each other (`navLink`). Harmless: the value is only read while rendering | RESOLVED (session 024h: link moved into `Navbar.tsx`) |
 | K035 | Limitation | No social share image (`opengraph-image`) or `metadataBase`; WhatsApp/Facebook link previews show title and description only. | OPEN |

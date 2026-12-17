@@ -7,6 +7,20 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-17 | claude-session-024h
+- **What changed:** The "My orders" link moved into the Navbar file, which removes the only circular import (K057). No visible change.
+- **Files touched:** `components/site/Navbar.tsx`, deleted `components/site/order/MyOrdersLink.tsx`; brain `11`, `13`.
+- **Why:** Owner approved.
+- **Verified:** typecheck, lint, Playwright 22/22, production build, madge finds no circular imports.
+- **Unfinished:** None.
+
+## 2026-12-17 | claude-session-024g
+- **What changed:** Import check with madge 8.0.0 (through npx, not installed), report only: 63 files, one circular import (K057), no unused files.
+- **Files touched:** brain `11`, `13`.
+- **Why:** Owner asked about the madge output.
+- **Verified:** Both files read by hand.
+- **Unfinished:** K057 not changed.
+
 ## 2026-12-17 | claude-session-024f
 - **What changed:** The cart drops dishes saved with printed-menu ids once Supabase is connected, so every order can be saved. The customer adds them again.
 - **Files touched:** `lib/cart.ts`, `tests/smoke.spec.ts` (new test); brain `11`, `13`.

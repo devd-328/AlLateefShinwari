@@ -1,12 +1,12 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { Receipt } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 import { CartButton } from "./cart/CartBar";
 import { SearchButton } from "./menu/MenuSearch";
-import { MyOrdersLink } from "./order/MyOrdersLink";
 
 const LINKS = [
   { href: "/#popular", label: "Popular", narrow: "max-sm:hidden" }, // no room on phones
@@ -15,8 +15,25 @@ const LINKS = [
 ];
 
 // Active link: gold text and a gold underline (aria-current set by the caller).
-export const navLink =
+const navLink =
   "relative inline-flex min-h-11 items-center text-sm font-medium text-cream transition-colors duration-(--duration-fast) hover:text-gold aria-[current]:text-gold after:absolute after:inset-x-2 after:bottom-1.5 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-(--duration-fast) aria-[current]:after:scale-x-100";
+
+/** Link to /orders (always shown, owner choice). */
+function MyOrdersLink({ active }: { active: boolean }) {
+  return (
+    <Link
+      href="/orders"
+      aria-label="My orders"
+      aria-current={active ? "page" : undefined}
+      className={`${navLink} min-w-11 justify-center gap-1 px-2`}
+    >
+      <Receipt aria-hidden className="size-5" />
+      <span aria-hidden className="hidden lg:inline">
+        My orders
+      </span>
+    </Link>
+  );
+}
 
 // Fixed top bar: always solid and dark so the black-background logo sits well (D038).
 export function Navbar() {
