@@ -171,11 +171,38 @@ test("navbar links jump to sections", async ({ page }) => {
   for (const [name, id] of [
     ["Popular", "popular"],
     ["Menu", "menu"],
-    ["Contact", "contact"],
   ]) {
     await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("href", `/#${id}`);
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
+});
+
+test("Contact in the navbar opens the contact page with the number and address", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const contact = page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Contact", exact: true });
+  await contact.click();
+  const main = page.locator("main");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Contact Us");
+  await expect(contact).toHaveAttribute("aria-current", "page");
+  await expect(main.getByRole("link", { name: "Call" })).toHaveAttribute(
+    "href",
+    "tel:+923032866112",
+  );
+  await expect(main.locator("address")).toContainText("Gulshan e Iqbal Block 11");
+  await expect(main.getByRole("link", { name: "Portfolio" })).toHaveAttribute(
+    "href",
+    "https://devdas.tech/",
+  );
+  await expect(main.getByRole("link", { name: "Email", exact: true })).toHaveAttribute(
+    "href",
+    "mailto:devdas.tech10@gmail.com",
+  );
+  await expect(main.getByRole("img", { name: "Dev Das" })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Open in Google Maps" })).toBeVisible();
 });
 
 test.describe("cart and COD checkout", () => {

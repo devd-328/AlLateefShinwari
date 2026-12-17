@@ -151,3 +151,7 @@ Text lives in `app/(site)/(legal)/`. What is collected and stored matches the co
 - Delivery charges, if any, are told before the order is sent.
 - Customers can ask to see, correct or delete their details.
 - Laws of Pakistan apply.
+
+## Contact page (session 026c)
+- Facts from "Contact and location" above. Line "For orders, questions or a problem with your food, call or message us." [ASSUMED]
+- Developer: Dev Das (name from the portfolio site), https://devdas.tech/, devdas.tech10@gmail.com [CONFIRMED] 2026-12-17

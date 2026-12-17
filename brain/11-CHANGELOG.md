@@ -7,6 +7,15 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-17 | claude-session-026c
+- **What changed:** Contact page `/contact`: phone, WhatsApp, email, address, Google Maps link. The navbar "Contact" link opens it instead of jumping to the footer.
+- **Files touched:** new `app/(site)/contact/page.tsx`; `components/site/Navbar.tsx`, `tests/smoke.spec.ts`; brain `04`, `06`, `11`, `12`, `15`.
+- **Why:** Owner request.
+- **Verified:** typecheck, lint, Playwright 25/25; no sideways scroll at 1366, 390 and 320px. Map is a link, not embedded, because an embedded Google map sets cookies (Cookie Policy).
+- **Then:** Added the "Website developer" section: Dev Das, devdas.tech, devdas.tech10@gmail.com, and the developer's own photo cropped to head and shoulders (`public/images/dev-das.webp`).
+- **Then:** Owner asked to drop the arch food photo, then rejected a truck-art petal ring around the developer photo and asked for something that suits a developer. Now a small code editor window: round photo, details written as code, Portfolio and Email buttons. New `font-mono` token in `app/globals.css`.
+- **Unfinished:** Not committed or deployed.
+
 ## 2026-12-17 | claude-session-026b
 - **What changed:** Refund page rewritten to the owner's rules: online payments only, cancelled within 10 minutes or not arrived after 3 hours.
 - **Files touched:** `app/(site)/(legal)/refunds/page.tsx`; brain `11`, `13`, `15`.

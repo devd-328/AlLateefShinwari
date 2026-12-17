@@ -8,10 +8,11 @@ import { SITE } from "@/lib/site";
 import { CartButton } from "./cart/CartBar";
 import { SearchButton } from "./menu/MenuSearch";
 
+// id = the home page section the link jumps to; empty for a link to its own page.
 const LINKS = [
-  { href: "/#popular", label: "Popular", narrow: "max-sm:hidden" }, // no room on phones
-  { href: "/#menu", label: "Menu" },
-  { href: "/#contact", label: "Contact", narrow: "max-[359px]:hidden" },
+  { href: "/#popular", id: "popular", label: "Popular", narrow: "max-sm:hidden" }, // no room on phones
+  { href: "/#menu", id: "menu", label: "Menu" },
+  { href: "/contact", id: "", label: "Contact", narrow: "max-[359px]:hidden" },
 ];
 
 // Active link: gold text and a gold underline (aria-current set by the caller).
@@ -52,7 +53,7 @@ export function Navbar() {
       (entries) => entries.forEach((e) => e.isIntersecting && setSection(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    const ids = LINKS.map((l) => l.href.slice(2));
+    const ids = LINKS.map((l) => l.id).filter(Boolean);
     ids.forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
@@ -96,8 +97,14 @@ export function Navbar() {
             <li key={l.href} className={l.narrow}>
               <Link
                 href={l.href}
-                onClick={() => setSection(l.href.slice(2))}
-                aria-current={path === "/" && section === l.href.slice(2) ? "location" : undefined}
+                onClick={() => setSection(l.id)}
+                aria-current={
+                  path === l.href
+                    ? "page"
+                    : path === "/" && l.id && section === l.id
+                      ? "location"
+                      : undefined
+                }
                 className={`${navLink} px-1.5 sm:px-2`}
               >
                 {l.label}

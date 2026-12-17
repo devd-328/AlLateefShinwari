@@ -88,6 +88,7 @@ Mountain silhouette layers (hero parallax, flat fills only) [ASSUMED]:
 |---|---|---|---|
 | font-display | Playfair Display (Google Fonts, OFL, variable) | Headings, dish names | Georgia, serif |
 | font-body | Karla (Google Fonts, OFL, variable 200 to 800) | Body, UI, admin | system-ui, sans-serif |
+| font-mono | Device monospace font (no download) | Only the developer card on `/contact` | monospace |
 
 Playfair Display SC was tried and dropped (D040): the owner found the all-caps headings robotic.
 

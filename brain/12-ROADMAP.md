@@ -32,6 +32,7 @@ status: DRAFT
 | 7 | ~~Create the Supabase project and run the setup~~ DONE 2026-12-17 (owner). Admin screens viewed on the live site (session 024). **Next:** owner tries a menu edit with a photo (K036). Public sign-ups turned off 2026-12-17 | Owner |
 | 7b | AI dish photos are live (D063, 2026-12-17). **Next:** Shapater Platter contents [TBD] and photo, delete the unused stock photos in `public/images/menu/items` (keep bbq-platter) | Owner for the platter |
 | 7c | ~~Policy pages~~ Owner approved going live 2026-12-17. Optional: a lawyer reads them (K059) | Owner |
+| 7d | Contact page built with developer details; commit and deploy after approval | Owner |
 | 8 | Remaining site sections and admin screens | above |
 | 9 | Performance and device testing per 16 | build |
 | 10 | ~~Deploy to Vercel~~ DONE 2026-12-17: https://allateefshinwari.vercel.app | |

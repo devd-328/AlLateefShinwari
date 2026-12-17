@@ -208,6 +208,7 @@
   --font-body: var(--font-karla), system-ui, sans-serif;
   --font-heading: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-karla), system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace; /* device font, nothing to download */
 
   /* Type scale */
   --text-xs: 0.75rem;
