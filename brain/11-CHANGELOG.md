@@ -7,6 +7,13 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-20 | claude-session-027b
+- **What changed:** The photo beside the order tracker (`/order/<secret>` and `/orders`) is replaced by a drawn, moving scene for each status, in the same arch frame with the logo mountains behind: payment being checked with a magnifier, order slip printing in the kitchen, karahi on the flame with steam, rider on a moving road, house with the food bag and a tick, and an empty plate for cancelled or no order (D065).
+- **Files touched:** new `components/site/order/StatusScene.tsx`; `components/site/order/OrderAside.tsx` (photos removed), `components/site/order/OrderSteps.tsx` (rider drawing shared as `RiderArt`), `app/globals.css` (`.scene-*` animations); brain `06`, `10`, `11`.
+- **Why:** Owner did not like the naan photo and asked for something creative on the tracking page.
+- **Verified:** typecheck, lint; all six scenes viewed in the dev browser on a temporary page (deleted) and their animations confirmed running.
+- **Unfinished:** Not seen with a real order on the live site. Drawings are [ASSUMED] until the owner approves them.
+
 ## 2026-12-20 | claude-session-027
 - **What changed:** (1) Order tracking (`/order/<secret>` and `/orders`) now shows a delivery-app style tracker: big status title and line, a road with the steps, and a drawn rider on a bike that stands at the current step (bobs while the order is live, wheels turn when "On the way"; still under reduced motion) (D064). (2) Dish photos everywhere an order is listed: cart popup, "Complete your meal" suggestions, checkout summary and the tracking pages. (3) Checkout button reads "Place order" instead of "Place order on WhatsApp"; the flow is unchanged (still saves the order and opens WhatsApp).
 - **Files touched:** new `components/site/cart/DishThumb.tsx`; `lib/cart.ts` (optional `image` on cart lines), `components/site/menu/ItemSheet.tsx`, `components/site/menu/MenuOverlays.tsx`, `components/site/cart/CartLineRow.tsx`, `components/site/cart/CartSheet.tsx`, `components/site/cart/Checkout.tsx`, `components/site/order/OrderSteps.tsx`, `app/(site)/order/actions.ts`, `app/globals.css`; brain `06`, `10`, `11`, `12`, `13`.
