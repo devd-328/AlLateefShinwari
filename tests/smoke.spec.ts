@@ -197,11 +197,7 @@ test("Contact in the navbar opens the contact page with the number and address",
     "href",
     "https://devdas.tech/",
   );
-  await expect(main.getByRole("link", { name: "Email", exact: true })).toHaveAttribute(
-    "href",
-    "mailto:devdas.tech10@gmail.com",
-  );
-  await expect(main.getByRole("img", { name: "Dev Das" })).toBeVisible();
+  await expect(main.getByText("Dev Das", { exact: true })).toBeVisible();
   await expect(main.getByRole("link", { name: "Open in Google Maps" })).toBeVisible();
 });
 

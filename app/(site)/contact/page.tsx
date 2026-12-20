@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CodeXml, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CONTACT, SITE, mapsSearchUrl, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ const outline = `${button} border border-border bg-surface hover:bg-surface-rais
 // No embedded Google map: it would set Google cookies, which the Cookie Policy says we do not use.
 export default function ContactPage() {
   return (
-    <div className="mx-auto grid max-w-5xl gap-10 px-4 pt-24 pb-12 md:grid-cols-[1fr_minmax(0,20rem)] md:items-center md:px-8">
+    <div className="mx-auto grid max-w-5xl gap-10 px-4 pt-24 pb-12 md:grid-cols-[1fr_minmax(0,18rem)] md:items-start md:px-8">
       <div>
         <h1 className="text-2xl font-bold text-gold">Contact Us</h1>
         <p className="mt-3">
@@ -69,68 +69,33 @@ export default function ContactPage() {
   );
 }
 
-const DEVELOPER = [
-  ["name", "Dev Das"],
-  ["role", "Full Stack Developer"],
-  ["site", "devdas.tech"],
-  ["email", "devdas.tech10@gmail.com"],
-];
-
-/** The developer's details as a small code editor window. */
+/** Small credit card for the site's developer. */
 function DeveloperCard() {
   return (
-    <section
-      aria-labelledby="developer"
-      className="theme-dark mx-auto w-full max-w-sm overflow-hidden rounded-lg border border-border bg-surface text-cream shadow-lg"
-    >
-      <div className="flex items-center gap-2 border-b border-border bg-surface-raised px-4 py-3">
-        <span aria-hidden className="size-3 rounded-full bg-danger" />
-        <span aria-hidden className="size-3 rounded-full bg-warning" />
-        <span aria-hidden className="size-3 rounded-full bg-success" />
-        <h2 id="developer" className="font-mono ml-2 text-xs text-muted-foreground">
-          website-developer.ts
-        </h2>
-      </div>
-
-      <div className="relative mx-auto mt-6 size-40">
+    <section aria-labelledby="developer" className="w-full">
+      <h2 id="developer" className="mb-2 font-body text-xs text-muted-foreground">
+        Website by
+      </h2>
+      <div className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3">
         <Image
           src="/images/dev-das.webp"
-          alt="Dev Das"
-          fill
-          sizes="10rem"
-          className="rounded-full border-2 border-border object-cover"
+          alt=""
+          width={44}
+          height={44}
+          className="size-11 shrink-0 rounded-full border border-border object-cover"
         />
-        <span className="absolute right-0 bottom-1 flex size-11 items-center justify-center rounded-full border-4 border-surface bg-gold text-on-gold">
-          <CodeXml aria-hidden className="size-5" />
-        </span>
-      </div>
-
-      <div className="font-mono px-3 py-6 text-xs leading-6 sm:px-5">
-        <p>
-          <span className="text-gold">const</span> developer = {"{"}
-        </p>
-        {DEVELOPER.map(([key, value]) => (
-          <p key={key} className="pl-4">
-            <span className="text-muted-foreground">{key}:</span> &quot;{value}&quot;,
-          </p>
-        ))}
-        <p>{"};"}</p>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 border-t border-border p-4">
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold">Dev Das</p>
+          <p className="text-xs text-muted-foreground">Full Stack Developer</p>
+        </div>
         <a
           href="https://devdas.tech/"
           target="_blank"
           rel="noopener noreferrer"
-          className={`${button} bg-gold text-on-gold hover:bg-gold-hover`}
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold hover:text-gold-hover"
         >
           Portfolio
-        </a>
-        <a
-          href="mailto:devdas.tech10@gmail.com"
-          className={`${button} border border-border hover:bg-surface-raised`}
-        >
-          Email
+          <ArrowUpRight aria-hidden className="size-4" />
         </a>
       </div>
     </section>
