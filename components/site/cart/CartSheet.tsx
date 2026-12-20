@@ -6,6 +6,7 @@ import { cart, cartCount, cartTotal, lineName, useCart, type CartLine } from "@/
 import { formatPkr } from "@/lib/menu-types";
 import { AddToCart } from "./AddToCart";
 import { CartLineRow } from "./CartLineRow";
+import { DishThumb } from "./DishThumb";
 
 type Suggestion = Omit<CartLine, "qty">;
 
@@ -80,6 +81,7 @@ export function CartSheet({ suggestions }: { suggestions: Suggestion[] }) {
                         key={s.id}
                         className="flex w-36 shrink-0 flex-col justify-between gap-2 rounded-lg border border-border bg-surface-raised p-3"
                       >
+                        <DishThumb src={s.image} className="aspect-[4/3] w-full" />
                         <span className="text-sm font-semibold">{lineName(s)}</span>
                         <span className="text-sm text-gold">{formatPkr(s.price)}</span>
                         <AddToCart line={s} compact />

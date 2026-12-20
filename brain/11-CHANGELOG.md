@@ -1,11 +1,18 @@
 ---
 file: 11-CHANGELOG.md
-last_updated: 2026-12-17
-updated_by: claude-session-024
+last_updated: 2026-12-20
+updated_by: claude-session-027
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-20 | claude-session-027
+- **What changed:** (1) Order tracking (`/order/<secret>` and `/orders`) now shows a delivery-app style tracker: big status title and line, a road with the steps, and a drawn rider on a bike that stands at the current step (bobs while the order is live, wheels turn when "On the way"; still under reduced motion) (D064). (2) Dish photos everywhere an order is listed: cart popup, "Complete your meal" suggestions, checkout summary and the tracking pages. (3) Checkout button reads "Place order" instead of "Place order on WhatsApp"; the flow is unchanged (still saves the order and opens WhatsApp).
+- **Files touched:** new `components/site/cart/DishThumb.tsx`; `lib/cart.ts` (optional `image` on cart lines), `components/site/menu/ItemSheet.tsx`, `components/site/menu/MenuOverlays.tsx`, `components/site/cart/CartLineRow.tsx`, `components/site/cart/CartSheet.tsx`, `components/site/cart/Checkout.tsx`, `components/site/order/OrderSteps.tsx`, `app/(site)/order/actions.ts`, `app/globals.css`; brain `06`, `10`, `11`, `12`, `13`.
+- **Why:** Owner request.
+- **Verified:** typecheck, lint; in the dev browser: cart popup, suggestions and checkout show photos after adding a dish; tracker viewed for every status at desktop and 375px with sample data on a temporary page (deleted). No real order was placed (live database).
+- **Unfinished:** Not checked against a real order end to end. Carts saved before this change show a plate icon until the dish is added again (K060). Tracking photos come from the menu by dish name (K061). Status lines are [ASSUMED].
 
 ## 2026-12-17 | claude-session-026c
 - **What changed:** Contact page `/contact`: phone, WhatsApp, email, address, Google Maps link. The navbar "Contact" link opens it instead of jumping to the footer.

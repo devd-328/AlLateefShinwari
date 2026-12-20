@@ -11,6 +11,7 @@ export type CartLine = {
   price: number;
   qty: number;
   note?: string; // special instructions for this dish
+  image?: string; // dish photo; carts saved before this have none
 };
 type State = { lines: CartLine[]; open: boolean };
 

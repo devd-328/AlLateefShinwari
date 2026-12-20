@@ -371,7 +371,7 @@ export function Checkout() {
           className={`${primary} disabled:opacity-50`}
         >
           <ShoppingBag aria-hidden className="size-5" />
-          {sending ? "Sending…" : "Place order on WhatsApp"}
+          {sending ? "Sending…" : "Place order"}
         </button>
         <Link
           href="/#menu"

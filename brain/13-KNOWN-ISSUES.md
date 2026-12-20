@@ -1,7 +1,7 @@
 ---
 file: 13-KNOWN-ISSUES.md
-last_updated: 2026-12-17
-updated_by: claude-session-024
+last_updated: 2026-12-20
+updated_by: claude-session-027
 status: DRAFT
 ---
 
@@ -68,3 +68,5 @@ status: DRAFT
 | K056 | Bug | Carts filled before the database went live (2026-12-17) hold old dish ids such as `karahi-0-0`. `place_order` expects a uuid, so such an order fails to save: it reaches WhatsApp but not the admin or tracking. | RESOLVED (session 024f: old dishes are dropped when the cart loads) |
 | K057 | Tech debt | `Navbar.tsx` and `order/MyOrdersLink.tsx` import each other (`navLink`). Harmless: the value is only read while rendering | RESOLVED (session 024h: link moved into `Navbar.tsx`) |
 | K035 | Limitation | No social share image (`opengraph-image`) or `metadataBase`; WhatsApp/Facebook link previews show title and description only. | OPEN |
+| K060 | Limitation | Cart lines saved in the browser before 2026-12-20 have no photo and show a plate icon until the dish is added again. | OPEN (clears itself) |
+| K061 | Limitation | Tracking pages find dish photos by matching the dish name to the current menu. A renamed or removed dish shows a plate icon. Fix if needed: store the photo on `order_items`. | OPEN |

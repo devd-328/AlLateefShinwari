@@ -1,6 +1,7 @@
 "use server";
 import { createClient } from "@/lib/supabase/server";
 import type { OrderStatus } from "@/lib/orders";
+import { getMenu } from "@/lib/menu";
 
 export type Tracked = {
   id: number;
@@ -8,7 +9,7 @@ export type Tracked = {
   total_pkr: number;
   online: boolean;
   created_at: string;
-  items: { name: string; label: string; qty: number }[];
+  items: { name: string; label: string; qty: number; image?: string }[];
   token: string;
 };
 
@@ -26,5 +27,12 @@ export async function trackOrders(tokens: string[]): Promise<Tracked[]> {
       return data ? ({ ...data, token } as Tracked) : null;
     }),
   );
-  return found.filter((o) => o !== null);
+  // Orders keep only the dish name, so the photo comes from today's menu (none if the dish was renamed or removed).
+  const menu = await getMenu().catch(() => []);
+  const photos = new Map(
+    menu.flatMap((c) => c.items.map((i) => [i.name, i.image_url ?? undefined] as const)),
+  );
+  return found
+    .filter((o) => o !== null)
+    .map((o) => ({ ...o, items: o.items.map((it) => ({ ...it, image: photos.get(it.name) })) }));
 }
