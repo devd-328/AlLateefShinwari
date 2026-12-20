@@ -24,8 +24,8 @@ const NOW: Partial<Record<OrderStatus, string>> = {
   delivered: "Delivered. Enjoy your meal!",
 };
 
-/** Delivery rider on a bike. Wheels turn and the rider bobs while the order is moving (off for reduced motion). */
-function Rider({ moving, riding }: { moving: boolean; riding: boolean }) {
+/** Delivery rider on a bike, drawn in a 64x48 box. Wheels turn when riding. Also used by StatusScene. */
+export function RiderArt({ riding }: { riding: boolean }) {
   const wheel = (cx: number) => (
     <g className={riding ? "ride-spin" : undefined}>
       <circle cx={cx} cy="38" r="7" className="fill-bg stroke-cream" strokeWidth="2.5" />
@@ -37,7 +37,7 @@ function Rider({ moving, riding }: { moving: boolean; riding: boolean }) {
     </g>
   );
   return (
-    <svg viewBox="0 0 64 48" aria-hidden className={`h-16 w-20 ${moving ? "ride-bob" : ""}`}>
+    <>
       {wheel(14)}
       {wheel(50)}
       {/* delivery box */}
@@ -63,6 +63,15 @@ function Rider({ moving, riding }: { moving: boolean; riding: boolean }) {
       />
       <circle cx="33" cy="7" r="5" className="fill-red" />
       <path d="M33 4a4 4 0 0 1 4 4h-4z" className="fill-cream" />
+    </>
+  );
+}
+
+/** Rider for the progress road. Bobs while the order is moving (off for reduced motion). */
+function Rider({ moving, riding }: { moving: boolean; riding: boolean }) {
+  return (
+    <svg viewBox="0 0 64 48" aria-hidden className={`h-16 w-20 ${moving ? "ride-bob" : ""}`}>
+      <RiderArt riding={riding} />
     </svg>
   );
 }
