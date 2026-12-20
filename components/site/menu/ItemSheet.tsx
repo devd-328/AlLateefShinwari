@@ -139,7 +139,13 @@ function Details({ item, categories }: { item: MenuItem; categories: MenuCategor
     .filter((i) => extraIds.includes(i.id))
     .map((i) => {
       const v = i.variants[0];
-      return { id: v.id, name: i.name, label: v.label, price: v.price_pkr };
+      return {
+        id: v.id,
+        name: i.name,
+        label: v.label,
+        price: v.price_pkr,
+        image: i.image_url ?? undefined,
+      };
     });
   const total =
     qty * (variant?.price_pkr ?? 0) + extras.reduce((sum, extra) => sum + extra.price, 0);
@@ -154,6 +160,7 @@ function Details({ item, categories }: { item: MenuItem; categories: MenuCategor
         label: variant.label,
         price: variant.price_pkr,
         note: note.trim() || undefined,
+        image: item.image_url ?? undefined,
       },
       qty,
     );

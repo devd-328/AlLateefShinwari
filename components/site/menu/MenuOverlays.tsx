@@ -18,7 +18,13 @@ function suggestionsFrom(categories: MenuCategory[]) {
     for (const p of pools)
       if (p[r]) {
         const v = p[r].variants[0];
-        out.push({ id: v.id, name: p[r].name, label: v.label, price: v.price_pkr });
+        out.push({
+          id: v.id,
+          name: p[r].name,
+          label: v.label,
+          price: v.price_pkr,
+          image: p[r].image_url ?? undefined,
+        });
       }
   return out;
 }

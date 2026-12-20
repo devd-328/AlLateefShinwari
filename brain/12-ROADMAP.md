@@ -1,7 +1,7 @@
 ---
 file: 12-ROADMAP.md
-last_updated: 2026-12-17
-updated_by: claude-session-022
+last_updated: 2026-12-20
+updated_by: claude-session-027
 status: DRAFT
 ---
 
@@ -15,6 +15,7 @@ status: DRAFT
 | 0c | Replace the home hero biryani photo (`public/images/hero-biryani.webp`, `components/site/hero/HeroStage.tsx`) with a platter photo DONE 2026-12-08: owner malai platter photo, round and turning (D051). Open: photo source and license, larger original (K044) |
 | 0d | 3D animations and motion. Note: all WebGL 3D was removed on owner instruction (D033). Default plan is CSS/GSAP 3D-feel motion (tilt, depth, card flip/lift, sheet spring) with no new dependency; real WebGL needs owner approval and must follow rule 13 DONE 2026-12-08 (D049). Next: try on a real low-end phone (K043) |
 | 0e | **Next:** owner review of the new home page (D054 to D058) on a real phone | Owner |
+| 0e1 | Owner to try the new order tracker and item photos (D064) with one real order on the live site | Owner |
 | 0e2 | Owner to name the real best sellers for Popular Items (`PICKS` in `components/site/menu/Popular.tsx`), or let it read the monthly report once real orders exist | Owner |
 | 0e3 | Owner to check the 71 dish descriptions (brain/15), above all ingredients such as egg, cheese and mayo | Owner |
 | 0e4 | Owner to give the JazzCash account title (K049) | Owner |

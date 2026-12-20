@@ -317,3 +317,23 @@ html:has(dialog[open], [data-scroll-lock]) {
     scale: 1.4;
   }
 }
+
+/* Order tracker rider (OrderSteps): bobs while the order is live, wheels turn on the way. Reduced motion zeroes both. */
+.ride-bob {
+  animation: ride-bob var(--duration-slow) var(--ease-standard) infinite alternate;
+}
+@keyframes ride-bob {
+  to {
+    translate: 0 -2px;
+  }
+}
+.ride-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ride-spin var(--duration-scene) linear infinite;
+}
+@keyframes ride-spin {
+  to {
+    rotate: 360deg;
+  }
+}

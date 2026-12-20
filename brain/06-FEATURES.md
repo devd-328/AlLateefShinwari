@@ -1,7 +1,7 @@
 ---
 file: 06-FEATURES.md
-last_updated: 2026-12-16
-updated_by: claude-session-021
+last_updated: 2026-12-20
+updated_by: claude-session-027
 status: DRAFT
 ---
 
@@ -34,7 +34,7 @@ Status: PLANNED / IN_PROGRESS / DONE / BLOCKED
 | F23 | Per-item menu photos (AI, one per dish) | Site | DONE | [CONFIRMED] | Session 025 (D063), replaces the stock photos of D044. Shapater Platter keeps a stock photo (K029) |
 | F22 | Orders in the admin panel | Admin | DONE (local test) | [CONFIRMED] | Session 015: checkout saves via `place_order` then opens WhatsApp with the order number; admin "To do"/"Finished" lists, New > Cooking > On the way > Delivered, cancel, call/WhatsApp buttons, refresh every 30 s |
 | F25 | "My orders" page `/orders` (current orders with live steps, past orders) + navbar link | Site | DONE (local test) | [CONFIRMED] | Session 016c (D047). Navbar link always shown (016e). Remembers orders per phone/browser only (K042) |
-| F24 | Customer order tracking page `/order/<secret>` (step, items, total, auto reload) | Site | DONE (local test) | [CONFIRMED] | Session 016 (D046). Link in the WhatsApp message and on "Order sent" |
+| F24 | Customer order tracking page `/order/<secret>` (step, items, total, auto reload) | Site | DONE (local test) | [CONFIRMED] | Session 016 (D046). Link in the WhatsApp message and on "Order sent". Session 027: rider tracker and dish photos (D064) |
 | F26 | Menu search on every page (navbar, hero, menu heading) | Site | DONE | [CONFIRMED] | Session 019 (D055) |
 | F27 | Online payment with receipt: checkout choice, private receipt upload, admin "Check payment" step, customer "Verifying payment" step | Site + Admin | DONE (local test) | [CONFIRMED] | Session 021 (D060). Pays to JazzCash 0303 2866112; account title [TBD] (K049) |
 | F28 | Policy pages (privacy, terms, refunds, cookies), linked from the footer and checkout | Site | DONE (text [ASSUMED]) | [CONFIRMED] | Session 026. Owner must approve the rules (K059) |
