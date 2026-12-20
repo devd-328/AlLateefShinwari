@@ -1,11 +1,19 @@
 ---
 file: 11-CHANGELOG.md
 last_updated: 2026-12-20
-updated_by: claude-session-027
+updated_by: claude-session-028
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-20 | claude-session-028
+- **What changed:** Admin orders page: each order is now a short row (number, name, status, time, item count, total, cash/online, note icon) that opens on tap to show items, receipt, address, note, call/WhatsApp and Cancel. The next step button stays visible under each row. "Check payment" orders open by themselves. About 4 to 5 orders fit on a phone screen instead of less than one (D066).
+- **Files touched:** `components/admin/OrderBoard.tsx`; brain `06`, `09`, `10`, `11`.
+- **Why:** Owner said the orders page on a phone showed one order with big details and felt suffocated.
+- **Verified:** typecheck, lint; at 375 px in the dev browser with sample orders on a temporary page (deleted): no sideways scroll, rows open and close on tap.
+- **Unfinished:** Not seen with real orders (admin login needed). Rows are closed on desktop too.
+- **Then (desktop):** (1) Customer `/orders` and `/order/<secret>`: the drawing column now stays pinned while the orders scroll. It was set to stick but was taller than a laptop screen, so it scrolled away; the arch now shrinks to fit the screen height. The "My orders" title spans both columns so the order card and drawing start level. Phone layout unchanged. (2) Admin board: opening one order no longer stretches the other cards in its row. Files: `components/site/order/OrderAside.tsx`, `components/site/order/MyOrders.tsx`, `components/admin/OrderBoard.tsx`. Verified at 1366x768, 1870x868 and 375 px on a temporary page with sample orders (deleted): drawing column fully on screen after scrolling, no sideways scroll.
 
 ## 2026-12-20 | claude-session-027b
 - **What changed:** The photo beside the order tracker (`/order/<secret>` and `/orders`) is replaced by a drawn, moving scene for each status, in the same arch frame with the logo mountains behind: payment being checked with a magnifier, order slip printing in the kitchen, karahi on the flame with steam, rider on a moving road, house with the food bag and a tick, and an empty plate for cancelled or no order (D065).
