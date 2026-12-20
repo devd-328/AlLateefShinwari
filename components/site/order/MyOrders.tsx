@@ -47,8 +47,9 @@ export function MyOrders() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,24rem)] lg:items-start">
+      {/* Title spans both columns so the order card and the drawing start level. */}
+      <h1 className="text-2xl font-bold text-gold lg:col-span-2">My orders</h1>
       <div className="flex flex-col gap-5">
-        <h1 className="text-2xl font-bold text-gold">My orders</h1>
         {orders.length === 0 && (
           <div className={`${card} flex flex-col items-center gap-3 text-center`}>
             <ShoppingBag aria-hidden className="size-10 text-muted-foreground" />

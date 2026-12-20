@@ -21,7 +21,8 @@ export function OrderAside({ status }: { status?: OrderStatus }) {
   return (
     <aside className="flex flex-col gap-6 lg:sticky lg:top-24">
       <figure className="flex flex-col items-center gap-3 text-center">
-        <div className="aspect-square w-full max-w-72 overflow-hidden rounded-t-full rounded-b-md border-2 border-gold shadow-md lg:max-w-none">
+        {/* On desktop the arch shrinks to the screen height so the whole column fits and stays pinned. */}
+        <div className="aspect-square w-full max-w-72 overflow-hidden rounded-t-full rounded-b-md border-2 border-gold shadow-md lg:max-w-[min(100%,calc(100svh_-_22rem))]">
           <StatusScene status={status} />
         </div>
         <Ornament />

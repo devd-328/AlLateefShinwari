@@ -1,7 +1,7 @@
 ---
 file: 09-ADMIN-PANEL.md
-last_updated: 2026-12-16
-updated_by: claude-session-021
+last_updated: 2026-12-20
+updated_by: claude-session-028
 status: DRAFT
 ---
 
@@ -30,6 +30,9 @@ Actual roles and people [TBD].
 - Online orders arrive as "Check payment" with the receipt picture and the amount. "Payment received" moves the order to New, then the normal steps. "Cancel order" if the money did not arrive.
 - "Undo cancel" on an online order goes back to "Check payment", never straight to New.
 - Receipts open through `/admin/receipt/<file>` (staff only, link expires in a minute).
+
+### Orders: compact rows (session 028, D066)
+- Each order is a short row; tap it to see items, receipt, address, note, call/WhatsApp and Cancel. The next step button is always visible under the row. "Check payment" orders open by themselves.
 
 ## Forms and validation [ASSUMED]
 All validated with Zod on client and server.

@@ -1,7 +1,7 @@
 ---
 file: 06-FEATURES.md
 last_updated: 2026-12-20
-updated_by: claude-session-027
+updated_by: claude-session-028
 status: DRAFT
 ---
 
@@ -32,7 +32,7 @@ Status: PLANNED / IN_PROGRESS / DONE / BLOCKED
 | F20 | Cart (add, quantity stepper, saved in the browser, sticky "View cart" bar, "Complete your meal" suggestions) | Site | DONE | [CONFIRMED] | Session 011 (D034, D035) |
 | F21 | COD checkout on its own page `/checkout` (name, mobile, alternate mobile, address, landmark, instructions) sending the full order to the restaurant WhatsApp | Site | DONE | [CONFIRMED] | Session 011 (D034), separate page session 014 (D043). Orders are not stored anywhere yet (K031) |
 | F23 | Per-item menu photos (AI, one per dish) | Site | DONE | [CONFIRMED] | Session 025 (D063), replaces the stock photos of D044. Shapater Platter keeps a stock photo (K029) |
-| F22 | Orders in the admin panel | Admin | DONE (local test) | [CONFIRMED] | Session 015: checkout saves via `place_order` then opens WhatsApp with the order number; admin "To do"/"Finished" lists, New > Cooking > On the way > Delivered, cancel, call/WhatsApp buttons, refresh every 30 s |
+| F22 | Orders in the admin panel | Admin | DONE (local test) | [CONFIRMED] | Session 015: checkout saves via `place_order` then opens WhatsApp with the order number; admin "To do"/"Finished" lists, New > Cooking > On the way > Delivered, cancel, call/WhatsApp buttons, refresh every 30 s. Session 028: compact tap-to-open rows (D066) |
 | F25 | "My orders" page `/orders` (current orders with live steps, past orders) + navbar link | Site | DONE (local test) | [CONFIRMED] | Session 016c (D047). Navbar link always shown (016e). Remembers orders per phone/browser only (K042) |
 | F24 | Customer order tracking page `/order/<secret>` (step, items, total, auto reload) | Site | DONE (local test) | [CONFIRMED] | Session 016 (D046). Link in the WhatsApp message and on "Order sent". Session 027: rider tracker and dish photos (D064), animated status scenes (D065) |
 | F26 | Menu search on every page (navbar, hero, menu heading) | Site | DONE | [CONFIRMED] | Session 019 (D055) |
