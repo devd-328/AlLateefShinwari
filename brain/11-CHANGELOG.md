@@ -1,11 +1,18 @@
 ---
 file: 11-CHANGELOG.md
 last_updated: 2026-12-20
-updated_by: claude-session-028
+updated_by: claude-session-029
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-20 | claude-session-029
+- **What changed:** Contact page `/contact`: the developer card is now a small plain card under a "Website by" label: 44 px round photo, name, role and a Portfolio link. The dark code editor window, the code lines and the Email button are removed. On desktop the card sits at the top of the right column instead of centred. Removed the now unused `font-mono` token (D067).
+- **Files touched:** `app/(site)/contact/page.tsx`, `app/globals.css`, `tests/smoke.spec.ts`; brain `07`, `10`, `11`.
+- **Why:** Owner wanted the developer details short and small with a small round photo, so they take less space. Approved a mockup first.
+- **Verified:** typecheck, lint, Playwright contact tests 2/2; in the dev browser at 375 px and 1280x800: card is 95 px tall, no sideways scroll.
+- **Unfinished:** Not deployed yet.
 
 ## 2026-12-20 | claude-session-028
 - **What changed:** Admin orders page: each order is now a short row (number, name, status, time, item count, total, cash/online, note icon) that opens on tap to show items, receipt, address, note, call/WhatsApp and Cancel. The next step button stays visible under each row. "Check payment" orders open by themselves. About 4 to 5 orders fit on a phone screen instead of less than one (D066).
