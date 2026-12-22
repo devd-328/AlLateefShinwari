@@ -1,7 +1,7 @@
 ---
 file: 13-KNOWN-ISSUES.md
 last_updated: 2026-12-22
-updated_by: claude-session-030
+updated_by: claude-session-031
 status: DRAFT
 ---
 
@@ -70,3 +70,4 @@ status: DRAFT
 | K035 | Limitation | No social share image (`opengraph-image`) or `metadataBase`; WhatsApp/Facebook link previews show title and description only. | OPEN |
 | K060 | Limitation | Cart lines saved in the browser before 2026-12-20 have no photo and show a plate icon until the dish is added again. | FIXED 2026-12-22 (session 030): saved lines take the current menu photo when a page opens |
 | K061 | Limitation | Tracking pages find dish photos by matching the dish name to the current menu. A renamed or removed dish shows a plate icon. Fix if needed: store the photo on `order_items`. | OPEN |
+| K062 | Bug | Saved carts kept the price from the day a dish was added, so after a price change the checkout total and WhatsApp message differed from the order in the admin. | FIXED 2026-12-22 (session 031): saved lines take the current menu price when a page opens. A page left open during a price change still shows the old price until reloaded |

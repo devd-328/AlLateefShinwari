@@ -241,7 +241,7 @@ test.describe("cart and COD checkout", () => {
     await expect(sheet.getByText("Total (3 items)")).toBeVisible();
   });
 
-  test("dishes saved before the database went live are dropped, newer ones stay and get their photo", async ({
+  test("dishes saved before the database went live are dropped, newer ones get the current photo and price", async ({
     page,
   }) => {
     const old = STATIC_MENU.flatMap((c) => c.items.flatMap((i) => i.variants.map((v) => v.id)));
@@ -259,6 +259,9 @@ test.describe("cart and COD checkout", () => {
     await expect(rows.first()).toContainText("Dish v1");
     // Saved without a photo; the menu has one for v5.
     await expect(rows.nth(1).locator("img")).toHaveAttribute("src", /1-liter-cold-drink/);
+    // Saved at Rs 100 each; the menu now says 1,200 and 120. The dish not on the menu keeps its price.
+    await expect(rows.first()).toContainText("1,200");
+    await expect(page.locator("#order")).toContainText("1,420");
   });
 
   test("checkout validates details and sends the full order to the restaurant WhatsApp", async ({
