@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ShoppingBag, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { cart, cartCount, cartTotal, lineName, useCart, type CartLine } from "@/lib/cart";
-import { formatPkr } from "@/lib/menu-types";
+import { formatPkr, type MenuCategory } from "@/lib/menu-types";
 import { AddToCart } from "./AddToCart";
 import { CartLineRow } from "./CartLineRow";
 import { DishThumb } from "./DishThumb";
@@ -13,7 +13,13 @@ type Suggestion = Omit<CartLine, "qty">;
 const primary =
   "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-red px-4 text-base font-semibold text-on-red transition-colors duration-(--duration-fast) ease-standard hover:bg-red-hover";
 /** Bottom sheet on phones, right drawer on desktop. Checkout is its own page (/checkout, D043). */
-export function CartSheet({ suggestions }: { suggestions: Suggestion[] }) {
+export function CartSheet({
+  suggestions,
+  categories,
+}: {
+  suggestions: Suggestion[];
+  categories: MenuCategory[];
+}) {
   const { lines, open } = useCart();
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -23,6 +29,8 @@ export function CartSheet({ suggestions }: { suggestions: Suggestion[] }) {
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
   }, [open]);
+
+  useEffect(() => cart.refreshPhotos(categories), [categories]);
 
   const close = () => cart.setOpen(false);
 

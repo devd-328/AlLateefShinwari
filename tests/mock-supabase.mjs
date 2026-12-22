@@ -68,7 +68,7 @@ const categories = [
         id: "i4",
         name: "Test Drink",
         description: null,
-        image_url: null,
+        image_url: "/images/menu/dishes/1-liter-cold-drink.webp",
         model_url: null,
         spice_level: 0,
         is_veg: true,

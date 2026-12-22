@@ -1,6 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { formatPkr } from "./menu-types";
+import { formatPkr, type MenuCategory } from "./menu-types";
 import { SITE } from "./site";
 
 // Cart lines are keyed by variant id (Half and Full of one dish are separate lines).
@@ -11,7 +11,7 @@ export type CartLine = {
   price: number;
   qty: number;
   note?: string; // special instructions for this dish
-  image?: string; // dish photo; carts saved before this have none
+  image?: string; // dish photo; refreshPhotos fills it in on older saved carts
 };
 type State = { lines: CartLine[]; open: boolean };
 
@@ -63,6 +63,15 @@ export const cart = {
           ? state.lines.filter((l) => l.id !== id)
           : state.lines.map((l) => (l.id === id ? { ...l, qty } : l)),
     });
+  },
+  /** Gives saved lines the dish's current menu photo: older carts were saved without one. */
+  refreshPhotos(categories: MenuCategory[]) {
+    load();
+    const photos = new Map(
+      categories.flatMap((c) => c.items.flatMap((i) => i.variants.map((v) => [v.id, i.image_url]))),
+    );
+    const lines = state.lines.map((l) => ({ ...l, image: photos.get(l.id) ?? l.image }));
+    if (lines.some((l, n) => l.image !== state.lines[n].image)) set({ lines });
   },
   clear: () => set({ lines: [] }),
   setOpen: (open: boolean) => set({ open }),
