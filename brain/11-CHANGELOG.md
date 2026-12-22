@@ -1,11 +1,18 @@
 ---
 file: 11-CHANGELOG.md
 last_updated: 2026-12-22
-updated_by: claude-session-030
+updated_by: claude-session-031
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-22 | claude-session-031
+- **What changed:** Saved carts now take the current menu price as well as the photo when a page opens, so the cart, checkout total and WhatsApp message match the price the database charges. `refreshPhotos` is now `refreshLines`. Fixes K062.
+- **Files touched:** `lib/cart.ts`, `components/site/cart/CartSheet.tsx`, `tests/smoke.spec.ts`; brain `11`, `13`.
+- **Why:** After a price change, a customer with an older saved cart was told to pay the old amount while the admin showed the new one.
+- **Verified:** typecheck, lint, format; Playwright 25/25 against a production build with the mock database, including a new check that old saved prices are replaced.
+- **Unfinished:** Not deployed yet. A page left open during a price change shows the old price until it is reloaded.
 
 ## 2026-12-22 | claude-session-030
 - **What changed:** Carts saved on a phone before 2026-12-20 now get their dish photos in the cart popup and at checkout, without adding the dishes again. When a page opens, each saved line takes the current menu photo of its dish (matched by size id). Fixes K060.

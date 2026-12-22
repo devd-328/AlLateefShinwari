@@ -30,7 +30,7 @@ export function CartSheet({
     if (!open && d.open) d.close();
   }, [open]);
 
-  useEffect(() => cart.refreshPhotos(categories), [categories]);
+  useEffect(() => cart.refreshLines(categories), [categories]);
 
   const close = () => cart.setOpen(false);
 
