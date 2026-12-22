@@ -241,11 +241,11 @@ test.describe("cart and COD checkout", () => {
     await expect(sheet.getByText("Total (3 items)")).toBeVisible();
   });
 
-  test("dishes saved before the database went live are dropped, newer ones stay", async ({
+  test("dishes saved before the database went live are dropped, newer ones stay and get their photo", async ({
     page,
   }) => {
     const old = STATIC_MENU.flatMap((c) => c.items.flatMap((i) => i.variants.map((v) => v.id)));
-    const lines = [...old, "v1", "db004b18-0cc3-4e59-bc84-03169f48d000"].map((id) => ({
+    const lines = [...old, "v1", "v5", "db004b18-0cc3-4e59-bc84-03169f48d000"].map((id) => ({
       id,
       name: `Dish ${id}`,
       label: "",
@@ -255,8 +255,10 @@ test.describe("cart and COD checkout", () => {
     await page.addInitScript((c) => localStorage.setItem("als-cart-v1", c), JSON.stringify(lines));
     await page.goto("/checkout");
     const rows = page.getByRole("list", { name: "Items in your order" }).locator("li");
-    await expect(rows).toHaveCount(2);
+    await expect(rows).toHaveCount(3);
     await expect(rows.first()).toContainText("Dish v1");
+    // Saved without a photo; the menu has one for v5.
+    await expect(rows.nth(1).locator("img")).toHaveAttribute("src", /1-liter-cold-drink/);
   });
 
   test("checkout validates details and sends the full order to the restaurant WhatsApp", async ({
@@ -282,7 +284,7 @@ test.describe("cart and COD checkout", () => {
     await expect(sheet.getByRole("list", { name: "Items in your order" })).toContainText(
       "Test Item Two Prices (Full)",
     );
-    const place = sheet.getByRole("button", { name: "Place order on WhatsApp" });
+    const place = sheet.getByRole("button", { name: "Place order" });
 
     await place.click();
     await expect(sheet.getByText("Please enter your name.")).toBeVisible();
@@ -345,7 +347,7 @@ test.describe("cart and COD checkout", () => {
     await form.getByRole("radio", { name: "Online payment" }).check();
     await expect(form.getByText("0300 0000000")).toBeVisible();
 
-    const place = form.getByRole("button", { name: "Place order on WhatsApp" });
+    const place = form.getByRole("button", { name: "Place order" });
     await place.click();
     await expect(form.getByText(/Please add a screenshot or photo of your payment/)).toBeVisible();
     const upload = form.getByLabel("Add payment receipt");

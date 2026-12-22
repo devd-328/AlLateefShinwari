@@ -34,7 +34,7 @@ export async function MenuOverlays() {
   const categories = await getCategories();
   return (
     <>
-      <CartSheet suggestions={suggestionsFrom(categories)} />
+      <CartSheet suggestions={suggestionsFrom(categories)} categories={categories} />
       <MenuSearch categories={categories} />
       <ItemSheet categories={categories} />
     </>

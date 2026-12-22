@@ -1,11 +1,18 @@
 ---
 file: 11-CHANGELOG.md
-last_updated: 2026-12-20
-updated_by: claude-session-029
+last_updated: 2026-12-22
+updated_by: claude-session-030
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-22 | claude-session-030
+- **What changed:** Carts saved on a phone before 2026-12-20 now get their dish photos in the cart popup and at checkout, without adding the dishes again. When a page opens, each saved line takes the current menu photo of its dish (matched by size id). Fixes K060.
+- **Files touched:** `lib/cart.ts` (`refreshPhotos`), `components/site/cart/CartSheet.tsx`, `components/site/menu/MenuOverlays.tsx`, `tests/smoke.spec.ts`, `tests/mock-supabase.mjs`; brain `11`, `13`.
+- **Why:** Owner saw plate icons instead of photos in the cart on a real phone.
+- **Verified:** typecheck, lint; Playwright 23/25 on the full run, the other 2 looked for the old "Place order on WhatsApp" button name, were corrected and pass on a rerun. In the dev browser at 375 px with the live menu and the owner's same three dishes saved without photos: all photos load.
+- **Unfinished:** Not deployed yet. Not checked on the owner's phone.
 
 ## 2026-12-20 | claude-session-029
 - **What changed:** Contact page `/contact`: the developer card is now a small plain card under a "Website by" label: 44 px round photo, name, role and a Portfolio link. The dark code editor window, the code lines and the Email button are removed. On desktop the card sits at the top of the right column instead of centred. Removed the now unused `font-mono` token (D067).
