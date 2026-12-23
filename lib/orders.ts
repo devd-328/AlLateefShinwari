@@ -11,3 +11,6 @@ export const STATUS: Record<OrderStatus, { label: string; next?: OrderStatus; ac
   delivered: { label: "Delivered" },
   cancelled: { label: "Cancelled" },
 };
+
+/** The number people see: database ids start at 1001, shown as 0001. */
+export const orderNumber = (id: number) => String(id - 1000).padStart(4, "0");

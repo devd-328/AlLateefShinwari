@@ -1,7 +1,7 @@
 ---
 file: 14-ASSETS.md
-last_updated: 2026-11-29
-updated_by: claude-session-014
+last_updated: 2026-12-24
+updated_by: claude-session-032
 status: DRAFT
 ---
 
@@ -12,6 +12,7 @@ status: DRAFT
 |---|---|---|---|---|---|
 | images/allateefshinwari.jpg | Restaurant logo, 960x960 JPG, black background (original) | [TBD] (owner provided?) | [TBD] | 101,701 bytes | [CONFIRMED] exists |
 | public/images/allateefshinwari.jpg | Copy of the logo served by the site (hero, loader), shown clipped to a circle | same as above | same | 101,701 bytes | [CONFIRMED] |
+| app/opengraph-image.jpg | Link preview picture, 1200x630: the logo with "Gulshan e Iqbal, Karachi" and the phone number in Karla. Remake it if the logo, area or phone changes. Alt text in `app/opengraph-image.alt.txt` | made from the logo (session 032b) | same as the logo | 94,385 bytes | [CONFIRMED] |
 | public/images/hero-malai-platter-round.webp | Hero image: malai platter (seekh kebabs, grilled chicken, malai boti on rice, salad), 434x434 WebP, the largest circle inside `menu/malai-platter-v2.jpg` (580x435) with a transparent outside, so it can turn. Replaces hero-biryani.webp, the Pexels platter and the 4:3 hero-malai-platter.webp (D049 to D051) | Owner-supplied, said to be a stock image (2026-12-08) | [TBD] source site and license unknown; owner to send the page link | 86,694 bytes | [CONFIRMED] |
 | public/images/journey-karahi.jpg | Journey stop 1, mutton karahi, 900x900 crop | "A rich, thick mutton karahi curry" by Mohammed Kateregga, https://wordpress.org/photos/photo/6176a27016/ | CC0 | 153,362 bytes | [CONFIRMED] |
 | public/images/journey-tikka.jpg | Journey stop 2, chicken tikka, 900x900 crop | "Chicken Tikka Kebab from Zupadi", WordPress Photo Directory via Openverse id 63bd9ba2-ba03-4b95-898c-81f2afddefdf | CC0 (no credit required) | 171,366 bytes | [CONFIRMED] |

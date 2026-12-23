@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Karla, Playfair_Display } from "next/font/google";
+import { CONTACT, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -12,11 +13,14 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://allateefshinwari.vercel.app"),
   title: {
     default: "Al Lateef Shinwari",
     template: "%s | Al Lateef Shinwari",
   },
-  description: "Traditional, Tasty, Always Fresh",
+  // Also the text under the logo when a link is shared in a chat (the picture is app/opengraph-image.jpg).
+  description: `${SITE.tagline}. Order online or call ${CONTACT.phoneLocal}. ${CONTACT.address}.`,
+  openGraph: { type: "website", siteName: SITE.displayName },
 };
 
 // Root layout shared by the (site) and (admin) route groups. lang is "en" until site language is decided (01 open question 7).

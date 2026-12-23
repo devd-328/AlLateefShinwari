@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { formatPkr, type MenuCategory } from "./menu-types";
+import { orderNumber } from "./orders";
 import { SITE } from "./site";
 
 // Cart lines are keyed by variant id (Half and Full of one dish are separate lines).
@@ -140,12 +141,12 @@ export function orderNotes(lines: CartLine[], notes: string) {
 export function orderMessage(
   lines: CartLine[],
   c: Customer,
-  orderNo?: number | null,
+  orderId?: number | null,
   trackUrl?: string,
   payment = "Cash on delivery",
 ) {
   return [
-    `*New order${orderNo ? ` #${orderNo}` : ""}: ${SITE.displayName} website*`,
+    `*New order${orderId ? ` #${orderNumber(orderId)}` : ""}: ${SITE.displayName} website*`,
     "",
     ...lines.flatMap((l) => [
       `${l.qty} x ${lineName(l)} = ${formatPkr(l.qty * l.price)}`,

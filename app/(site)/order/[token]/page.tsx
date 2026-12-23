@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { orderNumber } from "@/lib/orders";
 import { whatsappUrl } from "@/lib/site";
 import { OrderAside } from "@/components/site/order/OrderAside";
 import { OrderSteps, isFinished } from "@/components/site/order/OrderSteps";
@@ -24,11 +25,11 @@ export default async function OrderPage({ params }: PageProps<"/order/[token]">)
       {/* Reload every 30 seconds until the order is finished. */}
       {!done && <meta httpEquiv="refresh" content="30" />}
       <div className="flex flex-col gap-5 rounded-lg border border-border bg-surface p-4 shadow-sm md:p-6">
-        <h1 className="text-2xl font-bold text-gold">Order #{o.id}</h1>
+        <h1 className="text-2xl font-bold text-gold">Order #{orderNumber(o.id)}</h1>
         <OrderSteps order={o} />
         {!done && <p className="text-sm text-muted-foreground">This page updates by itself.</p>}
         <a
-          href={whatsappUrl(`Hi, I am asking about order #${o.id}.`)}
+          href={whatsappUrl(`Hi, I am asking about order #${orderNumber(o.id)}.`)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-12 items-center justify-center rounded-md border border-border px-4 font-semibold"

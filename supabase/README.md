@@ -20,3 +20,13 @@
 8. Open `/admin`, sign in. Place one test order on the site and check it shows under **Orders**.
 
 From then on the website menu comes from the database, so menu changes are made in **Admin > Menu**, not in code.
+
+## Fresh start: clear every order (before handing over)
+
+**This cannot be undone.** It deletes all orders, so the monthly report also goes back to zero. The menu, photos and logins stay.
+
+1. SQL Editor > New query, paste and press **Run**. The next order is then number 0001.
+   ```sql
+   truncate public.orders, public.order_items restart identity;
+   ```
+2. **Storage > receipts**: select all files and delete them (payment screenshots of the old orders).
