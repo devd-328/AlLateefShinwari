@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useTransition } from "react";
 import { setOrderStatus } from "@/app/(admin)/admin/actions";
 import { formatPkr } from "@/lib/menu-types";
-import { STATUS, type OrderStatus } from "@/lib/orders";
+import { orderNumber, STATUS, type OrderStatus } from "@/lib/orders";
 import { tryAction } from "./try-action";
 import { card, dangerBtn, goldBtn, plainBtn, primaryBtn } from "./ui";
 
@@ -94,7 +94,7 @@ export function OrderBoard({
       <p className="text-muted-foreground">
         {done
           ? "Delivered and cancelled orders, newest first."
-          : "Oldest order first. This list updates by itself every 30 seconds."}
+          : "Newest order first. This list updates by itself every 30 seconds."}
       </p>
       {orders.length === 0 ? (
         <p className={`${card} text-center text-lg`}>
@@ -128,7 +128,7 @@ function OrderCard({ order: o }: { order: Order }) {
       <details open={verifying} className="group">
         <summary className="flex cursor-pointer list-none flex-col gap-1 [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-2">
-            <span className="text-lg font-bold">#{o.id}</span>
+            <span className="text-lg font-bold">#{orderNumber(o.id)}</span>
             <span className="min-w-0 truncate font-semibold">{o.customer_name}</span>
             <span
               className={`rounded-full px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap ${BADGE[o.status]}`}
@@ -180,7 +180,7 @@ function OrderCard({ order: o }: { order: Order }) {
                   </span>
                   <Image
                     src={`/admin/receipt/${o.receipt}`}
-                    alt={`Payment receipt for order #${o.id}`}
+                    alt={`Payment receipt for order #${orderNumber(o.id)}`}
                     width={400}
                     height={400}
                     unoptimized // private file: the image optimizer has no admin login
@@ -229,7 +229,7 @@ function OrderCard({ order: o }: { order: Order }) {
             <button
               type="button"
               disabled={pending}
-              onClick={() => confirm(`Cancel order #${o.id}?`) && move("cancelled")}
+              onClick={() => confirm(`Cancel order #${orderNumber(o.id)}?`) && move("cancelled")}
               className={dangerBtn}
             >
               Cancel order

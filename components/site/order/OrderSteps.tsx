@@ -1,6 +1,6 @@
 import { Bike, CheckCircle2, ChefHat, ClipboardCheck, Clock, XCircle } from "lucide-react";
 import { formatPkr } from "@/lib/menu-types";
-import type { OrderStatus } from "@/lib/orders";
+import { orderNumber, type OrderStatus } from "@/lib/orders";
 import type { Tracked } from "@/app/(site)/order/actions";
 import { DishThumb } from "../cart/DishThumb";
 
@@ -116,7 +116,7 @@ export function OrderSteps({ order: o }: { order: Tracked }) {
               />
             </div>
             <ol
-              aria-label={`Order #${o.id} progress`}
+              aria-label={`Order #${orderNumber(o.id)} progress`}
               className="relative grid"
               style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}
             >

@@ -18,12 +18,13 @@ async function Orders({ searchParams }: Pick<PageProps<"/admin">, "searchParams"
   if (!supabase) return <NotConnected />;
   const done = (await searchParams).show === "done";
 
-  const base = supabase.from("orders").select("*, items:order_items(name, label, qty, price_pkr)");
+  const base = supabase
+    .from("orders")
+    .select("*, items:order_items(name, label, qty, price_pkr)")
+    .order("created_at", { ascending: false });
   // shortcut: "Finished" shows the latest 50 only; the monthly report covers older orders.
   const [{ data, error }, { count }] = await Promise.all([
-    done
-      ? base.not("status", "in", `(${OPEN})`).order("created_at", { ascending: false }).limit(50)
-      : base.in("status", OPEN).order("created_at"),
+    done ? base.not("status", "in", `(${OPEN})`).limit(50) : base.in("status", OPEN),
     supabase.from("orders").select("id", { count: "exact", head: true }).in("status", OPEN),
   ]);
   if (error) throw new Error(error.message);

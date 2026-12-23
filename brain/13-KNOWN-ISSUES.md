@@ -1,7 +1,7 @@
 ---
 file: 13-KNOWN-ISSUES.md
-last_updated: 2026-12-22
-updated_by: claude-session-031
+last_updated: 2026-12-24
+updated_by: claude-session-032
 status: DRAFT
 ---
 
@@ -47,7 +47,7 @@ status: DRAFT
 | K034 | Tech debt | Seven installed packages are not imported anywhere: framer-motion, @tanstack/react-table, react-hook-form, @hookform/resolvers, zod, class-variance-authority, and lenis (since D049). `components/ui/tabs.tsx` is also unused; it is the only user of @base-ui/react, and nothing else uses the `shadcn` styles imported in `app/globals.css`. They do not reach the browser bundle; removal needs owner approval (rule 9). | RESOLVED (session 024: removed, D062) |
 | K036 | Untested | Tested end to end on a local Supabase (session 015b). Customer side and access rules pass on the hosted project (session 022). Admin Orders, Menu and Report open correctly on the live site with the owner login, view only (session 024). Still open: saving a dish with a photo and confirming a payment there (cancelling works), a real phone, and a "not an admin" login | PARTLY RESOLVED |
 | K037 | Limitation | No spam protection or rate limit on `place_order`; anyone can create fake orders. Admins can cancel them | OPEN |
-| K039 | Limitation | Order numbers can skip (e.g. 1001 then 1004): an order rejected by the database (bad phone, item out of stock) still uses up a number | OPEN |
+| K039 | Limitation | Order numbers can skip (e.g. 0001 then 0004): an order rejected by the database (bad phone, item out of stock) still uses up a number | OPEN |
 | K040 | Limitation | Categories can be added but not renamed, reordered or deleted in the admin (SQL editor only). Empty categories are hidden on the website | OPEN |
 | K038 | Tech debt | Replaced or abandoned dish photos stay in the `images` bucket (`shortcut:` in MenuEditor). Finished orders list shows the latest 50 | OPEN |
 | K042 | Limitation | My orders only knows orders placed in this browser on this phone. Clearing browser data, another phone, or opening the site inside WhatsApp's own browser shows an empty list; the tracking link in the WhatsApp message still works | OPEN |
@@ -67,7 +67,7 @@ status: DRAFT
 | K055 | Bug | Cart popup still says "Cash on delivery." although checkout also offers online payment (D060). The cart line list is copied in `CartSheet` and `Checkout`. The Veg tag text color differs between `MenuCard` and `ItemSheet` | RESOLVED (session 024e) |
 | K056 | Bug | Carts filled before the database went live (2026-12-17) hold old dish ids such as `karahi-0-0`. `place_order` expects a uuid, so such an order fails to save: it reaches WhatsApp but not the admin or tracking. | RESOLVED (session 024f: old dishes are dropped when the cart loads) |
 | K057 | Tech debt | `Navbar.tsx` and `order/MyOrdersLink.tsx` import each other (`navLink`). Harmless: the value is only read while rendering | RESOLVED (session 024h: link moved into `Navbar.tsx`) |
-| K035 | Limitation | No social share image (`opengraph-image`) or `metadataBase`; WhatsApp/Facebook link previews show title and description only. | OPEN |
+| K035 | Limitation | No social share image (`opengraph-image`) or `metadataBase`; WhatsApp/Facebook link previews show title and description only. | RESOLVED (session 032b: `app/opengraph-image.jpg`, `metadataBase`) |
 | K060 | Limitation | Cart lines saved in the browser before 2026-12-20 have no photo and show a plate icon until the dish is added again. | FIXED 2026-12-22 (session 030): saved lines take the current menu photo when a page opens |
 | K061 | Limitation | Tracking pages find dish photos by matching the dish name to the current menu. A renamed or removed dish shows a plate icon. Fix if needed: store the photo on `order_items`. | OPEN |
 | K062 | Bug | Saved carts kept the price from the day a dish was added, so after a price change the checkout total and WhatsApp message differed from the order in the admin. | FIXED 2026-12-22 (session 031): saved lines take the current menu price when a page opens. A page left open during a price change still shows the old price until reloaded |

@@ -1,11 +1,25 @@
 ---
 file: 11-CHANGELOG.md
-last_updated: 2026-12-22
-updated_by: claude-session-031
+last_updated: 2026-12-24
+updated_by: claude-session-032
 status: CONFIRMED
 ---
 
 # Changelog (newest first)
+
+## 2026-12-24 | claude-session-032b
+- **What changed:** (1) Links shared on WhatsApp, Facebook and similar now show the logo, name, tagline, phone and address (D069, fixes K035). (2) `supabase/README.md` has a "Fresh start" step that clears all orders and receipts before handover; the next order is then 0001.
+- **Files touched:** new `app/opengraph-image.jpg`, `app/opengraph-image.alt.txt`; `app/layout.tsx`, `supabase/README.md`, `tests/smoke.spec.ts`; brain `06`, `10`, `11`, `12`, `13`, `14`.
+- **Why:** Owner is taking over the site and wants people to recognise it when a link is shared.
+- **Verified:** lint, format; Playwright 26/26 against a production build, including a new check of the preview tags and picture.
+- **Unfinished:** Not deployed yet, so not seen in WhatsApp. Orders are NOT cleared yet: the SQL must be run by hand in Supabase and was not tried on a database here (Docker was off).
+
+## 2026-12-24 | claude-session-032
+- **What changed:** Order numbers now start from 0001 instead of 1001, in the admin, tracking page, My orders and WhatsApp messages. Existing orders change too (1001 shows as 0001). The admin "To do" list shows the newest order on top (D068).
+- **Files touched:** `lib/orders.ts` (`orderNumber`), `lib/cart.ts`, `app/(admin)/admin/page.tsx`, `components/admin/OrderBoard.tsx`, `app/(site)/order/[token]/page.tsx`, `components/site/order/MyOrders.tsx`, `components/site/order/OrderSteps.tsx`, `tests/smoke.spec.ts`; brain `06`, `09`, `10`, `11`, `13`.
+- **Why:** Owner request.
+- **Verified:** typecheck, lint, format; Playwright 25/25 against a production build with the mock database; the admin query asks the database for newest first on both lists.
+- **Unfinished:** Not deployed yet. Admin page not viewed with real orders (login needed). WhatsApp messages already sent keep their old numbers.
 
 ## 2026-12-22 | claude-session-031
 - **What changed:** Saved carts now take the current menu price as well as the photo when a page opens, so the cart, checkout total and WhatsApp message match the price the database charges. `refreshPhotos` is now `refreshLines`. Fixes K062.

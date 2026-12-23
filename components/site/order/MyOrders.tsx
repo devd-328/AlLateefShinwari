@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { trackOrders, type Tracked } from "@/app/(site)/order/actions";
 import { myOrderTokens, useMyOrdersRaw } from "@/lib/my-orders";
 import { formatPkr } from "@/lib/menu-types";
-import { STATUS } from "@/lib/orders";
+import { orderNumber, STATUS } from "@/lib/orders";
 import { OrderAside } from "./OrderAside";
 import { OrderSteps, isFinished } from "./OrderSteps";
 
@@ -67,7 +67,7 @@ export function MyOrders() {
         {current.map((o) => (
           <section key={o.token} className={`${card} flex flex-col gap-5`}>
             <h2 className="text-xl font-bold">
-              Order #{o.id}{" "}
+              Order #{orderNumber(o.id)}{" "}
               <span className="text-sm font-normal text-muted-foreground">
                 {date.format(new Date(o.created_at))}
               </span>
@@ -93,7 +93,7 @@ export function MyOrders() {
                   >
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="font-semibold">
-                        Order #{o.id} · {STATUS[o.status].label}
+                        Order #{orderNumber(o.id)} · {STATUS[o.status].label}
                       </span>
                       <span className="text-sm text-muted-foreground">
                         {date.format(new Date(o.created_at))} · {formatPkr(o.total_pkr)}

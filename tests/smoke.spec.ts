@@ -309,7 +309,7 @@ test.describe("cart and COD checkout", () => {
     // WhatsApp may redirect (api.whatsapp.com); the number and text survive in the URL.
     expect(url.href).toContain("923032866112");
     const text = url.searchParams.get("text")!;
-    expect(text).toContain("New order #1001");
+    expect(text).toContain("New order #0001");
     expect(text).toContain("/order/00000000-0000-4000-8000-000000000001");
     expect(text).toContain("1 x Test Item Two Prices (Full) = Rs 2,300");
     expect(text).toContain("Note: No onions");
@@ -368,7 +368,7 @@ test.describe("cart and COD checkout", () => {
     const tab = await popup;
     await tab.waitForURL(/whatsapp|wa\.me/, { waitUntil: "commit" });
     const text = new URL(tab.url()).searchParams.get("text")!;
-    expect(text).toContain("New order #1003");
+    expect(text).toContain("New order #0003");
     expect(text).toContain("Payment: Online, receipt added on the website, please verify");
 
     await expect(page.getByText(/We will check your payment/)).toBeVisible();
@@ -388,16 +388,31 @@ test("tracking link shows the order step and nothing personal; a wrong link find
   page,
 }) => {
   await page.goto("/order/00000000-0000-4000-8000-000000000001");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Order #1001");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Order #0001");
   await expect(page.locator('[aria-current="step"]')).toContainText("Cooking");
   await expect(page.getByText("Verifying payment")).toHaveCount(0); // online payments only
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   // A guessed link or a plain order number shows "not found", never an order.
   for (const bad of ["00000000-0000-4000-8000-000000000002", "1001"]) {
     await page.goto(`/order/${bad}`);
-    await expect(page.getByText("Order #1001")).toHaveCount(0);
+    await expect(page.getByText("Order #0001")).toHaveCount(0);
     await expect(page.getByText(/could not be found|404/i).first()).toBeVisible();
   }
+});
+
+test("a shared link shows the logo, name and contact details", async ({ page, request }) => {
+  await page.goto("/");
+  const og = (p: string) => page.locator(`meta[property="og:${p}"]`);
+  await expect(og("title")).toHaveAttribute("content", "Al Lateef Shinwari");
+  await expect(og("description")).toHaveAttribute("content", /0303 2866112.*Gulshan e Iqbal/);
+  const image = new URL((await og("image").getAttribute("content"))!);
+  expect(image.hostname).not.toBe("localhost"); // chats could not load it
+  const res = await request.get(image.pathname + image.search);
+  expect(res.headers()["content-type"]).toBe("image/jpeg");
+  expect((await res.body()).length).toBeLessThan(300_000); // WhatsApp skips big pictures
+  await page.goto("/contact"); // other pages keep the picture
+  await expect(og("title")).toHaveAttribute("content", /Contact Us/);
+  await expect(og("image")).toHaveCount(1);
 });
 
 test("footer links open the four policy pages", async ({ page }) => {

@@ -1,7 +1,7 @@
 ---
 file: 09-ADMIN-PANEL.md
-last_updated: 2026-12-20
-updated_by: claude-session-028
+last_updated: 2026-12-24
+updated_by: claude-session-032
 status: DRAFT
 ---
 
@@ -33,6 +33,10 @@ Actual roles and people [TBD].
 
 ### Orders: compact rows (session 028, D066)
 - Each order is a short row; tap it to see items, receipt, address, note, call/WhatsApp and Cancel. The next step button is always visible under the row. "Check payment" orders open by themselves.
+
+### Orders: numbers and sorting (session 032, D068)
+- Order numbers show as 0001, 0002 and so on. "To do" and "Finished" both list the newest order first.
+- The database id is the shown number plus 1000 (0001 is id 1001). Use the id in the SQL editor.
 
 ## Forms and validation [ASSUMED]
 All validated with Zod on client and server.

@@ -1,7 +1,7 @@
 ---
 file: 12-ROADMAP.md
-last_updated: 2026-12-20
-updated_by: claude-session-027
+last_updated: 2026-12-24
+updated_by: claude-session-032
 status: DRAFT
 ---
 
@@ -19,6 +19,7 @@ status: DRAFT
 | 0e2 | Owner to name the real best sellers for Popular Items (`PICKS` in `components/site/menu/Popular.tsx`), or let it read the monthly report once real orders exist | Owner |
 | 0e3 | Owner to check the 71 dish descriptions (brain/15), above all ingredients such as egg, cheese and mayo | Owner |
 | 0e4 | Owner to give the JazzCash account title (K049) | Owner |
+| 0e5 | **Handover:** deploy session 032, then clear all orders and receipts (`supabase/README.md`, "Fresh start"), then place one test order and check it is 0001 | Owner / developer |
 | 0f | Real dish photos. Several dishes share one stock photo (three karahis look identical next to each other), which is now the weakest part of the page (K029) | Owner photos |
 | 0g | Deals or offers section, like the reference sites. Needs real deals: what is included and the price | Owner deals [TBD] |
 | 1 | Approve proposed design system in 07 (palette, fonts, tokens) | Owner approval |
