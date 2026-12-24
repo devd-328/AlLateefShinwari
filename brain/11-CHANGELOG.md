@@ -7,19 +7,26 @@ status: CONFIRMED
 
 # Changelog (newest first)
 
+## 2026-12-24 | claude-session-032c
+- **What changed:** The dish popup no longer shows a thin sideways scrollbar on computers. The mountain line on the photo is 1 px wider than its box on purpose; the popup now hides anything past its sides. (Clipping the photo box itself, as the menu cards do, left a faint line under the mountains.)
+- **Files touched:** `components/site/menu/ItemSheet.tsx`; brain `06`, `11`, `12` (also marks session 032 as live).
+- **Why:** Found while checking the live site; owner asked to fix it.
+- **Verified:** lint, format; Playwright 26/26; popup content measured in the dev browser at phone and desktop width, nothing wider than the popup.
+- **Unfinished:** Nothing. Goes live when its pull request is merged.
+
 ## 2026-12-24 | claude-session-032b
 - **What changed:** (1) Links shared on WhatsApp, Facebook and similar now show the logo, name, tagline, phone and address (D069, fixes K035). (2) `supabase/README.md` has a "Fresh start" step that clears all orders and receipts before handover; the next order is then 0001.
 - **Files touched:** new `app/opengraph-image.jpg`, `app/opengraph-image.alt.txt`; `app/layout.tsx`, `supabase/README.md`, `tests/smoke.spec.ts`; brain `06`, `10`, `11`, `12`, `13`, `14`.
 - **Why:** Owner is taking over the site and wants people to recognise it when a link is shared.
 - **Verified:** lint, format; Playwright 26/26 against a production build, including a new check of the preview tags and picture.
-- **Unfinished:** Not deployed yet, so not seen in WhatsApp. Orders are NOT cleared yet: the SQL must be run by hand in Supabase and was not tried on a database here (Docker was off).
+- **Unfinished:** Live since 2026-12-24 (pull request 7); preview tags and picture checked on the live site, not seen in WhatsApp itself. Orders are NOT cleared yet: the SQL must be run by hand in Supabase and was not tried on a database here (Docker was off).
 
 ## 2026-12-24 | claude-session-032
 - **What changed:** Order numbers now start from 0001 instead of 1001, in the admin, tracking page, My orders and WhatsApp messages. Existing orders change too (1001 shows as 0001). The admin "To do" list shows the newest order on top (D068).
 - **Files touched:** `lib/orders.ts` (`orderNumber`), `lib/cart.ts`, `app/(admin)/admin/page.tsx`, `components/admin/OrderBoard.tsx`, `app/(site)/order/[token]/page.tsx`, `components/site/order/MyOrders.tsx`, `components/site/order/OrderSteps.tsx`, `tests/smoke.spec.ts`; brain `06`, `09`, `10`, `11`, `13`.
 - **Why:** Owner request.
 - **Verified:** typecheck, lint, format; Playwright 25/25 against a production build with the mock database; the admin query asks the database for newest first on both lists.
-- **Unfinished:** Not deployed yet. Admin page not viewed with real orders (login needed). WhatsApp messages already sent keep their old numbers.
+- **Unfinished:** Live since 2026-12-24. Admin page not viewed with real orders (login needed). WhatsApp messages already sent keep their old numbers.
 
 ## 2026-12-22 | claude-session-031
 - **What changed:** Saved carts now take the current menu price as well as the photo when a page opens, so the cart, checkout total and WhatsApp message match the price the database charges. `refreshPhotos` is now `refreshLines`. Fixes K062.
