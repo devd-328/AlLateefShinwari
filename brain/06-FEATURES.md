@@ -39,5 +39,5 @@ Status: PLANNED / IN_PROGRESS / DONE / BLOCKED
 | F27 | Online payment with receipt: checkout choice, private receipt upload, admin "Check payment" step, customer "Verifying payment" step | Site + Admin | DONE (local test) | [CONFIRMED] | Session 021 (D060). Pays to JazzCash 0303 2866112; account title [TBD] (K049) |
 | F28 | Policy pages (privacy, terms, refunds, cookies), linked from the footer and checkout | Site | DONE (text [ASSUMED]) | [CONFIRMED] | Session 026. Owner must approve the rules (K059) |
 | F29 | Contact page `/contact`, linked from the navbar | Site | DONE | [CONFIRMED] | Session 026c |
-| F30 | Link preview in chats and social apps: logo picture, name, tagline, phone, address | Site | DONE (not deployed) | [CONFIRMED] | Session 032b (D069) |
+| F30 | Link preview in chats and social apps: logo picture, name, tagline, phone, address | Site | DONE | [CONFIRMED] | Session 032b (D069) |
 | F17 | Project scaffold (Next.js, tokens, route groups, lint, format, smoke tests) | Infra | DONE | [CONFIRMED] | Session 003 |

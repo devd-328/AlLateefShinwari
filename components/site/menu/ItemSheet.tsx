@@ -170,7 +170,7 @@ function Details({ item, categories }: { item: MenuItem; categories: MenuCategor
 
   return (
     <div className="flex max-h-[94dvh] flex-col">
-      <div className="flex-1 overflow-y-auto overscroll-contain">
+      <div className="flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
         <div
           ref={photo}
           className={`relative ${item.image_url ? "aspect-[4/3]" : "h-16 bg-surface-raised"}`}
